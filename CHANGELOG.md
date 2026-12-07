@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- Scaffold transferred into `Anchor-trust` with full git history; workflows and inherited automation intentionally excluded.
+- Repository references updated to `Anchor-trust-Assay` across documentation and code.
+
 Notable changes to Anchor-trust-Assay's four surfaces that move independently of each
 other: the evidence encoding, the contract ABI, the CLI and HTTP API, and the
 deployments. Backfilled to the first deployment from `docs/sessions/`,
