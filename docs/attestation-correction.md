@@ -19,7 +19,7 @@ consumer. The reporter should identify the asset and network, the registry
 address, the attestation transaction (if known), what appears wrong, and the
 evidence or reproduction that supports the concern. A verifier can compare the
 stored values and `evidence_hash` with a fresh scan using
-[`assay attestation`](attestation-run.md), but a matching hash only shows that
+[`Anchor-trust-Assay attestation`](attestation-run.md), but a matching hash only shows that
 the scanner produced those bytes. It does not establish that the scanner
 interpreted its sources correctly.
 

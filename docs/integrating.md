@@ -1,12 +1,12 @@
 # Calling `get_safety` from your contract
 
-How a Soroban contract reads an Assay attestation and refuses to act on an asset
+How a Soroban contract reads an Anchor-trust-Assay attestation and refuses to act on an asset
 whose issuer can take it back.
 
 Everything here runs against the live testnet deployment:
 
 ```
-# Assay registry on Stellar testnet
+# Anchor-trust-Assay registry on Stellar testnet
 CBK4FBIHMDTXCUPE4E3ZDVSFJSCY5FJETTKNIQPN4LFJIKKIBLKIXQ73
 ```
 
@@ -14,7 +14,7 @@ The complete, compiling version of this guide is
 [`contracts/example-gate`](../assay-contracts/contracts/example-gate) — it is a
 workspace crate with tests, deployed to testnet at
 `CAL5VYSWLKG367D5IYGI57XH7EMN5PLJ4CD6K3MO2HJBYYKEKPG3NKRX` and redeployed on
-2026-09-16 with the severity ceiling ([#26](https://github.com/use-assay/Assay/issues/26)).
+2026-09-16 with the severity ceiling ([#26](https://github.com/Anchor-trust/Anchor-trust-Assay/issues/26)).
 Read [deployment.md](deployment.md) for the transaction hashes.
 
 ## What you are trusting
@@ -46,7 +46,7 @@ the registry's ABI (#469):
 
 ```toml
 [dependencies]
-assay-gate = { git = "https://github.com/use-assay/Assay", rev = "<revision of the registry build you target>" }
+assay-gate = { git = "https://github.com/Anchor-trust/Anchor-trust-Assay", rev = "<revision of the registry build you target>" }
 ```
 
 Pin `rev` to the commit of the registry build you are integrating against —
@@ -66,7 +66,7 @@ its names and types are ABI — which is exactly why they live in one
 drift-tested crate rather than in every gate that copies them. What each bit
 means is in the table below; `CAPABILITY_MASK` selects the three power bits
 and exists because picking "the dangerous bits" by hand is how
-[#26](https://github.com/use-assay/Assay/issues/26) happened.
+[#26](https://github.com/Anchor-trust/Anchor-trust-Assay/issues/26) happened.
 
 ## 2. Decide what you are refusing
 
@@ -108,7 +108,7 @@ ceiling and admitted DOGE on testnet. The source now carries the ceiling, with
 a regression test reproducing the DOGE scenario
 (`critical_by_reputation_without_capability_bits_is_refused`), and the fixed
 instance was deployed on 2026-09-16 as the fix for
-[#26](https://github.com/use-assay/Assay/issues/26). The live-result block
+[#26](https://github.com/Anchor-trust/Anchor-trust-Assay/issues/26). The live-result block
 below shows the new instance; [deployment.md](deployment.md) has the full
 matrix, including the refusal reasons verified for each branch.
 
@@ -384,10 +384,10 @@ Showing #1 as "unsafe" overclaims; showing #4 as "not checked" hides a finding.
 
 | Error | What it means | Suggested wording | Do not say |
 | --- | --- | --- | --- |
-| `NotAttested` (#1) | No attestation exists for this asset. Assay has not checked it, or the check was refused because it could not complete ([glossary: not evaluated, could not check](glossary.md#the-three-things-unknown-can-mean)). | "This asset hasn't been checked, so this app won't accept it yet." | "unsafe", "scam", "blocked". Unattested is unknown, not bad ([glossary: SAFE](glossary.md#safe)). |
+| `NotAttested` (#1) | No attestation exists for this asset. Anchor-trust-Assay has not checked it, or the check was refused because it could not complete ([glossary: not evaluated, could not check](glossary.md#the-three-things-unknown-can-mean)). | "This asset hasn't been checked, so this app won't accept it yet." | "unsafe", "scam", "blocked". Unattested is unknown, not bad ([glossary: SAFE](glossary.md#safe)). |
 | `AttestationStale` (#2) | An attestation exists but is older than this gate's freshness window. The issuer's flags may have changed since. | "This asset's last check is out of date (checked on DATE). It needs a fresh check before this app accepts it." Read `attested_at` for DATE. | "unsafe", or the old severity as if it were current. |
 | `IssuerCanTakeIt` (#3) | The issuer holds a power this gate refuses: `auth_clawback_enabled` (can take back balances) and/or `auth_revocable` (can freeze them). | Name the power from the flags. Clawback: "The issuer of this asset can take tokens back from holders." Freeze: "The issuer of this asset can freeze holders' balances." | "will take your funds", "scam". A power is a capability, not an intent ([glossary: UNSAFE](glossary.md#unsafe)). Many regulated assets hold these powers legitimately. |
-| `SeverityTooHigh` (#4) | Severity is above this gate's ceiling. Read `severity`: at `high` the issuer can confiscate; at `critical` a curated third-party source identified the issuer or its domain as malicious. | `high`: as for clawback in #3. `critical`: "A third-party source (SOURCE) has flagged this issuer as malicious." Use the source the report's evidence names, such as StellarExpert's blocklist. | "Assay says this is a scam". A curated listing is a consumed signal: attribute it, never present it as Assay's conclusion ([CONTRIBUTING ground rules](../CONTRIBUTING.md#ground-rules)). |
+| `SeverityTooHigh` (#4) | Severity is above this gate's ceiling. Read `severity`: at `high` the issuer can confiscate; at `critical` a curated third-party source identified the issuer or its domain as malicious. | `high`: as for clawback in #3. `critical`: "A third-party source (SOURCE) has flagged this issuer as malicious." Use the source the report's evidence names, such as StellarExpert's blocklist. | "Anchor-trust-Assay says this is a scam". A curated listing is a consumed signal: attribute it, never present it as Anchor-trust-Assay's conclusion ([CONTRIBUTING ground rules](../CONTRIBUTING.md#ground-rules)). |
 | `InvalidPolicy` (#5) | The gate was constructed with a policy outside the supported range (`max_severity > 4`). It is a deployment error and says nothing about any asset. | Not an asset verdict. Show a generic "This app is misconfigured" and alert the developer. | Anything about the asset. |
 
 Two rules apply to every row:
@@ -405,31 +405,31 @@ Two rules apply to every row:
 
 ## Verifying an attestation yourself
 
-You do not have to take the stored severity on faith. `assay verify` automates the check by re-scanning the asset, recomputing the hash, reading the on-chain attestation, and reporting whether they agree:
+You do not have to take the stored severity on faith. `Anchor-trust-Assay verify` automates the check by re-scanning the asset, recomputing the hash, reading the on-chain attestation, and reporting whether they agree:
 
 ```sh
-$ ./assay verify USDZ-GAKTLPC4ZV37SSCITQ5IS5AQ4WPF4CF4VZJQPPAROSGXMYOATF5U6XPR
+$ Anchor-trust/Anchor-trust-Assay verify USDZ-GAKTLPC4ZV37SSCITQ5IS5AQ4WPF4CF4VZJQPPAROSGXMYOATF5U6XPR
 agreement: severity 3, flags 6, hash ca9b13a6, age 4h12m0s
 ```
 
 The command supports a `-max-age` flag (e.g. `-max-age=24h`) to treat stale attestations as a failure.
 If the hashes differ, it reports the specific disagreeing field and exits non-zero. The mismatch means either the asset's sources changed since the attestation or the attestation does not correspond to the evidence it claims. The hash cannot tell you which — that is what `attested_at` and your own re-scan are for.
 
-`assay attestation -preimage` prints the exact bytes hashed, so the check can be reimplemented in any language. The encoding is specified in [contract-interface.md](contract-interface.md).
+`Anchor-trust-Assay attestation -preimage` prints the exact bytes hashed, so the check can be reimplemented in any language. The encoding is specified in [contract-interface.md](contract-interface.md).
 
 This is the two-command sketch. [verifying.md](verifying.md) is the full
 procedure: deriving the address for the network, reading the attestation, the
 `undetermined` scan that makes verification impossible rather than failed, and
 the third cause of a mismatch — the verifier's own environment, which is
-[#24](https://github.com/use-assay/Assay/issues/24) and is not fixed yet.
+[#24](https://github.com/Anchor-trust/Anchor-trust-Assay/issues/24) and is not fixed yet.
 ### Or let the CLI do all three steps
 
-`assay verify` (issue #39) performs the re-scan, the hash recomputation and the
+`Anchor-trust-Assay verify` (issue #39) performs the re-scan, the hash recomputation and the
 on-chain read in one command, and exits non-zero on anything other than
 agreement:
 
 ```sh
-$ ./assay verify USDZ-GAKTLPC4ZV37SSCITQ5IS5AQ4WPF4CF4VZJQPPAROSGXMYOATF5U6XPR
+$ Anchor-trust/Anchor-trust-Assay verify USDZ-GAKTLPC4ZV37SSCITQ5IS5AQ4WPF4CF4VZJQPPAROSGXMYOATF5U6XPR
 AGREE: USDZ-GAKTLPC4ZV37SSCITQ5IS5AQ4WPF4CF4VZJQPPAROSGXMYOATF5U6XPR
 on-chain attestation matches the live scan
 $ echo $?
@@ -457,10 +457,10 @@ on-chain).
 
 ```sh
 # fail the check when the attestation is more than an hour old
-./assay verify -max-age 3600 USDZ-GAKTLPC4ZV37SSCITQ5IS5AQ4WPF4CF4VZJQPPAROSGXMYOATF5U6XPR
+Anchor-trust/Anchor-trust-Assay verify -max-age 3600 USDZ-GAKTLPC4ZV37SSCITQ5IS5AQ4WPF4CF4VZJQPPAROSGXMYOATF5U6XPR
 
 # machine-readable verdict for scripts
-./assay verify -json AQUA-GBNZILSTVQZ4R7IKQDGHYGY2QXL5QOFJYQMXPKWRRM5PAV7Y4M67AQUA
+Anchor-trust/Anchor-trust-Assay verify -json AQUA-GBNZILSTVQZ4R7IKQDGHYGY2QXL5QOFJYQMXPKWRRM5PAV7Y4M67AQUA
 ```
 
 The command reads the registry through the same simulated `get_safety` call
@@ -518,11 +518,11 @@ curl -s https://soroban-testnet.stellar.org -H 'content-type: application/json' 
 
 The second topic above is the XDR for a contract address (`ScVal` type 18,
 address type 1, then the 32 raw bytes of the SAC id). Build it for your asset
-rather than copying it: `assay registry-history` does the whole round trip and
-is the reference implementation (`cmd/assay/registry_history.go`).
+rather than copying it: `Anchor-trust-Assay registry-history` does the whole round trip and
+is the reference implementation (`Anchor-trust/Anchor-trust-Assay/registry_history.go`).
 
 ```sh
-assay registry-history AQUA-GBNZILSTVQZ4R7IKQDGHYGY2QXL5QOFJYQMXPKWRRM5PAV7Y4M67AQUA
+Anchor-trust-Assay registry-history AQUA-GBNZILSTVQZ4R7IKQDGHYGY2QXL5QOFJYQMXPKWRRM5PAV7Y4M67AQUA
 ```
 
 Each result has `ledger`, `ledgerClosedAt`, `topic[]`, `value` (the data map as

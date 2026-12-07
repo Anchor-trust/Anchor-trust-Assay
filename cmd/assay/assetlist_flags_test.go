@@ -5,7 +5,7 @@ import (
 	"reflect"
 	"testing"
 
-	"github.com/use-assay/assay/internal/scan"
+	"github.com/Anchor-trust/Anchor-trust-Assay/internal/scan"
 )
 
 // The flag is how a deployment says which lists are authoritative for it, so

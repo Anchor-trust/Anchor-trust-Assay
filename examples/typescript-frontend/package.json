@@ -1,7 +1,7 @@
 {
   "name": "assay-frontend-example",
   "version": "1.0.0",
-  "description": "Minimal, tested TypeScript example for reading the Assay safety registry from a front end via Soroban RPC simulation",
+  "description": "Minimal, tested TypeScript example for reading the Anchor-trust-Assay safety registry from a front end via Soroban RPC simulation",
   "type": "module",
   "scripts": {
     "build": "tsc",

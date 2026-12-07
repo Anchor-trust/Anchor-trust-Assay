@@ -6,13 +6,13 @@ precise without letting it affect severity.
 
 ## The boundary is enforced, not just documented
 
-[PR #174](https://github.com/use-assay/Assay/pull/174) added structural tests
+[PR #174](https://github.com/Anchor-trust/Anchor-trust-Assay/pull/174) added structural tests
 that reject paths where accountability could alter severity. This matters
 because a verified domain is attribution evidence, not a safety capability:
 the issuer's ledger flags continue to determine capability severity, while
 reputation may only escalate it.
 
-The follow-up [PR #529](https://github.com/use-assay/Assay/pull/529) split
+The follow-up [PR #529](https://github.com/Anchor-trust/Anchor-trust-Assay/pull/529) split
 `accountability: unverified` into `fetch_failed` and `not_claimed` reasons. A
 domain fetch outage and a readable TOML that does not claim the asset are
 different observations; both remain unverified, neither changes severity.

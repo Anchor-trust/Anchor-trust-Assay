@@ -12,13 +12,13 @@ las herramientas.
 
 # Llamar a `get_safety` desde su contrato
 
-Cómo un contrato Soroban lee una atestación de Assay y se niega a actuar sobre un
+Cómo un contrato Soroban lee una atestación de Anchor-trust-Assay y se niega a actuar sobre un
 activo cuyo emisor puede recuperarlo.
 
 Todo lo de aquí se ejecuta contra el despliegue testnet live:
 
 ```
-# Registro Assay en el testnet de Stellar
+# Registro Anchor-trust-Assay en el testnet de Stellar
 CBK4FBIHMDTXCUPE4E3ZDVSFJSCY5FJETTKNIQPN4LFJIKKIBLKIXQ73
 ```
 
@@ -27,7 +27,7 @@ La versión completa y compilable de esta guía es
 crate del workspace con sus tests, desplegado en testnet en
 `CAL5VYSWLKG367D5IYGI57XH7EMN5PLJ4CD6K3MO2HJBYYKEKPG3NKRX` y redesplegado el
 2026-09-16 con el techo de severidad
-([#26](https://github.com/use-assay/Assay/issues/26)). Lea
+([#26](https://github.com/Anchor-trust/Anchor-trust-Assay/issues/26)). Lea
 [deployment.md](../../deployment.md) para los hashes de transacción.
 
 ## Aquello en lo que confía
@@ -61,7 +61,7 @@ repositorio, versionado con el ABI del registro (#469):
 
 ```toml
 [dependencies]
-assay-gate = { git = "https://github.com/use-assay/Assay", rev = "<revision of the registry build you target>" }
+assay-gate = { git = "https://github.com/Anchor-trust/Anchor-trust-Assay", rev = "<revision of the registry build you target>" }
 ```
 
 Fije `rev` al commit del build de registro contra el que integra —el mismo build
@@ -81,7 +81,7 @@ sus campos, así que sus nombres y tipos son ABI — que es exactamente por lo q
 viven en un único crate probado contra la deriva en lugar de en cada gate que los
 copia. Lo que significa cada bit está en la tabla de abajo; `CAPABILITY_MASK`
 selecciona los tres bits de poder y existe porque elegir «los bits peligrosos» a
-mano es cómo ocurrió [#26](https://github.com/use-assay/Assay/issues/26).
+mano es cómo ocurrió [#26](https://github.com/Anchor-trust/Anchor-trust-Assay/issues/26).
 
 ## 2. Decidir qué está rechazando
 
@@ -124,7 +124,7 @@ admitía DOGE en testnet. La fuente ahora lleva el techo, con un test de regresi
 que reproduce el escenario DOGE
 (`critical_by_reputation_without_capability_bits_is_refused`), y la instancia
 corregida se desplegó el 2026-09-16 como arreglo de
-[#26](https://github.com/use-assay/Assay/issues/26). El bloque de resultados live
+[#26](https://github.com/Anchor-trust/Anchor-trust-Assay/issues/26). El bloque de resultados live
 de abajo muestra la nueva instancia; [deployment.md](../../deployment.md) tiene
 la matriz completa, incluidos los motivos de rechazo verificados para cada rama.
 
@@ -341,12 +341,12 @@ registrado en [deployment.md](../../deployment.md).
 
 ## Verificar una atestación usted mismo
 
-No tiene que aceptar la severidad almacenada por fe. `assay verify` automatiza la
+No tiene que aceptar la severidad almacenada por fe. `Anchor-trust-Assay verify` automatiza la
 comprobación reescaneando el activo, recalculando el hash, leyendo la atestación
 on-chain e informando si coinciden:
 
 ```sh
-$ ./assay verify USDZ-GAKTLPC4ZV37SSCITQ5IS5AQ4WPF4CF4VZJQPPAROSGXMYOATF5U6XPR
+$ Anchor-trust/Anchor-trust-Assay verify USDZ-GAKTLPC4ZV37SSCITQ5IS5AQ4WPF4CF4VZJQPPAROSGXMYOATF5U6XPR
 agreement: severity 3, flags 6, hash ca9b13a6, age 4h12m0s
 ```
 
@@ -357,7 +357,7 @@ significa o bien que las fuentes del activo cambiaron desde la atestación, o bi
 que la atestación no corresponde a la evidencia que afirma. El hash no puede
 decirle cuál — para eso están `attested_at` y su propio reescaneo.
 
-`assay attestation -preimage` imprime los bytes exactos que se hashean, para que
+`Anchor-trust-Assay attestation -preimage` imprime los bytes exactos que se hashean, para que
 la comprobación pueda reimplementarse en cualquier lenguaje. La codificación está
 especificada en [contract-interface.md](../../contract-interface.md).
 
@@ -365,16 +365,16 @@ Este es el esbozo de dos comandos. [verifying.md](../../verifying.md) es el
 procedimiento completo: derivar la dirección para la red, leer la atestación, el
 escaneo `undetermined` que hace la verificación imposible en lugar de fallida, y
 la tercera causa de una discrepancia — el propio entorno del verificador, que es
-[#24](https://github.com/use-assay/Assay/issues/24) y aún no está arreglado.
+[#24](https://github.com/Anchor-trust/Anchor-trust-Assay/issues/24) y aún no está arreglado.
 
 ### O dejar que la CLI haga los tres pasos
 
-`assay verify` (issue #39) realiza el reescaneo, el recálculo del hash y la
+`Anchor-trust-Assay verify` (issue #39) realiza el reescaneo, el recálculo del hash y la
 lectura on-chain en un solo comando, y sale con código distinto de cero ante
 cualquier cosa que no sea acuerdo:
 
 ```sh
-$ ./assay verify USDZ-GAKTLPC4ZV37SSCITQ5IS5AQ4WPF4CF4VZJQPPAROSGXMYOATF5U6XPR
+$ Anchor-trust/Anchor-trust-Assay verify USDZ-GAKTLPC4ZV37SSCITQ5IS5AQ4WPF4CF4VZJQPPAROSGXMYOATF5U6XPR
 AGREE: USDZ-GAKTLPC4ZV37SSCITQ5IS5AQ4WPF4CF4VZJQPPAROSGXMYOATF5U6XPR
 on-chain attestation matches the live scan
 $ echo $?
@@ -402,10 +402,10 @@ de `is_safe` codifica on-chain).
 
 ```sh
 # fail the check when the attestation is more than an hour old
-./assay verify -max-age 3600 USDZ-GAKTLPC4ZV37SSCITQ5IS5AQ4WPF4CF4VZJQPPAROSGXMYOATF5U6XPR
+Anchor-trust/Anchor-trust-Assay verify -max-age 3600 USDZ-GAKTLPC4ZV37SSCITQ5IS5AQ4WPF4CF4VZJQPPAROSGXMYOATF5U6XPR
 
 # machine-readable verdict for scripts
-./assay verify -json AQUA-GBNZILSTVQZ4R7IKQDGHYGY2QXL5QOFJYQMXPKWRRM5PAV7Y4M67AQUA
+Anchor-trust/Anchor-trust-Assay verify -json AQUA-GBNZILSTVQZ4R7IKQDGHYGY2QXL5QOFJYQMXPKWRRM5PAV7Y4M67AQUA
 ```
 
 El comando lee el registro mediante la misma llamada simulada `get_safety` que
@@ -469,12 +469,12 @@ curl -s https://soroban-testnet.stellar.org -H 'content-type: application/json' 
 
 El segundo topic de arriba es el XDR de una dirección de contrato (`ScVal` tipo
 18, tipo de dirección 1, luego los 32 bytes crudos del id SAC). Constrúyalo para
-su activo en lugar de copiarlo: `assay registry-history` hace todo el viaje de
+su activo en lugar de copiarlo: `Anchor-trust-Assay registry-history` hace todo el viaje de
 ida y vuelta y es la implementación de referencia
-(`cmd/assay/registry_history.go`).
+(`Anchor-trust/Anchor-trust-Assay/registry_history.go`).
 
 ```sh
-assay registry-history AQUA-GBNZILSTVQZ4R7IKQDGHYGY2QXL5QOFJYQMXPKWRRM5PAV7Y4M67AQUA
+Anchor-trust-Assay registry-history AQUA-GBNZILSTVQZ4R7IKQDGHYGY2QXL5QOFJYQMXPKWRRM5PAV7Y4M67AQUA
 ```
 
 Cada resultado tiene `ledger`, `ledgerClosedAt`, `topic[]`, `value` (el map de

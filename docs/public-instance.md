@@ -1,8 +1,8 @@
-# Should Assay host a public `assay serve` instance?
+# Should Anchor-trust-Assay host a public `Anchor-trust-Assay serve` instance?
 
 **Decision (2026-11-20): no public instance for now.** The project publishes
 the scanner, the container image, and the on-chain registry, but does not
-operate a shared HTTP endpoint. An evaluator runs `assay serve` locally or from
+operate a shared HTTP endpoint. An evaluator runs `Anchor-trust-Assay serve` locally or from
 the container; there is no link to a hosted scanner.
 
 This is a decision, not an oversight. It is recorded here because a public
@@ -15,7 +15,7 @@ looks cheap until the upstream and abuse costs are written down.
 | --- | --- |
 | Testnet safety registry (`get_safety`) | Yes — a contract on Stellar testnet |
 | Scanner binary and container image | Published, run by the user |
-| `assay serve` HTTP API and UI | No hosted instance |
+| `Anchor-trust-Assay serve` HTTP API and UI | No hosted instance |
 | Attestation writes | Operator-run, not a public service |
 
 The registry answers on-chain reads without an Assay-operated web service. The
@@ -41,7 +41,7 @@ gate.
 ### Upstream load
 
 Every uncached scan calls Horizon and StellarExpert. Those are shared public
-services with rate limits that Assay does not control. A public instance turns
+services with rate limits that Anchor-trust-Assay does not control. A public instance turns
 each visitor into upstream traffic, and `/api/v1/exposure` multiplies one
 request into up to 50 scans. The caching policy in [caching.md](caching.md)
 reduces repeated work, but it does not make an unbounded public audience safe
@@ -73,7 +73,7 @@ monitoring system.
 The threat model currently puts denial of service out of scope for a specific
 reason:
 
-> Denial of service against Assay's own HTTP API — Pre-1.0 and not deployed as a
+> Denial of service against Anchor-trust-Assay's own HTTP API — Pre-1.0 and not deployed as a
 > service.
 
 Hosting one would make that sentence false. The threat model would have to move
@@ -87,13 +87,13 @@ and monitoring. Their status at the time of the decision:
 
 | Prerequisite | Status | Tracking issue |
 | --- | --- | --- |
-| Container image (static, non-root, healthcheck, history volume) | Implemented; documented in [serving.md](serving.md) | [#432](https://github.com/use-assay/Assay/issues/432) |
-| `Cache-Control` and oldest-evidence-age headers | Implemented; documented in [api.md](api.md) | [#430](https://github.com/use-assay/Assay/issues/430) |
-| UI/API schema agreement with a loud reload prompt | Implemented; `/api/v1/meta` and a per-response check | [#431](https://github.com/use-assay/Assay/issues/431) |
-| CORS policy for browser callers | Implemented; documented in [api.md](api.md) | [#433](https://github.com/use-assay/Assay/issues/433) (decision record) |
-| Global per-client rate limit and concurrency cap | Not implemented; only `/api/v1/exposure` is bounded | [#433](https://github.com/use-assay/Assay/issues/433) (umbrella until a dedicated issue exists) |
-| Monitoring, alerting, and an abuse contact | Endpoints exist (`/metrics`, `/readyz`); no hosted monitoring or contact | [#433](https://github.com/use-assay/Assay/issues/433) (umbrella until dedicated issues exist) |
-| Threat-model revision moving API DoS in scope | Not done; required before hosting | [#433](https://github.com/use-assay/Assay/issues/433) |
+| Container image (static, non-root, healthcheck, history volume) | Implemented; documented in [serving.md](serving.md) | [#432](https://github.com/Anchor-trust/Anchor-trust-Assay/issues/432) |
+| `Cache-Control` and oldest-evidence-age headers | Implemented; documented in [api.md](api.md) | [#430](https://github.com/Anchor-trust/Anchor-trust-Assay/issues/430) |
+| UI/API schema agreement with a loud reload prompt | Implemented; `/api/v1/meta` and a per-response check | [#431](https://github.com/Anchor-trust/Anchor-trust-Assay/issues/431) |
+| CORS policy for browser callers | Implemented; documented in [api.md](api.md) | [#433](https://github.com/Anchor-trust/Anchor-trust-Assay/issues/433) (decision record) |
+| Global per-client rate limit and concurrency cap | Not implemented; only `/api/v1/exposure` is bounded | [#433](https://github.com/Anchor-trust/Anchor-trust-Assay/issues/433) (umbrella until a dedicated issue exists) |
+| Monitoring, alerting, and an abuse contact | Endpoints exist (`/metrics`, `/readyz`); no hosted monitoring or contact | [#433](https://github.com/Anchor-trust/Anchor-trust-Assay/issues/433) (umbrella until dedicated issues exist) |
+| Threat-model revision moving API DoS in scope | Not done; required before hosting | [#433](https://github.com/Anchor-trust/Anchor-trust-Assay/issues/433) |
 
 The container and header work are necessary but not sufficient: the remaining
 prerequisites are operational, and they are the reason the decision is still
@@ -125,15 +125,15 @@ on-chain registry — not a URL that implies a service the project does not run.
 ## What an evaluator should do instead
 
 ```sh
-docker build -t assay .
-docker run --rm -p 8080:8080 assay
+docker build -t Anchor-trust-Assay .
+docker run --rm -p 8080:8080 Anchor-trust-Assay
 # open http://127.0.0.1:8080
 ```
 
 Or, with a Go toolchain:
 
 ```sh
-go run ./cmd/assay serve -addr :8080
+go run ./Anchor-trust/Anchor-trust-Assay serve -addr :8080
 ```
 
 Both are documented in [serving.md](serving.md). The on-chain registry is

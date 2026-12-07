@@ -39,7 +39,7 @@ toolchain that produced it.
 
 The deployment's recorded hashes are historical. They were produced before the
 toolchain was pinned, so current source does not reproduce them and a mismatch
-is **expected** — it is [#127](https://github.com/use-assay/Assay/issues/127),
+is **expected** — it is [#127](https://github.com/Anchor-trust/Anchor-trust-Assay/issues/127),
 not evidence that the source drifted. The measurement is in
 [deployment.md](deployment.md#does-the-source-still-build-what-is-deployed). Do
 not treat the deployed hash as the thing under review; reviewing the source on
@@ -119,7 +119,7 @@ disagree, the threat model wins and this document is the bug.
 | Testnet resets | Testnet state is periodically removed |
 | MEV, front-running or order flow around a gated action | The gate answers whether the asset is safe to hold, not the trade terms |
 | Reputation data accuracy | Consumed and attributed, not curated; report it upstream ([SECURITY.md](../SECURITY.md)) |
-| Denial of service against Assay's HTTP API | Not deployed as a service; fetch-layer unbounded reads **are** in scope for the scanner, not the contract |
+| Denial of service against Anchor-trust-Assay's HTTP API | Not deployed as a service; fetch-layer unbounded reads **are** in scope for the scanner, not the contract |
 
 ## Known accepted risks
 
@@ -133,7 +133,7 @@ not report the class as a new finding:
 2. **An issuer can change flags after the attestation** (class 2). Mitigated
    only by the consumer's `max_age_secs`, measured in [freshness.md](freshness.md).
 3. **A wrong listing escalates; a missing listing never reassures** (class 9).
-   The failure direction is asymmetric in Assay's favour.
+   The failure direction is asymmetric in Anchor-trust-Assay's favour.
 4. **The attester can stop writing, or revoke a correct attestation** (classes
    10 and 11). Both fail closed.
 5. **Permanent admin takeover during the pending-admin window** (class 14).

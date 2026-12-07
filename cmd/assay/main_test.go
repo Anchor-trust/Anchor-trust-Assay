@@ -11,9 +11,9 @@ import (
 	"testing"
 	"time"
 
-	"github.com/use-assay/assay/internal/attest"
-	"github.com/use-assay/assay/internal/horizon"
-	"github.com/use-assay/assay/internal/mechanics"
+	"github.com/Anchor-trust/Anchor-trust-Assay/internal/attest"
+	"github.com/Anchor-trust/Anchor-trust-Assay/internal/horizon"
+	"github.com/Anchor-trust/Anchor-trust-Assay/internal/mechanics"
 )
 
 const cliIssuer = "GA5ZSEJYB37JRC5AVCIA5MOP4RHTM335X2KGX3IHOJAPP5RE34K4KZVN"

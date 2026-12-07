@@ -11,13 +11,13 @@ en anglais, car ce sont les mots que le code et les outils emploient.
 
 # Appeler `get_safety` depuis votre contrat
 
-Comment un contrat Soroban lit une attestation Assay et refuse d'agir sur un
+Comment un contrat Soroban lit une attestation Anchor-trust-Assay et refuse d'agir sur un
 actif dont l'émetteur peut le reprendre.
 
 Tout ce qui suit s'exécute contre le déploiement testnet live :
 
 ```
-# Registre Assay sur le testnet Stellar
+# Registre Anchor-trust-Assay sur le testnet Stellar
 CBK4FBIHMDTXCUPE4E3ZDVSFJSCY5FJETTKNIQPN4LFJIKKIBLKIXQ73
 ```
 
@@ -26,7 +26,7 @@ La version complète et compilable de ce guide est
 crate du workspace avec ses tests, déployé sur le testnet à l'adresse
 `CAL5VYSWLKG367D5IYGI57XH7EMN5PLJ4CD6K3MO2HJBYYKEKPG3NKRX` et redéployé le
 2026-09-16 avec le plafond de sévérité
-([#26](https://github.com/use-assay/Assay/issues/26)). Lisez
+([#26](https://github.com/Anchor-trust/Anchor-trust-Assay/issues/26)). Lisez
 [deployment.md](../../deployment.md) pour les hashes de transaction.
 
 ## Ce à quoi vous faites confiance
@@ -60,7 +60,7 @@ petit crate `no_std` dans ce dépôt, versionné avec l'ABI du registre (#469) :
 
 ```toml
 [dependencies]
-assay-gate = { git = "https://github.com/use-assay/Assay", rev = "<revision of the registry build you target>" }
+assay-gate = { git = "https://github.com/Anchor-trust/Anchor-trust-Assay", rev = "<revision of the registry build you target>" }
 ```
 
 Épinglez `rev` sur le commit du build de registre contre lequel vous intégrez —
@@ -82,7 +82,7 @@ pourquoi ils vivent dans un seul crate testé contre la dérive plutôt que dans
 chaque gate qui les recopie. Ce que signifie chaque bit est dans le tableau
 ci-dessous ; `CAPABILITY_MASK` sélectionne les trois bits de pouvoir et existe
 parce que choisir « les bits dangereux » à la main est précisément la façon dont
-[#26](https://github.com/use-assay/Assay/issues/26) est arrivé.
+[#26](https://github.com/Anchor-trust/Anchor-trust-Assay/issues/26) est arrivé.
 
 ## 2. Décider ce que vous refusez
 
@@ -125,7 +125,7 @@ plafond et admettait DOGE sur le testnet. La source porte désormais le plafond,
 avec un test de régression reproduisant le scénario DOGE
 (`critical_by_reputation_without_capability_bits_is_refused`), et l'instance
 corrigée a été déployée le 2026-09-16 comme correctif de
-[#26](https://github.com/use-assay/Assay/issues/26). Le bloc de résultats live
+[#26](https://github.com/Anchor-trust/Anchor-trust-Assay/issues/26). Le bloc de résultats live
 ci-dessous montre la nouvelle instance ; [deployment.md](../../deployment.md)
 contient la matrice complète, y compris les motifs de refus vérifiés pour chaque
 branche.
@@ -345,12 +345,12 @@ enregistré dans [deployment.md](../../deployment.md).
 
 ## Vérifier une attestation vous-même
 
-Vous n'êtes pas obligé de croire la sévérité stockée sur parole. `assay verify`
+Vous n'êtes pas obligé de croire la sévérité stockée sur parole. `Anchor-trust-Assay verify`
 automatise la vérification en rescannant l'actif, en recalculant le hash, en
 lisant l'attestation on-chain et en rapportant s'ils concordent :
 
 ```sh
-$ ./assay verify USDZ-GAKTLPC4ZV37SSCITQ5IS5AQ4WPF4CF4VZJQPPAROSGXMYOATF5U6XPR
+$ Anchor-trust/Anchor-trust-Assay verify USDZ-GAKTLPC4ZV37SSCITQ5IS5AQ4WPF4CF4VZJQPPAROSGXMYOATF5U6XPR
 agreement: severity 3, flags 6, hash ca9b13a6, age 4h12m0s
 ```
 
@@ -362,7 +362,7 @@ l'attestation ne correspond pas à la preuve qu'elle prétend. Le hash ne peut p
 vous dire laquelle — c'est à cela que servent `attested_at` et votre propre
 rescan.
 
-`assay attestation -preimage` imprime les octets exacts hachés, pour que la
+`Anchor-trust-Assay attestation -preimage` imprime les octets exacts hachés, pour que la
 vérification puisse être réimplémentée dans n'importe quel langage. L'encodage
 est spécifié dans [contract-interface.md](../../contract-interface.md).
 
@@ -370,17 +370,17 @@ C'est l'esquisse en deux commandes. [verifying.md](../../verifying.md) est la
 procédure complète : dériver l'adresse pour le réseau, lire l'attestation, le
 scan `undetermined` qui rend la vérification impossible plutôt qu'échouée, et la
 troisième cause d'une divergence — l'environnement du vérificateur lui-même, qui
-est [#24](https://github.com/use-assay/Assay/issues/24) et n'est pas encore
+est [#24](https://github.com/Anchor-trust/Anchor-trust-Assay/issues/24) et n'est pas encore
 corrigé.
 
 ### Ou laisser la CLI faire les trois étapes
 
-`assay verify` (issue #39) effectue le rescan, le recalcul de hash et la lecture
+`Anchor-trust-Assay verify` (issue #39) effectue le rescan, le recalcul de hash et la lecture
 on-chain en une seule commande, et sort avec un code non nul pour tout autre
 résultat que l'accord :
 
 ```sh
-$ ./assay verify USDZ-GAKTLPC4ZV37SSCITQ5IS5AQ4WPF4CF4VZJQPPAROSGXMYOATF5U6XPR
+$ Anchor-trust/Anchor-trust-Assay verify USDZ-GAKTLPC4ZV37SSCITQ5IS5AQ4WPF4CF4VZJQPPAROSGXMYOATF5U6XPR
 AGREE: USDZ-GAKTLPC4ZV37SSCITQ5IS5AQ4WPF4CF4VZJQPPAROSGXMYOATF5U6XPR
 on-chain attestation matches the live scan
 $ echo $?
@@ -409,10 +409,10 @@ la politique de fraîcheur appartient à l'appelant (la même politique que
 
 ```sh
 # fail the check when the attestation is more than an hour old
-./assay verify -max-age 3600 USDZ-GAKTLPC4ZV37SSCITQ5IS5AQ4WPF4CF4VZJQPPAROSGXMYOATF5U6XPR
+Anchor-trust/Anchor-trust-Assay verify -max-age 3600 USDZ-GAKTLPC4ZV37SSCITQ5IS5AQ4WPF4CF4VZJQPPAROSGXMYOATF5U6XPR
 
 # machine-readable verdict for scripts
-./assay verify -json AQUA-GBNZILSTVQZ4R7IKQDGHYGY2QXL5QOFJYQMXPKWRRM5PAV7Y4M67AQUA
+Anchor-trust/Anchor-trust-Assay verify -json AQUA-GBNZILSTVQZ4R7IKQDGHYGY2QXL5QOFJYQMXPKWRRM5PAV7Y4M67AQUA
 ```
 
 La commande lit le registre via le même appel `get_safety` simulé que `make
@@ -477,12 +477,12 @@ curl -s https://soroban-testnet.stellar.org -H 'content-type: application/json' 
 
 Le second topic ci-dessus est le XDR d'une adresse de contrat (`ScVal` type 18,
 type d'adresse 1, puis les 32 octets bruts de l'id SAC). Construisez-le pour
-votre actif plutôt que de le copier : `assay registry-history` fait tout
+votre actif plutôt que de le copier : `Anchor-trust-Assay registry-history` fait tout
 l'aller-retour et est l'implémentation de référence
-(`cmd/assay/registry_history.go`).
+(`Anchor-trust/Anchor-trust-Assay/registry_history.go`).
 
 ```sh
-assay registry-history AQUA-GBNZILSTVQZ4R7IKQDGHYGY2QXL5QOFJYQMXPKWRRM5PAV7Y4M67AQUA
+Anchor-trust-Assay registry-history AQUA-GBNZILSTVQZ4R7IKQDGHYGY2QXL5QOFJYQMXPKWRRM5PAV7Y4M67AQUA
 ```
 
 Chaque résultat a `ledger`, `ledgerClosedAt`, `topic[]`, `value` (la map de

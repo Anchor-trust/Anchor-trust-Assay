@@ -1,6 +1,6 @@
-# Assay HTTP API
+# Anchor-trust-Assay HTTP API
 
-`assay serve` exposes one HTTP surface: the scan API, the observation history,
+`Anchor-trust-Assay serve` exposes one HTTP surface: the scan API, the observation history,
 the exposure page, the operational probes, and a single-file UI.
 
 **Two references exist, with one job each:**
@@ -83,20 +83,20 @@ Content-Security-Policy: default-src 'none'; script-src 'sha256-...'; style-src 
 
 In public deployments behind a reverse proxy (such as nginx, Caddy, or a cloud load balancer), `r.RemoteAddr` is the IP of the proxy peer. Without proxy awareness, all clients connecting through that proxy share a single rate-limiting bucket.
 
-To key rate limiters on the real client IP, pass `-trusted-proxies CIDR[,CIDR...]` to `assay serve`:
+To key rate limiters on the real client IP, pass `-trusted-proxies CIDR[,CIDR...]` to `Anchor-trust-Assay serve`:
 
 ```sh
-assay serve -addr 127.0.0.1:8080 -trusted-proxies 127.0.0.1/32,10.0.0.0/8
+Anchor-trust-Assay serve -addr 127.0.0.1:8080 -trusted-proxies 127.0.0.1/32,10.0.0.0/8
 ```
 
-When the immediate connecting peer is within a configured trusted CIDR, Assay inspects `X-Forwarded-For` from right to left, skipping trusted intermediate hops, and keys the rate limiter on the first untrusted IP address. If the connecting peer is not in any trusted CIDR, `X-Forwarded-For` is ignored and the peer IP is used directly, preventing untrusted callers from forging their own rate limit bucket. The chosen client key is recorded in structured logs as `client_key`.
+When the immediate connecting peer is within a configured trusted CIDR, Anchor-trust-Assay inspects `X-Forwarded-For` from right to left, skipping trusted intermediate hops, and keys the rate limiter on the first untrusted IP address. If the connecting peer is not in any trusted CIDR, `X-Forwarded-For` is ignored and the peer IP is used directly, preventing untrusted callers from forging their own rate limit bucket. The chosen client key is recorded in structured logs as `client_key`.
 
 ### Reverse proxy configuration example (nginx)
 
 ```nginx
 server {
     listen 443 ssl http2;
-    server_name assay.example.com;
+    server_name Anchor-trust-Assay.example.com;
 
     location / {
         proxy_pass http://127.0.0.1:8080;
@@ -239,8 +239,8 @@ Status codes:
   identifier naming the native asset — see above.
 - `404 Not Found`: asset not found on the ledger.
 - `429 Too Many Requests`: scan rate limit exceeded (only when the embedding
-  program sets `Server.ScanLimiter`; `assay serve` does not). `Retry-After`
-  gives the wait in seconds. Public deployments of `assay serve` should limit
+  program sets `Server.ScanLimiter`; `Anchor-trust-Assay serve` does not). `Retry-After`
+  gives the wait in seconds. Public deployments of `Anchor-trust-Assay serve` should limit
   this endpoint at the reverse proxy to protect the shared Horizon and
   StellarExpert upstreams ([serving.md](serving.md#rate-limits)).
 - `502 Bad Gateway`: the scan failed on an underlying network or upstream
@@ -270,7 +270,7 @@ An empty `holder=` is the same as leaving it out.
 
 **Muxed (`M…`) holders.** Exchanges hand depositors muxed addresses, and a
 muxed account is a naming convention rather than a ledger entry: it identifies a
-base `G…` account plus a 64-bit multiplexing id (SEP-23). Assay decodes the
+base `G…` account plus a 64-bit multiplexing id (SEP-23). Anchor-trust-Assay decodes the
 address, performs the trustline lookup against the base account, and records in
 the trustline evidence that the resolution happened — naming the original `M…`
 address, its id, and the `G…` account that was read. The severity is unaffected,
@@ -298,7 +298,7 @@ finding and in the two `trustline_*` mechanics only.
 **Not for attestation.** A holder scan adds holder-specific evidence, so its
 `evidence_hash` differs from the plain scan's, and a holder who does not hold
 the asset makes the report undetermined. Attestations are always derived from
-plain scans (`assay attestation` takes no holder).
+plain scans (`Anchor-trust-Assay attestation` takes no holder).
 
 Example: a holder whose trustline predates the issuer's clawback flag.
 
@@ -551,7 +551,7 @@ Response:
   `unattested_count`, `stale_count`, and `oldest_attestation` (`asset`,
   `attested_at`, `age_secs`).
 
-  It is configured with `assay serve -attested FILE`, where `FILE` is in the
+  It is configured with `Anchor-trust-Assay serve -attested FILE`, where `FILE` is in the
   [`attested.json`](../attested.json) format. The server derives each asset's
   Stellar Asset Contract address for the file's `network`, reads
   `get_safety` from the file's `contract_id` through `-registry-rpc URL`
@@ -563,7 +563,7 @@ Response:
   `reason` is the parse error, and the server logs it at startup.
 
   ```sh
-  assay serve -attested attested.json -staleness-window 36h
+  Anchor-trust-Assay serve -attested attested.json -staleness-window 36h
   ```
 
 Status codes:

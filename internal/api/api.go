@@ -1,4 +1,4 @@
-// Package api serves the Assay HTTP interface and the single-file UI.
+// Package api serves the Anchor-trust-Assay HTTP interface and the single-file UI.
 package api
 
 import (
@@ -15,12 +15,12 @@ import (
 	"sync"
 	"time"
 
-	"github.com/use-assay/assay/internal/history"
-	"github.com/use-assay/assay/internal/horizon"
-	"github.com/use-assay/assay/internal/mechanics"
-	"github.com/use-assay/assay/internal/scan"
-	"github.com/use-assay/assay/internal/stellarexpert"
-	"github.com/use-assay/assay/internal/temporal"
+	"github.com/Anchor-trust/Anchor-trust-Assay/internal/history"
+	"github.com/Anchor-trust/Anchor-trust-Assay/internal/horizon"
+	"github.com/Anchor-trust/Anchor-trust-Assay/internal/mechanics"
+	"github.com/Anchor-trust/Anchor-trust-Assay/internal/scan"
+	"github.com/Anchor-trust/Anchor-trust-Assay/internal/stellarexpert"
+	"github.com/Anchor-trust/Anchor-trust-Assay/internal/temporal"
 )
 
 //go:embed ui/index.html
@@ -70,7 +70,7 @@ type Server struct {
 	// When nil, no rate limit is applied — nil means "off", not "default".
 	// The limit is intentionally off by default for local use and development;
 	// public deployments should configure this to protect upstream services
-	// (Horizon, StellarExpert) from being hammered under Assay's User-Agent.
+	// (Horizon, StellarExpert) from being hammered under Anchor-trust-Assay's User-Agent.
 	ScanLimiter *RateLimiter
 	// EventsLimiter bounds concurrent SSE connections for GET /api/v1/events.
 	// When nil, Handler installs a default limiter.

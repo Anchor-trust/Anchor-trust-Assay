@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# The Assay merge gate.
+# The Anchor-trust-Assay merge gate.
 #
 # Fails when a pull request touches a maintainer-owned safety-critical path or
 # a dependency file, so branch protection can hold the PR for review instead of

@@ -8,16 +8,16 @@
 # separately in the report — an outage on one never silences another.
 #
 # Usage (single list):
-#   assay scan -asset-lists https://api.stellar.expert/explorer/public/asset-list/top50 USDC-GA5Z...
+#   Anchor-trust-Assay scan -asset-lists https://api.stellar.expert/explorer/public/asset-list/top50 USDC-GA5Z...
 #
 # Usage (multiple lists):
-#   assay scan \
+#   Anchor-trust-Assay scan \
 #     -asset-lists https://api.stellar.expert/explorer/public/asset-list/top50 \
 #     -asset-lists https://lobstr.co/api/v1/sep/assets/curated.json \
 #     USDC-GA5Z...
 #
 # Comma-separated form also accepted:
-#   assay scan -asset-lists https://api.stellar.expert/explorer/public/asset-list/top50,https://lobstr.co/api/v1/sep/assets/curated.json USDC-GA5Z...
+#   Anchor-trust-Assay scan -asset-lists https://api.stellar.expert/explorer/public/asset-list/top50,https://lobstr.co/api/v1/sep/assets/curated.json USDC-GA5Z...
 
 # StellarExpert Top 50 (pubnet)
 # Named in SEP-0042 as a reference implementation of the format.

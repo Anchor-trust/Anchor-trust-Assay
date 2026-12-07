@@ -1,7 +1,7 @@
 # The attestation writer pipeline
 
 **Status: design. Not implemented, deliberately.** This document answers the
-open questions in [#8](https://github.com/use-assay/Assay/issues/8) so that the
+open questions in [#8](https://github.com/Anchor-trust/Anchor-trust-Assay/issues/8) so that the
 trust model can be agreed before any code lands. No `cmd/assay-attester`
 exists yet; nothing here is on the critical path of the scanner or the
 contract.
@@ -21,8 +21,8 @@ consumes but does not re-derive.
 
 ## The pipeline in one paragraph
 
-A scheduled process scans assets exactly as `assay scan` does, derives
-attestation arguments exactly as `assay attestation` does — via
+A scheduled process scans assets exactly as `Anchor-trust-Assay scan` does, derives
+attestation arguments exactly as `Anchor-trust-Assay attestation` does — via
 [`attest.FromReport`](../internal/attest/attest.go), with no path that lets a
 hand-written severity reach the chain — and submits them to the registry. A
 watcher re-scans the issuers of already-attested assets on a short interval
@@ -38,8 +38,8 @@ stop writing.
 **Decision for the first implementation: the single admin key the contract
 already assumes.** The registry's `attest` requires the admin's authorization,
 and there is no threshold mechanism to use — building one is
-[#88](https://github.com/use-assay/Assay/issues/88) and needs a stated threat
-model ([#30](https://github.com/use-assay/Assay/issues/30)) before a scheme
+[#88](https://github.com/Anchor-trust/Anchor-trust-Assay/issues/88) and needs a stated threat
+model ([#30](https://github.com/Anchor-trust/Anchor-trust-Assay/issues/30)) before a scheme
 can be chosen. This is a limitation, stated as such in
 [contract-interface.md](contract-interface.md#not-done-yet), and it caps what
 the first pipeline is *for*: it can make the testnet registry useful and
@@ -55,7 +55,7 @@ The key lives in the `assay-attester` stellar CLI identity
 ([deployment.md](deployment.md) records its address). Key custody and rotation
 procedure are operational concerns documented in
 [attester-key.md](attester-key.md) and tracked as
-[#150](https://github.com/use-assay/Assay/issues/150); this design only
+[#150](https://github.com/Anchor-trust/Anchor-trust-Assay/issues/150); this design only
 requires that the pipeline never accepts a seed file path from a report or a
 scan — the key is configuration, and the pipeline fails to start without it
 rather than falling back to an unsigned simulation that *looks* like success.
@@ -77,15 +77,15 @@ What the hash binds: every claim the report consumed, attributed by source and
 URL, plus the severity, base severity, escalation state, mechanic bitset and
 accountability they produced. A verifier can re-scan and reproduce it exactly —
 with one known, documented exception: reports whose evidence embeds
-machine-dependent transport text ([#24](https://github.com/use-assay/Assay/issues/24),
+machine-dependent transport text ([#24](https://github.com/Anchor-trust/Anchor-trust-Assay/issues/24),
 three of the ten on-chain hashes). The
 [evidence-only detector](transitions.md#evidence-only-changes) exists to
 classify exactly that case when a verifier hits it.
 
 What the hash does **not** bind: the scanner version
-([#40](https://github.com/use-assay/Assay/issues/40)), the network
-([#41](https://github.com/use-assay/Assay/issues/41)), or the check-set
-identity ([#42](https://github.com/use-assay/Assay/issues/42)). Until those
+([#40](https://github.com/Anchor-trust/Anchor-trust-Assay/issues/40)), the network
+([#41](https://github.com/Anchor-trust/Anchor-trust-Assay/issues/41)), or the check-set
+identity ([#42](https://github.com/Anchor-trust/Anchor-trust-Assay/issues/42)). Until those
 land, `evidence_hash` proves *that* evidence produced this attestation, not
 *which code* turned the evidence into the verdict. See the threat model below.
 
@@ -193,7 +193,7 @@ re-attesting. Three mechanisms, in increasing order of honesty:
    rather than the *process*: it also catches a pipeline that runs green but
    writes to the wrong contract ID.
 
-The runbook for these alerts is [#115](https://github.com/use-assay/Assay/issues/115);
+The runbook for these alerts is [#115](https://github.com/Anchor-trust/Anchor-trust-Assay/issues/115);
 source-specific outage response is in [source-outage.md](source-outage.md).
 This design specifies what is observable, not who gets paged.
 
@@ -270,7 +270,7 @@ The rules, which `scripts/test-attest-run.sh` pins:
 performs the full path — scan, derive `Params` via `FromReport`, including the
 confiscation-invariant and undetermined re-checks, derive the SAC address for
 the target network — and then **stops before signing**. It prints, per asset,
-the same triple `assay attestation -raw` produces plus the derived SAC
+the same triple `Anchor-trust-Assay attestation -raw` produces plus the derived SAC
 address, and exits:
 
 - `0` — every asset produced a submission-ready `Params` (would-attest);
@@ -319,9 +319,9 @@ compromised it.
   and `high` for an asset it does not like. Nothing on-chain prevents this;
   the contract cannot check an `evidence_hash`, it only stores it.
 - **Overwrite** an existing attestation. `attest` keeps no history
-  ([#92](https://github.com/use-assay/Assay/issues/92)), so the overwritten
+  ([#92](https://github.com/Anchor-trust/Anchor-trust-Assay/issues/92)), so the overwritten
   values are gone. `revoke`
-  ([#86](https://github.com/use-assay/Assay/issues/86)) lets an honest admin
+  ([#86](https://github.com/Anchor-trust/Anchor-trust-Assay/issues/86)) lets an honest admin
   withdraw a bad write rather than overwrite it, but the same key can also
   revoke a *correct* attestation. That is a denial of service, and it fails
   closed. `revoke` is in the contract source but not yet on the live testnet
@@ -341,15 +341,15 @@ compromised it.
   control. A consumer that gates *without* verifying hashes is still fully
   exposed to a malicious writer.
 - *It does not survive a scanner downgrade*
-  ([#104](https://github.com/use-assay/Assay/issues/104)). If the attacker
+  ([#104](https://github.com/Anchor-trust/Anchor-trust-Assay/issues/104)). If the attacker
   controls which code runs, the hash is internally consistent with whatever
   the compromised scanner concluded. Version binding
-  ([#40](https://github.com/use-assay/Assay/issues/40)) and check-set binding
-  ([#42](https://github.com/use-assay/Assay/issues/42)) narrow this; nothing
+  ([#40](https://github.com/Anchor-trust/Anchor-trust-Assay/issues/40)) and check-set binding
+  ([#42](https://github.com/Anchor-trust/Anchor-trust-Assay/issues/42)) narrow this; nothing
   eliminates it except threshold attestation.
 - *It does not bind the network* — closed. The preimage binds the network
   passphrase from `assay-evidence-v3` on
-  ([#41](https://github.com/use-assay/Assay/issues/41)), so a testnet scan and
+  ([#41](https://github.com/Anchor-trust/Anchor-trust-Assay/issues/41)), so a testnet scan and
   a pubnet scan of the same code+issuer no longer hash identically, and the
   scanner refuses to run when its network cannot be determined before any
   fetch. See [contract-interface.md](contract-interface.md), "The preimage
@@ -358,8 +358,8 @@ compromised it.
 **Consequence for the deployment claim this design is allowed to make:** the
 testnet pipeline demonstrates and exercises the machinery. It does not make
 the registry trustworthy; that requires the multi-attestor work
-([#88](https://github.com/use-assay/Assay/issues/88)) behind a signed threat
-model ([#30](https://github.com/use-assay/Assay/issues/30)). This document
+([#88](https://github.com/Anchor-trust/Anchor-trust-Assay/issues/88)) behind a signed threat
+model ([#30](https://github.com/Anchor-trust/Anchor-trust-Assay/issues/30)). This document
 asks for maintainer sign-off on exactly that scope boundary.
 
 ## Verified against live surfaces, 2026-09-25
@@ -388,15 +388,15 @@ asks for maintainer sign-off on exactly that scope boundary.
 
 ## What this document does not decide
 
-- Revocation ([#86](https://github.com/use-assay/Assay/issues/86)),
-  TTL extension ([#87](https://github.com/use-assay/Assay/issues/87)),
-  multi-attestor ([#88](https://github.com/use-assay/Assay/issues/88)),
-  admin rotation ([#89](https://github.com/use-assay/Assay/issues/89)),
-  key custody ([#150](https://github.com/use-assay/Assay/issues/150), see
+- Revocation ([#86](https://github.com/Anchor-trust/Anchor-trust-Assay/issues/86)),
+  TTL extension ([#87](https://github.com/Anchor-trust/Anchor-trust-Assay/issues/87)),
+  multi-attestor ([#88](https://github.com/Anchor-trust/Anchor-trust-Assay/issues/88)),
+  admin rotation ([#89](https://github.com/Anchor-trust/Anchor-trust-Assay/issues/89)),
+  key custody ([#150](https://github.com/Anchor-trust/Anchor-trust-Assay/issues/150), see
   [attester-key.md](attester-key.md)),
   the re-attestation runbook
-  ([#145](https://github.com/use-assay/Assay/issues/145)).
+  ([#145](https://github.com/Anchor-trust/Anchor-trust-Assay/issues/145)).
 - Whether `undetermined` belongs in the preimage
-  ([#43](https://github.com/use-assay/Assay/issues/43)) — irrelevant here,
+  ([#43](https://github.com/Anchor-trust/Anchor-trust-Assay/issues/43)) — irrelevant here,
   because undetermined reports are refused before a preimage would be hashed
   into an attestation.

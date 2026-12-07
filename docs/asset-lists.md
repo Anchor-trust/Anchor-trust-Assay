@@ -1,15 +1,15 @@
 # SEP-0042 asset lists
 
-Assay's consumed signals all used to come from one provider. That is a single
+Anchor-trust-Assay's consumed signals all used to come from one provider. That is a single
 point of failure twice over: if StellarExpert is unavailable, every reputation
 signal disappears at once — and if StellarExpert's directory simply does not
-carry an asset, Assay cannot tell a genuinely unlisted asset from one provider's
+carry an asset, Anchor-trust-Assay cannot tell a genuinely unlisted asset from one provider's
 blind spot.
 
 A [SEP-0042](https://github.com/stellar/stellar-protocol/blob/master/ecosystem/sep-0042.md)
 Stellar Asset List (SAL) is a standardised, publisher-agnostic format for
 curated asset metadata, so support here is per-format rather than per-vendor:
-any list publishing it can be consumed, and none of them is built into Assay.
+any list publishing it can be consumed, and none of them is built into Anchor-trust-Assay.
 
 ## What a list is, and what it is not
 
@@ -26,9 +26,9 @@ and, in its security considerations:
 
 So a list is **one provider's opinion of what assets exist**, with metadata
 attached. It is not a safety rating, a certification, or an adversarial
-judgment. Assay treats it exactly that way:
+judgment. Anchor-trust-Assay treats it exactly that way:
 
-| Situation | What Assay reports | What it does **not** do |
+| Situation | What Anchor-trust-Assay reports | What it does **not** do |
 | --- | --- | --- |
 | The asset is in list A | Evidence: `listed as "…" (org "…", domain "…") in list "A"` | Does not lower severity, does not set a mechanic, does not escalate |
 | The asset is not in list B | Evidence: `not present in list "B"` | Does not treat it as an observation of anything |
@@ -54,11 +54,11 @@ the two kinds of claim apart. See [severity-model.md](severity-model.md).
 Instead a deployment opts in:
 
 ```sh
-assay scan -asset-lists https://api.stellar.expert/explorer/public/asset-list/top50 \
+Anchor-trust-Assay scan -asset-lists https://api.stellar.expert/explorer/public/asset-list/top50 \
            -asset-lists https://lobstr.co/api/v1/sep/assets/curated.json \
            CODE-ISSUER
 
-assay serve -asset-lists https://example.org/my-list.json   # comma-separated works too
+Anchor-trust-Assay serve -asset-lists https://example.org/my-list.json   # comma-separated works too
 ```
 
 Both `-asset-lists=a,b` and `-asset-lists=a -asset-lists=b` are accepted. The
@@ -77,7 +77,7 @@ the same reasoning that led to caching StellarExpert's answers. The cache never
 re-stamps: a hit returns the list with its **original** `FetchedAt`, so the
 report's `retrieved_at` for that list still says when it was actually fetched.
 Expiry always means a re-fetch, and a failed fetch is never cached. The window
-is a documented Assay choice — no list advertises one — and a deployment can
+is a documented Anchor-trust-Assay choice — no list advertises one — and a deployment can
 disable caching with `TTL: 0` on `assetlist.Options`, surfaced as
 `scan.Options.AssetListTTL`; `-no-cache` disables it too. See
 [caching.md](caching.md).
@@ -152,7 +152,7 @@ The short version:
   document with no name cannot be attributed to anyone.
 - Entry level: `code`, `issuer`, `contract`, `name`, `org`, `domain`, `icon`,
   `decimals`, `comment`. A list publishes either the classic `code`+`issuer`
-  pair or a Soroban `contract` (or both), so Assay matches on both — a classic
+  pair or a Soroban `contract` (or both), so Anchor-trust-Assay matches on both — a classic
   asset's contract address is derived from its code and issuer, and Horizon
   reports it on the asset record already fetched.
 - Codes are compared case-sensitively: Stellar asset codes are case-sensitive,
@@ -168,7 +168,7 @@ additional information specified by the provider"). It is carried through as
 published and never interpreted. Searching prose for scam keywords would be
 writing a scam heuristic over someone else's curation — which
 [CONTRIBUTING.md](../CONTRIBUTING.md) forbids outright, and which would make
-Assay assert a conclusion no provider actually made.
+Anchor-trust-Assay assert a conclusion no provider actually made.
 
 ## Licence and terms
 
@@ -177,7 +177,7 @@ Assay assert a conclusion no provider actually made.
   (Apache-2.0). Draft status is why this is consumed defensively: the schema is
   a complete list of permitted fields (`additionalProperties: false` at both
   levels), so an unknown field is a decoding surprise rather than data.
-- **Each list carries its own terms.** They are not all the same, and Assay does
+- **Each list carries its own terms.** They are not all the same, and Anchor-trust-Assay does
   not assume they are. The one list used as a fixture — StellarExpert's Top 50 —
   comes from an API documented as MIT-licensed; its own description states that
   the assets "were not verified by StellarExpert team" and that StellarExpert

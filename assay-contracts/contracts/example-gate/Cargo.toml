@@ -17,7 +17,7 @@ assay-gate = { path = "../../crates/assay-gate" }
 
 # Only the tests depend on the registry crate. The gate itself talks to the
 # deployed registry through a declared interface, exactly as a third-party
-# integrator would, with no build-time dependency on Assay.
+# integrator would, with no build-time dependency on Anchor-trust-Assay.
 [dev-dependencies]
 soroban-sdk = { version = "29.0.1", features = ["testutils"] }
 assay-safety-registry = { path = "../safety-registry" }

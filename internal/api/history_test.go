@@ -9,10 +9,10 @@ import (
 	"testing"
 	"time"
 
-	"github.com/use-assay/assay/internal/api"
-	"github.com/use-assay/assay/internal/history"
-	"github.com/use-assay/assay/internal/mechanics"
-	"github.com/use-assay/assay/internal/temporal"
+	"github.com/Anchor-trust/Anchor-trust-Assay/internal/api"
+	"github.com/Anchor-trust/Anchor-trust-Assay/internal/history"
+	"github.com/Anchor-trust/Anchor-trust-Assay/internal/mechanics"
+	"github.com/Anchor-trust/Anchor-trust-Assay/internal/temporal"
 )
 
 const (

@@ -4,7 +4,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/use-assay/assay/internal/mechanics"
+	"github.com/Anchor-trust/Anchor-trust-Assay/internal/mechanics"
 )
 
 func TestOldestEvidenceAge(t *testing.T) {

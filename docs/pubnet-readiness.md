@@ -1,6 +1,6 @@
 # Pubnet readiness checklist
 
-Assay is deployed on testnet only. [threat-model.md](threat-model.md) says
+Anchor-trust-Assay is deployed on testnet only. [threat-model.md](threat-model.md) says
 testnet is **not a candidate for mainnet**, and the reasons are spread across
 [threat-model.md](threat-model.md), [deployment.md](deployment.md) and
 [multi-attestor.md](multi-attestor.md). This page consolidates them into one
@@ -16,13 +16,13 @@ is tracked separately. Status below distinguishes "in the repository" from
 
 | # | Condition | Status | Tracking issue |
 | --- | --- | --- | --- |
-| 1 | **Threshold attestation** — more than one attestor must agree before an admission, so one compromised key cannot write any verdict | Source only: quorum reads exist, but no entrypoint writes multi-attestor records and the live registry is single-admin | [#88](https://github.com/use-assay/Assay/issues/88) |
-| 2 | **Live revoke** — a wrong attestation can be withdrawn and indexers see the withdrawal, not only an overwrite | Source only: `revoke` is implemented and tested, but the live registry predates it and cannot be upgraded | [#86](https://github.com/use-assay/Assay/issues/86) |
-| 3 | **Rotation** — the attester/admin key can be handed over without redeploying and re-attesting the corpus | Source only: two-step `transfer_admin`/`accept_admin` is implemented and tested; the live registry predates it | [#89](https://github.com/use-assay/Assay/issues/89) |
-| 4 | **Re-attestation automation** — attestations stay inside a known freshness window without a human | Done: runbook and scheduler semantics are documented and the freshness window is measured | [#145](https://github.com/use-assay/Assay/issues/145) |
-| 5 | **Key custody** — who holds the attester key, where it lives, and what happens on loss or compromise | Done: custody, loss and compromise response, and rotation limits are documented | [#150](https://github.com/use-assay/Assay/issues/150) |
-| 6 | **Reproducible scanner** — a third party can rebuild the binary and reproduce the evidence hashes bit-for-bit | Done: reproducible build and rebuild procedure are documented | [#281](https://github.com/use-assay/Assay/issues/281) |
-| 7 | **Audit** — every write and withdrawal has an on-chain trail an indexer can reconstruct | Source only: `attest` events carry the full stored record and `revoke` events exist; the live registry predates them | [#92](https://github.com/use-assay/Assay/issues/92) |
+| 1 | **Threshold attestation** — more than one attestor must agree before an admission, so one compromised key cannot write any verdict | Source only: quorum reads exist, but no entrypoint writes multi-attestor records and the live registry is single-admin | [#88](https://github.com/Anchor-trust/Anchor-trust-Assay/issues/88) |
+| 2 | **Live revoke** — a wrong attestation can be withdrawn and indexers see the withdrawal, not only an overwrite | Source only: `revoke` is implemented and tested, but the live registry predates it and cannot be upgraded | [#86](https://github.com/Anchor-trust/Anchor-trust-Assay/issues/86) |
+| 3 | **Rotation** — the attester/admin key can be handed over without redeploying and re-attesting the corpus | Source only: two-step `transfer_admin`/`accept_admin` is implemented and tested; the live registry predates it | [#89](https://github.com/Anchor-trust/Anchor-trust-Assay/issues/89) |
+| 4 | **Re-attestation automation** — attestations stay inside a known freshness window without a human | Done: runbook and scheduler semantics are documented and the freshness window is measured | [#145](https://github.com/Anchor-trust/Anchor-trust-Assay/issues/145) |
+| 5 | **Key custody** — who holds the attester key, where it lives, and what happens on loss or compromise | Done: custody, loss and compromise response, and rotation limits are documented | [#150](https://github.com/Anchor-trust/Anchor-trust-Assay/issues/150) |
+| 6 | **Reproducible scanner** — a third party can rebuild the binary and reproduce the evidence hashes bit-for-bit | Done: reproducible build and rebuild procedure are documented | [#281](https://github.com/Anchor-trust/Anchor-trust-Assay/issues/281) |
+| 7 | **Audit** — every write and withdrawal has an on-chain trail an indexer can reconstruct | Source only: `attest` events carry the full stored record and `revoke` events exist; the live registry predates them | [#92](https://github.com/Anchor-trust/Anchor-trust-Assay/issues/92) |
 
 ## Reading the statuses
 

@@ -10,13 +10,13 @@ Status: Draft
 Created: 2026-10-20
 Updated: 2026-10-20
 Version: 0.0.1
-Discussion: https://github.com/use-assay/Assay/issues/366
+Discussion: https://github.com/Anchor-trust/Anchor-trust-Assay/issues/366
 ```
 
-This draft is maintained in Assay's repository pending a maintainer decision
+This draft is maintained in Anchor-trust-Assay's repository pending a maintainer decision
 on whether to submit it to
 [stellar/stellar-protocol](https://github.com/stellar/stellar-protocol)
-([#366](https://github.com/use-assay/Assay/issues/366)). Per the SEP process,
+([#366](https://github.com/Anchor-trust/Anchor-trust-Assay/issues/366)). Per the SEP process,
 no SEP number has been self-assigned; on submission the file would be renamed
 `sep_asset_safety_attestation.md`, placed in `ecosystem/`, and a maintainer
 would assign the number. Sections follow the official
@@ -36,7 +36,7 @@ the interface that answers that question on-chain: a `Safety` record
 helpers, and a canonical encoding of the evidence behind an attestation so
 that anyone can re-derive and verify the hash independently of who wrote it.
 Any attester can produce attestations in this format, and any consumer can
-verify them without adopting Assay's scanner.
+verify them without adopting Anchor-trust-Assay's scanner.
 
 ## Dependencies
 
@@ -56,9 +56,9 @@ proposals, informative:
 
 ## Motivation
 
-A safety attestation is only worth as many eyes as it can survive. Assay's
+A safety attestation is only worth as many eyes as it can survive. Anchor-trust-Assay's
 registry — `get_safety`, the severity/mechanic bitset, and the
-`evidence_hash` preimage — exists today only in Assay's own documentation and
+`evidence_hash` preimage — exists today only in Anchor-trust-Assay's own documentation and
 implementation ([contract-interface.md](contract-interface.md)). That makes
 three ecosystem problems unsolved:
 
@@ -74,9 +74,9 @@ three ecosystem problems unsolved:
    anyone can re-scan the same evidence and reproduce the digest. That
    property is currently defined by a document inside the producing project;
    without a standalone specification and a language-neutral conformance
-   suite, only an Assay reader can follow it.
+   suite, only an Anchor-trust-Assay reader can follow it.
 3. **Assay-specific choices and interoperable choices are entangled.** The
-   `assay-evidence-vN` tag names, Assay's check IDs, and Assay's contract
+   `assay-evidence-vN` tag names, Anchor-trust-Assay's check IDs, and Anchor-trust-Assay's contract
    entrypoint batch sizes sit next to choices any implementation needs —
    the bit positions, the `Option` semantics, the versioned preimage layout.
    A standards-track document is where that separation can be stated once and
@@ -135,7 +135,7 @@ pub struct Safety {
 }
 ```
 
-- `severity` MUST be in `0..=4` (table below). The value `5` (used by Assay
+- `severity` MUST be in `0..=4` (table below). The value `5` (used by Anchor-trust-Assay
   internally for "flags never read") is not a level; a registry MUST reject
   it at write time rather than store it as an answer.
 - `flags` is an unsigned 32-bit bitset whose defined positions are `0..=5`
@@ -228,7 +228,7 @@ pub fn version(env: Env) -> u32;
   and a large settlement window legitimately differ.
 - `version()` returns an interface version, bumped by exactly one on every
   breaking change to this specification's shapes or signatures; purely
-  additive read-only entrypoints do not bump it. (Assay's reference
+  additive read-only entrypoints do not bump it. (Anchor-trust-Assay's reference
   implementation is currently at version `1`.)
 
 ### Registry writes
@@ -247,7 +247,7 @@ pub fn revoke(env: Env, asset: Address) -> Result<(), Error>;
   address must not leave a standing claim behind. Overwriting is not
   retraction — a corrected claim is a new `attest`; a withdrawn one is a
   `revoke`.
-- **Who may write is not fixed by this specification.** The current Assay
+- **Who may write is not fixed by this specification.** The current Anchor-trust-Assay
   deployment uses a single admin address; the recommended design
   (multi-attestor Scheme C) keys storage by `(attestor, asset)` and
   authorizes each attestor's own write. See
@@ -444,7 +444,7 @@ safe-char       = %x00-09 / %x0B-0C / %x0E-5B / %x5D-FF
 #### Conformance
 
 An implementation MUST be able to validate itself without reading any other
-implementation's source. The reference material shipped with Assay is
+implementation's source. The reference material shipped with Anchor-trust-Assay is
 language-neutral for exactly this purpose:
 
 - [`conformance/cases.json`](../conformance/cases.json) — one JSON object per
@@ -476,14 +476,14 @@ except where this table says otherwise.
 | Version-selection rule (refuse unencodable, never nearest-tag) | **Generalises** | |
 | Conservative max/union aggregation; Met/Unavailable/Contested | **Generalises** (extension) | Its operational parameters remain open (below). |
 | `attested_at` = ledger write time; scan time excluded from record | **Generalises** | |
-| `assay-evidence-vN` tag strings | **Assay-specific** | The *mechanism* generalises; the prefix carries Assay's name. See Open Questions. |
+| `assay-evidence-vN` tag strings | **Assay-specific** | The *mechanism* generalises; the prefix carries Anchor-trust-Assay's name. See Open Questions. |
 | Check IDs bound in `checks` (v2+) | **Assay-specific per attester** | Each attester binds its own set; a verifier compares against the set it expects. |
 | Input report JSON shape used by conformance cases | **Assay-specific** | The hashed *bytes* are the interface; the report JSON is one producer's intermediate form. |
-| `scanner` = Go module version of the Assay module (`devel` sentinel) | **Assay-specific** | Binding scanner identity generalises; this identity scheme is Assay's. |
+| `scanner` = Go module version of the Anchor-trust-Assay module (`devel` sentinel) | **Assay-specific** | Binding scanner identity generalises; this identity scheme is Anchor-trust-Assay's. |
 | Batch entrypoints (`attest_many`, `get_safety_many`), `MAX_BATCH_SIZE`, admin transfer handshake, error-code numbering, event schema, storage keys | **Assay-specific** | Current reference implementation's plumbing; nothing interoperable depends on them yet. |
 | Single-admin write authorization | **Assay-specific, transitional** | Superseded in direction by the independent-attestors extension; the write-authorization model for the standard is open. |
 | Per-holder trustline bits (Go report bits 6–7) | **Assay-specific** | Used only in per-holder scans; they are not part of the registry ABI and are never attested by the reference pipeline. Positions 6+ are undefined by this specification. |
-| Reference deployment, `assay-gate` crate, `assay` CLI, severity model document | **Assay-specific** | Implementations MAY adopt them; they are not required to interoperate. |
+| Reference deployment, `assay-gate` crate, `Anchor-trust-Assay` CLI, severity model document | **Assay-specific** | Implementations MAY adopt them; they are not required to interoperate. |
 
 ## Design Rationale
 
@@ -500,23 +500,23 @@ except where this table says otherwise.
   A protocol that can tolerate a freeze but never a confiscation needs the
   bitset, and a gate that trusts only the bitset admits escalation-only
   assets (the `48 & 6 == 0` counter-example, fixed in
-  [#26](https://github.com/use-assay/Assay/issues/26)). Both checks exist
+  [#26](https://github.com/Anchor-trust/Anchor-trust-Assay/issues/26)). Both checks exist
   because each one's blind spot is the other's strength.
 - **Why timestamps are outside the hash.** Including them would make the
   digest unverifiable after the fact and reward a re-fetch with a different
   answer. The record stores `attested_at` for freshness instead, and the
   caller decides how old is too old — a listing gate and a settlement
   network have very different tolerances.
-- **Why undetermined is outside the hash** ([#43](https://github.com/use-assay/Assay/issues/43)):
+- **Why undetermined is outside the hash** ([#43](https://github.com/Anchor-trust/Anchor-trust-Assay/issues/43)):
   an undetermined report is refused before it could be hashed, so the field
   would commit nothing on any preimage a verifier will ever compare; the
   refusal — not the encoding — carries the guarantee.
-- **One tag, one layout** ([#270](https://github.com/use-assay/Assay/issues/270)):
+- **One tag, one layout** ([#270](https://github.com/Anchor-trust/Anchor-trust-Assay/issues/270)):
   when two independent changes both claimed `v3`, a reimplementer could not
   know which lines to expect. Giving each layout its own tag makes the tag
   self-describing instead of a version number with an amendment history.
   The corollary — v1 must never gain a `checks` line
-  ([#269](https://github.com/use-assay/Assay/issues/269)) — is why layouts
+  ([#269](https://github.com/Anchor-trust/Anchor-trust-Assay/issues/269)) — is why layouts
   are cumulative rather than edited.
 - **Why conservative aggregation for independent attestors.** Danger may be
   raised, never lowered; the max/union rule means `threshold` compromised
@@ -544,9 +544,9 @@ Listed for reviewers and for the maintainer decision this draft awaits
 1. **Whether to submit this draft to stellar/stellar-protocol, and when.**
    This is the issue's third acceptance criterion and is a maintainer
    decision: adopting the SEP track moves the specification's source of
-   truth out of Assay's docs, with the usual review and adoption burden.
-2. **Evidence tag namespace.** The `assay-evidence-vN` prefix is Assay's
-   name. Should a standard keep these tags (Assay is the existing producer
+   truth out of Anchor-trust-Assay's docs, with the usual review and adoption burden.
+2. **Evidence tag namespace.** The `assay-evidence-vN` prefix is Anchor-trust-Assay's
+   name. Should a standard keep these tags (Anchor-trust-Assay is the existing producer
    of every on-chain attestation), define a neutral prefix, or give other
    attesters their own tag space under a registry of prefixes? All current
    vectors and on-chain hashes are `assay-evidence-v1`.
@@ -622,6 +622,6 @@ Listed for reviewers and for the maintainer decision this draft awaits
 ## Changelog
 
 - `v0.0.1`: Initial draft. Extracts the registry interface, bitset, and
-  evidence encoding from Assay's docs, separates what generalises from what
+  evidence encoding from Anchor-trust-Assay's docs, separates what generalises from what
   is Assay-specific, records the independent-attestors extension, and lists
-  the open questions. [#366](https://github.com/use-assay/Assay/issues/366)
+  the open questions. [#366](https://github.com/Anchor-trust/Anchor-trust-Assay/issues/366)

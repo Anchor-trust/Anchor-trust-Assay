@@ -2,11 +2,11 @@
 
 An independent re-derivation of ledger facts, compared against what the scanner
 produced. Implemented in [`internal/differential`](../internal/differential) —
-issue [#48](https://github.com/use-assay/Assay/issues/48).
+issue [#48](https://github.com/Anchor-trust/Anchor-trust-Assay/issues/48).
 
 ## Why this exists
 
-Every other test in this repository compares Assay against itself: fixtures go
+Every other test in this repository compares Anchor-trust-Assay against itself: fixtures go
 through the same parser the scan went through, hash tests call the same encoder
 the attestation used, eval compares the engine against labels the engine's own
 runs produced. A bug in the fetch-and-parse path — taking the wrong record,
@@ -21,14 +21,14 @@ Deliberately narrow. This is not a second scanner. It re-derives the one fact
 every severity rests on — **the issuer's authorization flags** — and nothing
 else:
 
-- Not reputation. Assay relays curated reputation by design
+- Not reputation. Anchor-trust-Assay relays curated reputation by design
   ([docs/severity-model.md](severity-model.md)); re-deriving it would be
   building a second reputation layer, which the project exists to avoid.
 - Not the judgment layer. The engine's severity rules are tested against the
   labelled corpus; a second copy of the rules would only agree or disagree
   with itself.
 - Not the other consumed signals (stellar.toml, directory, blocklist). Those
-  are third-party claims that Assay attributes rather than owns; there is no
+  are third-party claims that Anchor-trust-Assay attributes rather than owns; there is no
   ledger route to re-derive them.
 
 ## Candidate independent sources, and what each actually proves
@@ -41,7 +41,7 @@ it shares nothing with the primary path — protocol, server, and encoding.
 | --- | --- | --- | --- |
 | Horizon `/accounts/{id}` flags | Same REST server, same JSON codec, same client package | Weak | **Rejected as the check.** The flags appear twice in Horizon (asset record and issuer account), but both copies are produced by the same service from the same ledger state. The reconciliation the capability check already performs catches disagreement *within* Horizon; a second Horizon route cannot catch a fault in Horizon's answer itself. Already fetched and used — see below. |
 | Soroban RPC `getLedgerEntries` with an account ledger key | Nothing: different protocol (JSON-RPC POST vs REST GET), different SDF service (RPC vs Horizon), different encoding (raw XDR vs Horizon JSON) | Strong | **Implemented.** Reads the same consensus state, so it verifies *facts*, but every layer of the transport and decode is different. |
-| Full-history archive (e.g. stellarch) | Different server; but serves *history*, not current state | Wrong axis | **Not implemented.** An archive answers "what was true at ledger N", which is a freshness question, not a correctness check; comparing a live scan against a history archive mostly measures how long ago the ledger changed. Requires trusting an archive operator's completeness, which is exactly the kind of unverified input Assay avoids. |
+| Full-history archive (e.g. stellarch) | Different server; but serves *history*, not current state | Wrong axis | **Not implemented.** An archive answers "what was true at ledger N", which is a freshness question, not a correctness check; comparing a live scan against a history archive mostly measures how long ago the ledger changed. Requires trusting an archive operator's completeness, which is exactly the kind of unverified input Anchor-trust-Assay avoids. |
 
 A fourth route — running a full validator node and reading state directly —
 would be stronger still, but it is an operations decision (a node to run and
@@ -51,7 +51,7 @@ without it.
 ### The subtle limit of any differential check
 
 Every route reads the same consensus state. A differential check therefore
-catches faults in **Assay's fetch and parse path** — the wrong record, the
+catches faults in **Anchor-trust-Assay's fetch and parse path** — the wrong record, the
 misread flag, a parsing regression — but not a fault in the ledger state
 itself. If the ledger's consensus is wrong, both derivations agree on the
 wrong thing. That limit is inherent and is stated here rather than left
@@ -100,7 +100,7 @@ comparison instead of a finding.
 
 ## Wiring
 
-`differential.Compare` is exposed to callers through `assay verify
+`differential.Compare` is exposed to callers through `Anchor-trust-Assay verify
 -differential` (#301). It stays opt-in: running a second network round-trip on
 every scan is an operator's choice. The command reuses the Subject the scan
 already built via `differential.SubjectProvider`, so the independent reading is
@@ -136,4 +136,4 @@ All in-package, no network:
   preserved on the result.
 - CLI tests drive `verifyAsset` through all four states with a fake RPC server,
   assert both the text and JSON renderings, and assert that only a disagreement
-  changes the exit code (`cmd/assay/differential_test.go`).
+  changes the exit code (`Anchor-trust/Anchor-trust-Assay/differential_test.go`).

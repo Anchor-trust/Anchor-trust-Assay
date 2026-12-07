@@ -56,7 +56,7 @@ The report is encoded into a canonical bytes buffer to produce the `evidence_has
 ## 5. The On-Chain Registry
 **Where:** `assay-contracts/contracts/safety-registry` (`attest` and `get_safety`)
 
-The `assay attestation` command passes the parameters to the registry contract on-chain.
+The `Anchor-trust-Assay attestation` command passes the parameters to the registry contract on-chain.
 
 - The contract verifies the consistency invariant (e.g. `MECH_CLAWBACK_ENABLED` must be at least severity `3`).
 - It stores `severity`, `flags`, `evidence_hash`, and records the ledger time as `attested_at`.

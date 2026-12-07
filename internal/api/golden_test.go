@@ -17,11 +17,11 @@ import (
 	"testing"
 	"time"
 
-	"github.com/use-assay/assay/internal/api"
-	"github.com/use-assay/assay/internal/history"
-	"github.com/use-assay/assay/internal/horizon"
-	"github.com/use-assay/assay/internal/scan"
-	"github.com/use-assay/assay/internal/stellarexpert"
+	"github.com/Anchor-trust/Anchor-trust-Assay/internal/api"
+	"github.com/Anchor-trust/Anchor-trust-Assay/internal/history"
+	"github.com/Anchor-trust/Anchor-trust-Assay/internal/horizon"
+	"github.com/Anchor-trust/Anchor-trust-Assay/internal/scan"
+	"github.com/Anchor-trust/Anchor-trust-Assay/internal/stellarexpert"
 )
 
 // updateGolden regenerates the committed golden scan response. It is OFF by

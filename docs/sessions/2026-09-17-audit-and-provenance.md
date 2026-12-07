@@ -12,7 +12,7 @@ here because it was previously removed from commit messages, and an appeal or a
 reviewer should not have to infer it.
 
 **Codebuff.** Eight commits merged in
-[PR #27](https://github.com/use-assay/Assay/pull/27) were produced in a Codebuff
+[PR #27](https://github.com/Anchor-trust/Anchor-trust-Assay/pull/27) were produced in a Codebuff
 session on 2026-09-16. Each originally ended with the trailers
 `🤖 Generated with Codebuff` and `Co-Authored-By: Codebuff <noreply@codebuff.com>`.
 
@@ -80,9 +80,9 @@ credentials, from wherever it ran.
   tests an `attest` call with no authorization at all, not one signed by the
   wrong account.
 - **Evidence hash.** For all ten on-chain attestations, a re-implementation
-  built only from `contract-interface.md`, `assay attestation -raw`, and
+  built only from `contract-interface.md`, `Anchor-trust-Assay attestation -raw`, and
   `get_safety` agree byte for byte. Three of those hashes commit to raw
-  transport-error text ([#24](https://github.com/use-assay/Assay/issues/24)). See
+  transport-error text ([#24](https://github.com/Anchor-trust/Anchor-trust-Assay/issues/24)). See
   [attestation-run.md](../attestation-run.md#reproducibility-audit-2026-09-17).
 - **Merge gate.** It let six safety-critical paths through, including the
   severity code and the gate itself, and it listed a file that does not exist.

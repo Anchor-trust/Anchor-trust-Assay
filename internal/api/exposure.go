@@ -7,9 +7,9 @@ import (
 	"strconv"
 	"time"
 
-	"github.com/use-assay/assay/internal/horizon"
-	"github.com/use-assay/assay/internal/mechanics"
-	"github.com/use-assay/assay/internal/scan"
+	"github.com/Anchor-trust/Anchor-trust-Assay/internal/horizon"
+	"github.com/Anchor-trust/Anchor-trust-Assay/internal/mechanics"
+	"github.com/Anchor-trust/Anchor-trust-Assay/internal/scan"
 )
 
 // Exposure bounds. One exposure request is up to maxExposureLimit scans, each
@@ -249,7 +249,7 @@ func (s *Server) withExposureLimit(limiter *RateLimiter, next http.HandlerFunc) 
 
 // withScanLimit wraps the scan handler in the server's per-scan rate limit.
 // Each scan fans out to Horizon, the issuer's domain and StellarExpert; a
-// limit protects those upstreams from being hammered under Assay's
+// limit protects those upstreams from being hammered under Anchor-trust-Assay's
 // User-Agent from a single client. A refused caller is told when to retry.
 func (s *Server) withScanLimit(limiter *RateLimiter, next http.HandlerFunc) http.HandlerFunc {
 	return func(w http.ResponseWriter, r *http.Request) {

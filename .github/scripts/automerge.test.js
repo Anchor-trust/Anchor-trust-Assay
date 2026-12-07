@@ -1,7 +1,7 @@
 'use strict';
 // Scenario tests for automerge.js against a stubbed GitHub API. No network.
 //
-//   GITHUB_REPOSITORY=use-assay/Assay node .github/scripts/automerge.test.js
+//   GITHUB_REPOSITORY=Anchor-trust/Anchor-trust-Assay node .github/scripts/automerge.test.js
 //
 // Each scenario builds one open PR, runs the bot once, and checks whether it
 // attempted the merge (and, where relevant, what it told the contributor).

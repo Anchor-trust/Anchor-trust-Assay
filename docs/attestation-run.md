@@ -1,6 +1,6 @@
 # Attestation run
 
-Every asset Assay has attested on-chain, what each check returned, and what the
+Every asset Anchor-trust-Assay has attested on-chain, what each check returned, and what the
 run exposed about the scanner itself.
 
 This document exists to be checked rather than believed. Every figure below came
@@ -8,7 +8,7 @@ from a live command or an on-chain record, and each section says which command
 produces it. Nothing here is reconstructed from an earlier write-up.
 
 - **Registry** `CBK4FBIHMDTXCUPE4E3ZDVSFJSCY5FJETTKNIQPN4LFJIKKIBLKIXQ73` (testnet)
-- **Example gate** `CAL5VYSWLKG367D5IYGI57XH7EMN5PLJ4CD6K3MO2HJBYYKEKPG3NKRX` (testnet, redeployed 2026-09-16 with the [#26](https://github.com/use-assay/Assay/issues/26) ceiling)
+- **Example gate** `CAL5VYSWLKG367D5IYGI57XH7EMN5PLJ4CD6K3MO2HJBYYKEKPG3NKRX` (testnet, redeployed 2026-09-16 with the [#26](https://github.com/Anchor-trust/Anchor-trust-Assay/issues/26) ceiling)
 - **First tranche attested** 2026-08-15 · **re-verified** 2026-09-05
 - **Second tranche** 2026-09-05
 - **Third tranche** 2026-09-16
@@ -16,9 +16,9 @@ produces it. Nothing here is reconstructed from an earlier write-up.
 To reproduce any row:
 
 ```sh
-./assay scan CODE-ISSUER              # the findings and reasoning
-./assay attestation -raw CODE-ISSUER  # severity, flags, evidence_hash
-./assay attestation -preimage CODE-ISSUER   # the exact bytes hashed
+Anchor-trust/Anchor-trust-Assay scan CODE-ISSUER              # the findings and reasoning
+Anchor-trust/Anchor-trust-Assay attestation -raw CODE-ISSUER  # severity, flags, evidence_hash
+Anchor-trust/Anchor-trust-Assay attestation -preimage CODE-ISSUER   # the exact bytes hashed
 make read ASSET=CODE-ISSUER           # what the contract actually stores
 ```
 
@@ -133,8 +133,8 @@ attribution been a discount, USDC would score worse than a scam asset with a
 working `stellar.toml`. It is reported as it is, not special-cased.
 
 Note also that the directory names the issuer `"Centre"` on domain `centre.io`,
-which does not match the advertised `circle.com`. Assay does not currently
-compare those two — see [tracked as #4](https://github.com/use-assay/Assay/issues/4).
+which does not match the advertised `circle.com`. Anchor-trust-Assay does not currently
+compare those two — see [tracked as #4](https://github.com/Anchor-trust/Anchor-trust-Assay/issues/4).
 
 **`reputation` → no escalation.** Directory: `"Centre"` (tags `anchor, issuer`).
 Blocked-domains: `circle.com` `blocked=false`.
@@ -169,7 +169,7 @@ severity and never folded into it.
 
 A caution, because it would be easy to over-read this asset: a directory tag of
 `issuer` and a working `stellar.toml` establish that *someone published a claim*,
-not that the entity behind it is what it appears to be. Assay has not
+not that the entity behind it is what it appears to be. Anchor-trust-Assay has not
 independently verified who operates `zeam.money`, and nothing in this document
 should be read as saying it has.
 
@@ -195,7 +195,7 @@ asset, which is the intended behaviour: capability is capability.
 
 **`reputation` → escalates to critical, mechanic `blocklisted`.** The curated
 directory lists the issuer as `"Scam Asset"` with tags `malicious, unsafe`.
-Reported as StellarExpert's determination, not re-derived by Assay, and it
+Reported as StellarExpert's determination, not re-derived by Anchor-trust-Assay, and it
 raises the level regardless of the flags.
 
 Base stays `3`; final severity is `4`; `escalated: true`. The two numbers are
@@ -204,7 +204,7 @@ stored separately precisely so this is auditable.
 **A caveat this asset exposed.** `blocked-domains` returns
 `"nasdaq.finance" blocked=false` — the malicious-domain blocklist does **not**
 contain a domain whose issuer the directory tags `malicious`. The escalation
-came entirely from the directory. Had Assay consulted only the blocklist,
+came entirely from the directory. Had Anchor-trust-Assay consulted only the blocklist,
 a confirmed scam would not have escalated. Consumed sources are not
 interchangeable and are not individually complete.
 
@@ -274,7 +274,7 @@ measurable.
   meaning unknown, so a report built from an empty subject read `clear` — the
   safest value in the ABI. This is now fixed by the `unevaluated` sentinel (5)
   and `ErrUnevaluated`, which keep an unread flag out of the preimage and
-  off-chain ([#32](https://github.com/use-assay/Assay/issues/32),
+  off-chain ([#32](https://github.com/Anchor-trust/Anchor-trust-Assay/issues/32),
   [glossary](glossary.md#not-evaluated)).
 - **No false positives observed in this run.** Flags are consensus-enforced
   booleans; the check reports them without interpretation. Its risk is
@@ -298,10 +298,10 @@ measurable.
   metadata, not part of the hashed evidence preimage — there is no encoding
   bump ([contract-interface](contract-interface.md#report-fields-outside-the-preimage)).
 - **Linked currency files are not followed.** A `stellar.toml` may point to a
-  per-currency file rather than inline the entry. Assay reports that as
+  per-currency file rather than inline the entry. Anchor-trust-Assay reports that as
   unconfirmed rather than refuted, counting every entry that carries a `toml`
   link whether or not it also carries a code, and excluding only entries that
-  already declare the asset inline — a claim Assay did read needs no hedge.
+  already declare the asset inline — a claim Anchor-trust-Assay did read needs no hedge.
 - **A verified domain is weak evidence.** It proves someone published a matching
   claim. Publishing a `stellar.toml` takes ten minutes.
 
@@ -379,7 +379,7 @@ $ curl -s https://api.stellar.expert/explorer/directory/blocked-domains/darkpool
 So the escalation came entirely from the directory, in both cases. Consulting
 only the blocklist would have missed two out of two known scams in this sample.
 That is not a criticism of StellarExpert — the two data sets answer different
-questions — but it is a concrete reason Assay consumes both, and a caution
+questions — but it is a concrete reason Anchor-trust-Assay consumes both, and a caution
 against treating any single curated source as complete.
 
 ---
@@ -419,11 +419,11 @@ different answers and must never render the same."* Ledger data fails closed —
 Horizon errors abort the scan — while reputation fails open and silent. That
 asymmetry was not documented anywhere.
 
-Per [CONTRIBUTING.md](../CONTRIBUTING.md), a way to make Assay under-report risk
+Per [CONTRIBUTING.md](../CONTRIBUTING.md), a way to make Anchor-trust-Assay under-report risk
 is a security issue rather than a bug.
 
 **Status: fixed.** Tracked as
-[#23](https://github.com/use-assay/Assay/issues/23).
+[#23](https://github.com/Anchor-trust/Anchor-trust-Assay/issues/23).
 
 An unreachable source is now recorded as attributed evidence carrying the
 failure verbatim, the finding is marked `undetermined`, the report names the
@@ -504,7 +504,7 @@ single machine, on 2026-09-17:
 1. **An independent re-implementation of the documented encoding.** A short
    Python script built from `docs/contract-interface.md` alone, never reading
    the Go code, computed `evidence_hash` from each live scan's JSON report.
-2. **The scanner's own output**, `assay attestation -raw`.
+2. **The scanner's own output**, `Anchor-trust-Assay attestation -raw`.
 3. **What the registry stores**, read with `get_safety`.
 
 For all ten, all three agreed on severity, flags and `evidence_hash`, and each
@@ -532,7 +532,7 @@ What did **not** go cleanly is worth more than the agreement:
   failed outright on Horizon or DNS errors, and one KALE scan came back
   `undetermined` because every reputation source timed out. All four
   reproduced on a slower retry. The undetermined KALE report would have hashed
-  differently (`9595cc7d…`) — and `assay attestation` correctly refused to
+  differently (`9595cc7d…`) — and `Anchor-trust-Assay attestation` correctly refused to
   attest it. An independent verifier must do the same: never compare the hash of
   a report that has `undetermined: true`.
 - **`circle.com` now redirects.** On 2026-09-17,
@@ -571,7 +571,7 @@ reader is supposed to be able to check independently, and
 that was not fetched.
 
 **Status: fixed.** Tracked as
-[#25](https://github.com/use-assay/Assay/issues/25). Confirmed against three
+[#25](https://github.com/Anchor-trust/Anchor-trust-Assay/issues/25). Confirmed against three
 unlisted addresses before encoding the behaviour. The four earlier attestations
 still reproduce their hashes; none had an empty entry.
 
@@ -606,7 +606,7 @@ the mask looked sufficient right up until an asset arrived whose severity came
 from somewhere the mask cannot see.
 
 **Status: fixed in source, redeploy pending.** Tracked as
-[#26](https://github.com/use-assay/Assay/issues/26). The example gate's source
+[#26](https://github.com/Anchor-trust/Anchor-trust-Assay/issues/26). The example gate's source
 now carries a severity ceiling alongside the bitset mask, with two regression
 tests (`critical_by_reputation_without_capability_bits_is_refused`,
 `severity_above_ceiling_is_refused`) that would fail if the ceiling were
@@ -625,7 +625,7 @@ attest: scan is undetermined, so there is nothing to attest: reputation could no
 ```
 
 A genuine transient StellarExpert failure, caught and refused, during exactly
-the kind of rapid multi-asset sweep [#23](https://github.com/use-assay/Assay/issues/23)
+the kind of rapid multi-asset sweep [#23](https://github.com/Anchor-trust/Anchor-trust-Assay/issues/23)
 predicted would trigger it. The next attempt succeeded and reproduced the
 on-chain hash. Before the fix, that scan would have returned `severity 3`
 instead of `4` — silently dropping the escalation — and been attestable.
@@ -696,13 +696,13 @@ advance. That is now demonstrated on four assets rather than argued.
 (`GAKJM27Q…`) is listed in the directory under `kalepail.com` — but its
 account's `home_domain` is `chainx.site`, a domain serving no readable toml.
 The same entity is presenting different domains to different sources. This is
-precisely the mismatch class [#4](https://github.com/use-assay/Assay/issues/4)
+precisely the mismatch class [#4](https://github.com/Anchor-trust/Anchor-trust-Assay/issues/4)
 tracks (directory domain vs advertised domain) — this asset is its first live
 specimen in the run. The scan still reports `clear`: capability is genuinely
 empty, and the directory's claim is recorded as attributed evidence. Nothing
 was bent to make the result cleaner than the evidence.
 
-### A verdict Assay refused to produce
+### A verdict Anchor-trust-Assay refused to produce
 
 `yFLR`'s most-adopted issuer (`GAIUD5NP…`, 260 authorized accounts, directory
 entry "SCAM-Counterfeiter") **has no issuer account on Horizon** — `/accounts/`
@@ -710,7 +710,7 @@ returns 404 while `/assets` still reports the supply. Horizon is telling two
 stories about the same asset. The scanner **hard-refused**:
 
 ```
-assay: horizon: not found: /accounts/GAIUD5NPLO2L6WWA7KLH4LIF54BBX24ELW3JSEINPVDRXZRIENQJYFLR
+Anchor-trust-Assay: horizon: not found: /accounts/GAIUD5NPLO2L6WWA7KLH4LIF54BBX24ELW3JSEINPVDRXZRIENQJYFLR
 ```
 
 No severity, no report, nothing attestable. That is the invariant holding on a
@@ -733,7 +733,7 @@ consumer reading only severity and flags would never see it. Publishing it as
 `clear` with the mismatch documented is honest to the evidence; *not*
 documenting it would not have been. That gap — structural signals visible to a
 human reader but not to the severity number — is exactly what
-[#4](https://github.com/use-assay/Assay/issues/4) is for, and this asset is now
+[#4](https://github.com/Anchor-trust/Anchor-trust-Assay/issues/4) is for, and this asset is now
 its concrete motivating case.
 
 ---
@@ -756,16 +756,16 @@ its concrete motivating case.
   scanner's judgment is hardest and where this sample says nothing.
 - **Nothing here measures false negatives.** Every asset in the table was
   classified from flags that are consensus-enforced facts, so the capability
-  half is hard to get wrong. What is not measured is what Assay *fails to
+  half is hard to get wrong. What is not measured is what Anchor-trust-Assay *fails to
   notice* — an abusive issuer with no flags and no curated listing is `clear`
   here and would be, correctly and uselessly, until someone reports it.
 - **No independent verification of any issuer's identity.** A verified
   `stellar.toml` and a directory listing are claims by others, recorded as
-  attributed evidence. Assay has not confirmed that any issuer here is the
+  attributed evidence. Anchor-trust-Assay has not confirmed that any issuer here is the
   entity it appears to be. This matters most for the clawback-capable assets,
   where "legitimate regulated issuer" is the reading a reader will reach for and
   is precisely what has not been established — see
-  [#16](https://github.com/use-assay/Assay/issues/16).
+  [#16](https://github.com/Anchor-trust/Anchor-trust-Assay/issues/16).
 - **The eval set is unchanged at five subjects.** These scans are live and
   drift with the ledger; a fixture pins judgment. Attesting an asset is not
   labelling it.
@@ -777,7 +777,7 @@ its concrete motivating case.
   refreshes them on a schedule.
 - **Four findings in the first 13 assets.** Two are fixed, one is fixed in
   source, redeployed on 2026-09-16, and merged in
-  [PR #27](https://github.com/use-assay/Assay/pull/27) on 2026-09-17; one is
+  [PR #27](https://github.com/Anchor-trust/Anchor-trust-Assay/pull/27) on 2026-09-17; one is
   deferred with a version bump behind it. The next five subjects produced no new findings in the scanner itself —
   but three failures of the *plan*, one refused verdict, and the first live
   specimen of a known gap (#4). A quiet tranche is not automatically a

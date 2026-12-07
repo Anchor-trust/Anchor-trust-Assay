@@ -1,7 +1,7 @@
 # Verifying an attestation end to end
 
 How a third party checks, from scratch, that an on-chain attestation corresponds
-to real evidence — without reading Assay's source and without trusting the
+to real evidence — without reading Anchor-trust-Assay's source and without trusting the
 attester.
 
 This is the procedure `evidence_hash` exists for. It was previously assembled
@@ -18,7 +18,7 @@ binary that has to be checked before it is trusted to check anything else.
 
 You need a shell, network access to GitHub and Stellar testnet, the GitHub CLI
 (`gh`), and `sha256sum`. Stellar CLI **27.1.0** is needed only if running the manual step-by-step
-contract commands below; `assay verify` itself computes SAC addresses in-process and simulates
+contract commands below; `Anchor-trust-Assay verify` itself computes SAC addresses in-process and simulates
 registry reads without requiring the Stellar CLI. Install `gh` from
 [cli.github.com](https://cli.github.com/) and Stellar CLI using the
 [official installation instructions](https://developers.stellar.org/docs/tools/stellar-cli).
@@ -29,17 +29,17 @@ account that cannot write to this repository, as described in that step.
 First check that the project has a release to verify:
 
 ```sh
-gh release list --repo use-assay/assay
+gh release list --repo Anchor-trust/Anchor-trust-Assay
 ```
 
 If no release is listed, stop: step 0 cannot be completed and there is no
 published binary or provenance to verify. Do not substitute a locally built
 binary; it cannot establish the release provenance this procedure is about.
 The absence of a published release is tracked in
-[#278](https://github.com/use-assay/Assay/issues/278).
+[#278](https://github.com/Anchor-trust/Anchor-trust-Assay/issues/278).
 
 Run the command blocks in the same shell. Step 0b changes the working directory
-to `assay-check`, which is where the downloaded `./assay` is used in steps 1–6.
+to `assay-check`, which is where the downloaded `Anchor-trust/Anchor-trust-Assay` is used in steps 1–6.
 If you start a new shell, `cd` into `assay-check` before continuing and reset
 `REPO` where the instructions call for it.
 
@@ -57,7 +57,7 @@ anything; see [contract-interface.md](contract-interface.md) for why
 `max_age_secs` is the caller's policy.
 
 If the attester published an offline bundle, steps 3 and 4 can be replaced by
-`assay verify -bundle`. The bundle contains the exact source bytes, so it
+`Anchor-trust-Assay verify -bundle`. The bundle contains the exact source bytes, so it
 answers "does this evidence produce this hash" without re-scanning or contacting
 a source. Steps 0–2 and 5–6 still apply: verify the binary, read the on-chain
 attestation, compare, and interpret. The format and what it does not prove are
@@ -65,7 +65,7 @@ in [offline-bundle.md](offline-bundle.md).
 
 ## Step 0: verify the binary before you run it
 
-Everything below runs `./assay`. If you have not checked where that binary came
+Everything below runs `Anchor-trust/Anchor-trust-Assay`. If you have not checked where that binary came
 from, a matching `evidence_hash` is still a statement made by an unverified
 program: the scanner computes the hash, so whoever built the scanner chooses
 what the hash is computed over. That is the weak link this section closes, and
@@ -85,29 +85,29 @@ Both assets are attached to every release. Download them into the same
 directory:
 
 ```sh
-REPO=use-assay/assay
+REPO=Anchor-trust/Anchor-trust-Assay
 TAG=v0.1.0                       # the release you are verifying
 
 gh release download "$TAG" --repo "$REPO" --dir ./assay-check \
-  --pattern assay --pattern assay.sha256
+  --pattern Anchor-trust-Assay --pattern Anchor-trust-Assay.sha256
 ```
 
-`--pattern assay.sha256` is not optional. Without it `gh release download`
-matches `assay` loosely and you can end up with only one of the two files,
+`--pattern Anchor-trust-Assay.sha256` is not optional. Without it `gh release download`
+matches `Anchor-trust-Assay` loosely and you can end up with only one of the two files,
 which turns every check below into a file-not-found error.
 
 ### 0b. Check the checksum
 
 ```sh
-cd assay-check && sha256sum -c assay.sha256
+cd assay-check && sha256sum -c Anchor-trust-Assay.sha256
 ```
 
-Produces `assay: OK`. Anything else — `FAILED`, `No such file`, or a
+Produces `Anchor-trust-Assay: OK`. Anything else — `FAILED`, `No such file`, or a
 `WARNING` line count — means stop.
 
 This is an integrity check, not a trust check. It detects a truncated or
 corrupted download and it detects the two files not belonging to each other.
-It does not detect a tampered release: `assay` and `assay.sha256` are uploaded
+It does not detect a tampered release: `Anchor-trust-Assay` and `Anchor-trust-Assay.sha256` are uploaded
 by the same job, so anyone who can replace one can replace both. That is what
 step 0c is for, and skipping 0c leaves you with a check that only proves the
 download arrived intact.
@@ -118,13 +118,13 @@ download arrived intact.
 again:
 
 ```sh
-REPO=use-assay/assay
-gh attestation verify assay --repo "$REPO"
+REPO=Anchor-trust/Anchor-trust-Assay
+gh attestation verify Anchor-trust-Assay --repo "$REPO"
 ```
 
-Produces `Loaded digest sha256:… for assay` and a `✓ Verification succeeded!`
+Produces `Loaded digest sha256:… for Anchor-trust-Assay` and a `✓ Verification succeeded!`
 line, ending in a link to the attestation on GitHub. Anything else is a
-failure, including `✗ No attestations found for subject assay` — see below.
+failure, including `✗ No attestations found for subject Anchor-trust-Assay` — see below.
 
 This is the check that binds the bytes to the tag. The release workflow
 ([.github/workflows/release.yml](../.github/workflows/release.yml)) signs a
@@ -147,7 +147,7 @@ workflow in it was allowed to sign. If you want the second guarantee enforced
 rather than read off the output, ask for it:
 
 ```sh
-gh attestation verify assay --repo "$REPO" \
+gh attestation verify Anchor-trust-Assay --repo "$REPO" \
   --signer-workflow "$REPO/.github/workflows/release.yml"
 ```
 
@@ -189,7 +189,7 @@ step 3 in particular gates everything after it.
 
 Steps 1–6 assume a binary that has already passed
 [step 0](#step-0-verify-the-binary-before-you-run-it). If you skipped it, stop
-and go back — steps 3 and 4 shell out to `./assay`, so the rest of the
+and go back — steps 3 and 4 shell out to `Anchor-trust/Anchor-trust-Assay`, so the rest of the
 procedure is measuring the trustworthiness of a program you have not checked.
 
 ### 1. Derive the asset's SAC address for the network
@@ -197,7 +197,7 @@ procedure is measuring the trustworthiness of a program you have not checked.
 The registry keys on an asset's **Stellar Asset Contract address**, which is
 derived from the network passphrase. The same asset has a different address on
 testnet than on pubnet, so derive it for the network you are verifying against
-and do not copy one across. (`assay verify` derives this in-process; for manual inspection):
+and do not copy one across. (`Anchor-trust-Assay verify` derives this in-process; for manual inspection):
 
 ```sh
 stellar contract id asset \
@@ -239,7 +239,7 @@ failed verification — there is nothing to verify, and `null` must not be read 
 ### 3. Re-scan the asset and confirm the scan is complete
 
 ```sh
-./assay scan CODE-ISSUER        # JSON report
+Anchor-trust/Anchor-trust-Assay scan CODE-ISSUER        # JSON report
 ```
 
 The report has an `undetermined` field and, when it is true, an
@@ -248,7 +248,7 @@ The report has an `undetermined` field and, when it is true, an
 **If `undetermined` is true, the answer is `unknown`, and verification is
 impossible rather than failed.** A source that did not answer could have changed
 the evidence — in either direction — and no hash can be computed from a partial
-scan that means anything. `assay attestation` refuses to produce one for this
+scan that means anything. `Anchor-trust-Assay attestation` refuses to produce one for this
 exact reason:
 
 ```
@@ -263,10 +263,10 @@ written to catch.
 ### 4. Recompute the hash from the scan
 
 ```sh
-./assay attestation -raw CODE-ISSUER
+Anchor-trust/Anchor-trust-Assay attestation -raw CODE-ISSUER
 # severity<TAB>flags<TAB>evidence_hash
 
-./assay attestation -preimage CODE-ISSUER
+Anchor-trust/Anchor-trust-Assay attestation -preimage CODE-ISSUER
 # the exact bytes hashed
 ```
 
@@ -276,7 +276,7 @@ current scanner emits. `docs/deployment.md` records that version per asset; a
 recorded `v1` is reproduced with:
 
 ```sh
-./assay attestation -raw -preimage-version v1 CODE-ISSUER
+Anchor-trust/Anchor-trust-Assay attestation -raw -preimage-version v1 CODE-ISSUER
 # severity<TAB>flags<TAB>hash(v1)<TAB>hash(current)
 ```
 
@@ -286,7 +286,7 @@ so you can tell an evidence change (neither matches) from a mislabelled
 version (only the fourth matches) — the same distinction
 `scripts/reproducibility.sh` reports as `MISMATCH` versus `ENCODING`.
 `-preimage` prints the canonical bytes those hashes are SHA-256 over, so the
-check is independent of Assay: the encoding is specified line by line in
+check is independent of Anchor-trust-Assay: the encoding is specified line by line in
 [contract-interface.md](contract-interface.md#evidence_hash-commits-to-the-claims-not-to-the-clock),
 including the escaping, the sort order of `evidence` lines, and the deliberate
 exclusion of retrieval timestamps.
@@ -313,15 +313,15 @@ if you see it, you are comparing against the wrong record or the wrong network.
 
 ### Optional: re-derive the issuer flags through a second ledger route
 
-Steps 3–5 compare Assay with itself: the same fetch-and-parse path produces both
+Steps 3–5 compare Anchor-trust-Assay with itself: the same fetch-and-parse path produces both
 the evidence and the hash. A bug in that path can therefore produce a
 consistent, self-agreeing, wrong answer. `-differential` adds one independent
 reading of the fact every severity rests on — the issuer's authorization flags
 — through Soroban RPC rather than Horizon:
 
 ```sh
-./assay verify -differential CODE-ISSUER
-./assay verify -differential -rpc https://rpc.example CODE-ISSUER   # non-default endpoint
+Anchor-trust/Anchor-trust-Assay verify -differential CODE-ISSUER
+Anchor-trust/Anchor-trust-Assay verify -differential -rpc https://rpc.example CODE-ISSUER   # non-default endpoint
 ```
 
 It runs alongside steps 3–5, not instead of them, and the JSON verdict gains a
@@ -343,11 +343,11 @@ either the scanner misread the ledger or one of the two services is wrong.
 ### 6. Interpret
 
 For a machine-readable comparison of preimage bytes, save or pipe the preimage
-and use `assay verify-preimage`:
+and use `Anchor-trust-Assay verify-preimage`:
 
 ```sh
-./assay attestation -preimage CODE-ISSUER | jq -r .preimage | ./assay verify-preimage HASH -
-./assay verify-preimage -version assay-evidence-v1 HASH preimage.txt
+Anchor-trust/Anchor-trust-Assay attestation -preimage CODE-ISSUER | jq -r .preimage | Anchor-trust/Anchor-trust-Assay verify-preimage HASH -
+Anchor-trust/Anchor-trust-Assay verify-preimage -version assay-evidence-v1 HASH preimage.txt
 ```
 
 `MATCH` (exit 0) means the supplied preimage hashes to the stored hash.
@@ -383,7 +383,7 @@ hash cannot tell you which. They are not equally likely or equally serious:
    IPs. A verifier on another host gets different bytes, therefore a different
    hash, **when nothing is wrong at all**.
 
-   This is [#24](https://github.com/use-assay/Assay/issues/24), it is not fixed,
+   This is [#24](https://github.com/Anchor-trust/Anchor-trust-Assay/issues/24), it is not fixed,
    and it means a mismatch is *not* by itself evidence of a bad attestation. The
    fix is to normalise transport errors before they enter the preimage, which
    changes the preimage and needs an `assay-evidence-v2` version bump; until
@@ -409,7 +409,7 @@ instead of to a single scan.
 
 **stale — the evidence verifies but is old.** `attested_at` is the ledger
 timestamp of the write. `max_age_secs` in your own gate is the only freshness
-policy; Assay deliberately has none. An attestation that verifies and is a year
+policy; Anchor-trust-Assay deliberately has none. An attestation that verifies and is a year
 old has not failed verification, but you should not act on it as current.
 
 ## Worked example: USDZ
@@ -431,7 +431,7 @@ Step 1 must re-derive `CAOM5NKB…`; step 2 must read back severity `3`, flags
 output under the recorded version is
 
 ```sh
-./assay attestation -raw -preimage-version v1 USDZ-GAKTLPC4ZV37SSCITQ5IS5AQ4WPF4CF4VZJQPPAROSGXMYOATF5U6XPR
+Anchor-trust/Anchor-trust-Assay attestation -raw -preimage-version v1 USDZ-GAKTLPC4ZV37SSCITQ5IS5AQ4WPF4CF4VZJQPPAROSGXMYOATF5U6XPR
 # 3	6	ca9b13a66f3a0a4b43d66dea29a505658447e08eee200d2bdb5e66aa1065fb4d	<current-encoding hash>
 ```
 
@@ -459,7 +459,7 @@ following it: it names the two assets
 `gh` subcommands are the documented interface of GitHub's artifact attestations
 rather than anything from this repository. What a reviewer *can* check without
 a release to hand is that the release assets and the documented commands agree
-— `assay` and `assay.sha256` are both attached by the `publish` step, and the
+— `Anchor-trust-Assay` and `Anchor-trust-Assay.sha256` are both attached by the `publish` step, and the
 `attest build provenance` step runs before it, so a release that went up
 without an attestation does not exist. Confirming that against a real tag is
 left to the first release cut, which is recorded here as **not yet

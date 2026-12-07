@@ -1,6 +1,6 @@
 # Severity and accountability are separate
 
-Assay must never emit a single blended, combined, or composite score for
+Anchor-trust-Assay must never emit a single blended, combined, or composite score for
 severity and accountability. Every API and UI surface must present the two
 axes as independent values:
 

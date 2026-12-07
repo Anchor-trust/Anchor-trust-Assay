@@ -34,7 +34,7 @@ export interface RegistryReaderOptions {
 }
 
 /**
- * RegistryReader reads safety attestations from the on-chain Assay safety registry
+ * RegistryReader reads safety attestations from the on-chain Anchor-trust-Assay safety registry
  * by simulating read-only calls against Soroban RPC.
  *
  * It is completely read-only, never requires secret keys or signatures, and incurs

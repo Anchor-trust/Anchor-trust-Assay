@@ -1,7 +1,7 @@
 # Multi-attestor writes
 
 **Status: Scheme C is implemented in the registry.** This document answers
-[#88](https://github.com/use-assay/Assay/issues/88), records the design
+[#88](https://github.com/Anchor-trust/Anchor-trust-Assay/issues/88), records the design
 rationale, and compares the alternatives and their costs. The implementation
 lives in the safety registry; this document does not change its contract.
 
@@ -11,14 +11,14 @@ Before Scheme C, `init` set one admin, and `attest` and `revoke` accepted only
 that admin.
 A consumer calling `is_safe` is trusting one ed25519 key on one machine
 ([deployment.md](deployment.md#what-this-deployment-is-not)). That is the
-largest single trust assumption in Assay, and it is what has to change before
+largest single trust assumption in Anchor-trust-Assay, and it is what has to change before
 anyone should rely on the registry for value.
 
 ## What a compromised attestor can do today
 
 The actors, their capabilities and the admitted gaps are set out in
 [threat-model.md](threat-model.md) (#30; the writer design refers to the same
-work as [#30](https://github.com/use-assay/Assay/issues/30)). The relevant part
+work as [#30](https://github.com/Anchor-trust/Anchor-trust-Assay/issues/30)). The relevant part
 — and the whole reason a threshold is on the roadmap — is attack class 1 there:
 a compromised attester can cause an **admission**, which is the only failure
 direction that puts funds at risk. The pipeline-document version of the same
@@ -53,7 +53,7 @@ because it fails closed. Every scheme below is judged on that first.
   equal. `evidence_hash` is deliberately excluded. Independent scanners should
   reproduce the same hash, but three of the ten live attestations embed
   machine-dependent transport text
-  ([#24](https://github.com/use-assay/Assay/issues/24)). Requiring equal hashes
+  ([#24](https://github.com/Anchor-trust/Anchor-trust-Assay/issues/24)). Requiring equal hashes
   would turn a known reproducibility defect into disagreement. Hashes are
   still stored per attestor, so a verifier can check each one.
 
@@ -177,7 +177,7 @@ raised, never lowered.
 - **Trust assumption:** that the attestors a consumer names are operated
   independently: different operators, different machines and keys, and ideally
   different scanner builds, since a shared scanner bug is a common-mode failure
-  a threshold cannot catch ([#104](https://github.com/use-assay/Assay/issues/104)).
+  a threshold cannot catch ([#104](https://github.com/Anchor-trust/Anchor-trust-Assay/issues/104)).
   There is no governance key. Nobody can change a consumer's attestor set but
   the consumer.
 - **What one compromised attestor can do:** under conservative aggregation it
@@ -296,7 +296,7 @@ registry offers conservative max/union aggregation, and nothing else.**
 
 This is the second open question in this document, now closed. The comparison
 below is argued against concrete consumers — a vault that accepts several
-collateral assets in one call (the batch read in [#331](https://github.com/use-assay/Assay/issues/331)), and the example gate
+collateral assets in one call (the batch read in [#331](https://github.com/Anchor-trust/Anchor-trust-Assay/issues/331)), and the example gate
 that admits a deposit only below a severity ceiling ([integrating.md](integrating.md)) — rather
 than in the abstract.
 
@@ -339,7 +339,7 @@ any difference as Contested with no result.
 - **Consumer complexity:** higher. Consumers must understand agreement
   thresholds, distinguish Contested from Unavailable, and decide which
   attestor set to retry with — two rules instead of one double the surface a
-  consumer can misconfigure ([#330](https://github.com/use-assay/Assay/issues/330)).
+  consumer can misconfigure ([#330](https://github.com/Anchor-trust/Anchor-trust-Assay/issues/330)).
 
 ### Why #153's consumer research does not change this
 
@@ -371,7 +371,7 @@ The open questions for Scheme C are resolved as follows:
 - **Deprecation schedule:** Single-attestor admin writes are slated for deprecation once independent scanner operators are online; read functions will remain available for at least two interface versions.
 
 ### 3. Recommended default attestor set
-- Assay will publish a recommended default set of independent attestors in [deployment.md](deployment.md) once independent operators are online; no such set is published yet.
+- Anchor-trust-Assay will publish a recommended default set of independent attestors in [deployment.md](deployment.md) once independent operators are online; no such set is published yet.
 - Operators must run on separate cloud/hardware infrastructure with different signing keys.
 - Integrators are explicitly informed in documentation that consumer-chosen quorum requires choosing independent operators; naming multiple endpoints operated by the same party collapses trust back to Scheme A.
 

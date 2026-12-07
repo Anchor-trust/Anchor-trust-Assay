@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Independent encoder for the Assay evidence preimage.
+"""Independent encoder for the Anchor-trust-Assay evidence preimage.
 
 This file is a second implementation of the canonical evidence encoding in
 `docs/contract-interface.md` ("Formal grammar (ABNF)"). It was written from
@@ -254,7 +254,7 @@ def render(
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(
-        description="Render the independent Assay evidence preimage encoder."
+        description="Render the independent Anchor-trust-Assay evidence preimage encoder."
     )
     parser.add_argument(
         "report",

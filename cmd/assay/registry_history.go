@@ -16,12 +16,12 @@ import (
 	"strings"
 	"time"
 
-	"github.com/use-assay/assay/internal/registry"
-	"github.com/use-assay/assay/internal/sac"
-	"github.com/use-assay/assay/internal/scan"
+	"github.com/Anchor-trust/Anchor-trust-Assay/internal/registry"
+	"github.com/Anchor-trust/Anchor-trust-Assay/internal/sac"
+	"github.com/Anchor-trust/Anchor-trust-Assay/internal/scan"
 )
 
-// This file implements `assay registry-history ASSET` (issue #342): read the
+// This file implements `Anchor-trust-Assay registry-history ASSET` (issue #342): read the
 // registry's attest and revoke events for one asset back out of Soroban RPC
 // `getEvents`, in ledger order.
 //

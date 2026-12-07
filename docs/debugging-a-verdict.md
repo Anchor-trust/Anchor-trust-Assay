@@ -1,28 +1,28 @@
 # Debugging a surprising verdict
 
-When Assay reports something unexpected for an asset, you need a systematic way to investigate why the scanner reached that conclusion. A surprising verdict usually stems from one of two root causes:
+When Anchor-trust-Assay reports something unexpected for an asset, you need a systematic way to investigate why the scanner reached that conclusion. A surprising verdict usually stems from one of two root causes:
 
 1. **"The source says so" (Correct-but-surprising)** — The live data source (Horizon, `stellar.toml`, or StellarExpert) actually contains the flag or state that triggered the verdict, even if it contradicts the reader's expectation.
-2. **Code bug** — Assay's check misread or misinterpreted valid source data.
+2. **Code bug** — Anchor-trust-Assay's check misread or misinterpreted valid source data.
 
 > [!IMPORTANT]
-> If you discover a way to make Assay under-report risk, that is a security issue. Do not open a public issue — report it privately per [SECURITY.md](../SECURITY.md) and [CONTRIBUTING.md](../CONTRIBUTING.md).
+> If you discover a way to make Anchor-trust-Assay under-report risk, that is a security issue. Do not open a public issue — report it privately per [SECURITY.md](../SECURITY.md) and [CONTRIBUTING.md](../CONTRIBUTING.md).
 
 ## Ground rules
 
 - **Severity is capability-only**: Severity measures what the issuer *can* do to a holder's balance (consensus-enforced flags), not a prediction of intent, age, or reputation.
 - **Never display a value you did not fetch**: Every finding is backed by attributed evidence lines containing exact URLs and retrieved timestamps.
-- **Never re-derive a consumed signal**: Third-party reputation signals (StellarExpert directory and blocklists) are passed through as external evidence; Assay does not maintain its own scam lists.
+- **Never re-derive a consumed signal**: Third-party reputation signals (StellarExpert directory and blocklists) are passed through as external evidence; Anchor-trust-Assay does not maintain its own scam lists.
 - **Accountability is reported, never discounted**: Reciprocal domain verification (`verified`, `unverified`, `unknown`) informs a human and never lowers severity.
 
 ---
 
-## Step 1: Reproduce and read the report (`./assay scan CODE-ISSUER`)
+## Step 1: Reproduce and read the report (`Anchor-trust/Anchor-trust-Assay scan CODE-ISSUER`)
 
-Run `./assay scan CODE-ISSUER` to generate the complete JSON report from a live scan:
+Run `Anchor-trust/Anchor-trust-Assay scan CODE-ISSUER` to generate the complete JSON report from a live scan:
 
 ```sh
-./assay scan CODE-ISSUER
+Anchor-trust/Anchor-trust-Assay scan CODE-ISSUER
 ```
 
 Examine the fields in the report:
@@ -35,10 +35,10 @@ Examine the fields in the report:
 
 ### Worked example 1: Medium severity by capability (USDC - Captured 2026-09-28)
 
-Run `./assay scan` for USDC (`USDC-GA5ZSEJYB37JRC5AVCIA5MOP4RHTM335X2KGX3IHOJAPP5RE34K4KZVN`):
+Run `Anchor-trust/Anchor-trust-Assay scan` for USDC (`USDC-GA5ZSEJYB37JRC5AVCIA5MOP4RHTM335X2KGX3IHOJAPP5RE34K4KZVN`):
 
 ```sh
-./assay scan USDC-GA5ZSEJYB37JRC5AVCIA5MOP4RHTM335X2KGX3IHOJAPP5RE34K4KZVN
+Anchor-trust/Anchor-trust-Assay scan USDC-GA5ZSEJYB37JRC5AVCIA5MOP4RHTM335X2KGX3IHOJAPP5RE34K4KZVN
 ```
 
 Captured output:
@@ -184,7 +184,7 @@ Captured output:
 When an upstream dependency fails to respond (for example during network partitions or third-party outages), the affected check cannot complete. To simulate an unreachable reputation service as automated verification jobs do, set `ASSAY_STELLAREXPERT_URL` to an unreachable address (e.g. `http://127.0.0.1:1`) and scan REPO (`REPO-GA2BVQLGAG6UJDPHHTJDQAPBUYJV7D6IWIISGJI2LMQXTOKMHO36EAZR`):
 
 ```sh
-ASSAY_STELLAREXPERT_URL=http://127.0.0.1:1 ./assay scan REPO-GA2BVQLGAG6UJDPHHTJDQAPBUYJV7D6IWIISGJI2LMQXTOKMHO36EAZR
+ASSAY_STELLAREXPERT_URL=http://127.0.0.1:1 Anchor-trust/Anchor-trust-Assay scan REPO-GA2BVQLGAG6UJDPHHTJDQAPBUYJV7D6IWIISGJI2LMQXTOKMHO36EAZR
 ```
 
 Captured output:
@@ -326,17 +326,17 @@ Captured output:
 
 ### Capture the scan for replay (`-record` / `-replay`)
 
-Live sources change; the verdict that surprised you may be impossible to reproduce tomorrow. `./assay scan -record DIR CODE-ISSUER` saves every upstream response the scan fetches into `DIR` (with a `manifest.json` index), and `./assay scan -replay DIR CODE-ISSUER` re-runs the same scan from that recording — offline and deterministically, producing the identical report and preimage digest.
+Live sources change; the verdict that surprised you may be impossible to reproduce tomorrow. `Anchor-trust/Anchor-trust-Assay scan -record DIR CODE-ISSUER` saves every upstream response the scan fetches into `DIR` (with a `manifest.json` index), and `Anchor-trust/Anchor-trust-Assay scan -replay DIR CODE-ISSUER` re-runs the same scan from that recording — offline and deterministically, producing the identical report and preimage digest.
 
 ```sh
-./assay scan -record /tmp/usdc-2026-09-28 USDC-GA5ZSEJYB37JRC5AVCIA5MOP4RHTM335X2KGX3IHOJAPP5RE34K4KZVN
+Anchor-trust/Anchor-trust-Assay scan -record /tmp/usdc-2026-09-28 USDC-GA5ZSEJYB37JRC5AVCIA5MOP4RHTM335X2KGX3IHOJAPP5RE34K4KZVN
 # ...later, after the sources have changed:
-./assay scan -replay /tmp/usdc-2026-09-28 USDC-GA5ZSEJYB37JRC5AVCIA5MOP4RHTM335X2KGX3IHOJAPP5RE34K4KZVN
+Anchor-trust/Anchor-trust-Assay scan -replay /tmp/usdc-2026-09-28 USDC-GA5ZSEJYB37JRC5AVCIA5MOP4RHTM335X2KGX3IHOJAPP5RE34K4KZVN
 ```
 
 Rules worth knowing before you rely on it:
 
-- **Recordings are verbatim, not cleaned up**: whatever the scan fetched is what got saved — 404s, redirects' final responses, and error pages included — because the evidence line cites the answer Assay actually read.
+- **Recordings are verbatim, not cleaned up**: whatever the scan fetched is what got saved — 404s, redirects' final responses, and error pages included — because the evidence line cites the answer Anchor-trust-Assay actually read.
 - **Transport errors are not recorded**: an upstream outage during recording leaves that request absent, and a replay that needs it fails loudly (`unrecorded request … refusing to reach the network`) instead of reaching the network or serving an empty answer.
 - **Replay never touches the network**: the replayed transport holds no outbound connection at all. A request the scanner makes after the recording was made is an error, never a live fetch — so a recording is a faithful artifact to attach to a bug report, and a maintainer re-runs your exact scan offline.
 - **A recording is not a fixture**: it captures one scan, at one instant, for one subject. `internal/fixtures` remains the curated, reviewed corpus; recordings are the raw material a bug report arrives with.
@@ -394,12 +394,12 @@ The response confirms the upstream reputation endpoint could not be reached, cor
 
 ## Step 3: Decide where the disagreement lives
 
-Compare the live source data with Assay's report to isolate the cause:
+Compare the live source data with Anchor-trust-Assay's report to isolate the cause:
 
-- **The source says so (Correct-but-surprising)**: The live data source actually has the flag or state recorded in the evidence line. Assay's verdict matches what the source provided, even if that surprises the reader. The answer is **"the source says so"**, not a bug in Assay.
-- **Code bug**: The live source data is valid and clean, but Assay's check misread a field, incorrectly parsed a payload, or misapplied a severity level rule.
+- **The source says so (Correct-but-surprising)**: The live data source actually has the flag or state recorded in the evidence line. Anchor-trust-Assay's verdict matches what the source provided, even if that surprises the reader. The answer is **"the source says so"**, not a bug in Anchor-trust-Assay.
+- **Code bug**: The live source data is valid and clean, but Anchor-trust-Assay's check misread a field, incorrectly parsed a payload, or misapplied a severity level rule.
 - **Stale attestation**: The live scan produces a different verdict than what is stored on-chain because the issuer changed flags after the attestation was written. (Check `attested_at` against current time).
-- **Unreachable dependency (Undetermined / Partial scan)**: An upstream dependency (such as StellarExpert) timed out, returned an error, or was unreachable. Assay records the failure verbatim as attributed evidence, marks `undetermined: true`, and sets `state: unknown`.
+- **Unreachable dependency (Undetermined / Partial scan)**: An upstream dependency (such as StellarExpert) timed out, returned an error, or was unreachable. Anchor-trust-Assay records the failure verbatim as attributed evidence, marks `undetermined: true`, and sets `state: unknown`.
 
 ### Worked example 1: USDC verdict breakdown (Medium severity)
 
@@ -417,17 +417,17 @@ Undetermined is the most common surprising result in practice, and the one users
 1. **Why `severity: clear` when REPO is a known scam?** Horizon reports no capability flags (`auth_required=false`, `auth_revocable=false`, `auth_clawback_enabled=false`) for issuer `GA2BVQLGAG6UJDPHHTJDQAPBUYJV7D6IWIISGJI2LMQXTOKMHO36EAZR`. Under Rule 1 of the [severity model](severity-model.md), severity is capability-only. Because the issuer holds no freeze or clawback powers, capability severity is `clear`.
 2. **Why `undetermined: true` and `state: unknown`?** The curated directory and blocklist from StellarExpert could not be reached. Because those sources did not answer, the reputation check could not conclude.
 3. **Why this result surprises and misleads readers:** Under normal conditions with live sources, REPO escalates to `severity: critical` because its home domain `hiddenstellar.com` is blocklisted on StellarExpert. Because reputation is the *only* axis that can escalate, an outage in StellarExpert hides that escalation!
-4. **Why Assay does not inflate severity:** Inventing a severity level Assay did not measure would be dishonest. Capability was fully readable and is reported as measured (`clear`). But the report sets `undetermined: true`, lists `undetermined_checks: ["reputation"]`, and sets `state: "unknown"` so consumers know this is a partial result.
+4. **Why Anchor-trust-Assay does not inflate severity:** Inventing a severity level Anchor-trust-Assay did not measure would be dishonest. Capability was fully readable and is reported as measured (`clear`). But the report sets `undetermined: true`, lists `undetermined_checks: ["reputation"]`, and sets `state: "unknown"` so consumers know this is a partial result.
 5. **How to read it:** An undetermined verdict with `severity: clear` is **not** a clean bill of health. It means the scanner could not determine whether an escalation applies, and the reported severity must be treated as a floor rather than a complete verdict.
 
 ---
 
-## Step 4: Look at what was hashed and what's on-chain (`./assay attestation` and `make read`)
+## Step 4: Look at what was hashed and what's on-chain (`Anchor-trust/Anchor-trust-Assay attestation` and `make read`)
 
 To inspect how the report maps to an on-chain attestation:
 
-1. **Inspect `attest()` arguments**: Run `./assay attestation -raw CODE-ISSUER` to view the `severity`, `flags` bitset, and `evidence_hash` produced by the scan.
-2. **Inspect the preimage**: Run `./assay attestation -preimage CODE-ISSUER` to view the canonical text preimage hashed to produce `evidence_hash`.
+1. **Inspect `attest()` arguments**: Run `Anchor-trust/Anchor-trust-Assay attestation -raw CODE-ISSUER` to view the `severity`, `flags` bitset, and `evidence_hash` produced by the scan.
+2. **Inspect the preimage**: Run `Anchor-trust/Anchor-trust-Assay attestation -preimage CODE-ISSUER` to view the canonical text preimage hashed to produce `evidence_hash`.
 3. **Read on-chain state**: Run `make read ASSET=CODE-ISSUER` to query the deployed Soroban safety registry via `get_safety`.
 
 > [!NOTE]
@@ -435,10 +435,10 @@ To inspect how the report maps to an on-chain attestation:
 
 ### Worked example 1: Complete scan attestation (USDC - Captured 2026-09-28)
 
-Run `./assay attestation -raw` for USDC:
+Run `Anchor-trust/Anchor-trust-Assay attestation -raw` for USDC:
 
 ```sh
-./assay attestation -raw USDC-GA5ZSEJYB37JRC5AVCIA5MOP4RHTM335X2KGX3IHOJAPP5RE34K4KZVN
+Anchor-trust/Anchor-trust-Assay attestation -raw USDC-GA5ZSEJYB37JRC5AVCIA5MOP4RHTM335X2KGX3IHOJAPP5RE34K4KZVN
 ```
 
 Captured output:
@@ -447,10 +447,10 @@ Captured output:
 2	18	d9f2c2ce9542299ab57a2873b25fc121f3bafd0ee560afae1a5da61ae5a7dc3d
 ```
 
-Run `./assay attestation -preimage` for USDC:
+Run `Anchor-trust/Anchor-trust-Assay attestation -preimage` for USDC:
 
 ```sh
-./assay attestation -preimage USDC-GA5ZSEJYB37JRC5AVCIA5MOP4RHTM335X2KGX3IHOJAPP5RE34K4KZVN
+Anchor-trust/Anchor-trust-Assay attestation -preimage USDC-GA5ZSEJYB37JRC5AVCIA5MOP4RHTM335X2KGX3IHOJAPP5RE34K4KZVN
 ```
 
 Captured output:
@@ -489,30 +489,30 @@ severity 2, flags 18, evidence_hash d9f2c2ce...
 
 ### Worked example 2: Attestation refusal on undetermined report (REPO - Captured 2026-11-23)
 
-When a scan is undetermined, `./assay attestation` refuses to output on-chain arguments or hash a preimage.
+When a scan is undetermined, `Anchor-trust/Anchor-trust-Assay attestation` refuses to output on-chain arguments or hash a preimage.
 
-Run `./assay attestation -raw` for the undetermined REPO scan:
+Run `Anchor-trust/Anchor-trust-Assay attestation -raw` for the undetermined REPO scan:
 
 ```sh
-ASSAY_STELLAREXPERT_URL=http://127.0.0.1:1 ./assay attestation -raw REPO-GA2BVQLGAG6UJDPHHTJDQAPBUYJV7D6IWIISGJI2LMQXTOKMHO36EAZR
+ASSAY_STELLAREXPERT_URL=http://127.0.0.1:1 Anchor-trust/Anchor-trust-Assay attestation -raw REPO-GA2BVQLGAG6UJDPHHTJDQAPBUYJV7D6IWIISGJI2LMQXTOKMHO36EAZR
 ```
 
 Captured output:
 
 ```
-assay: attest: scan is undetermined, so there is nothing to attest: reputation could not complete
+Anchor-trust-Assay: attest: scan is undetermined, so there is nothing to attest: reputation could not complete
 ```
 
-Run `./assay attestation -preimage` for the undetermined REPO scan:
+Run `Anchor-trust/Anchor-trust-Assay attestation -preimage` for the undetermined REPO scan:
 
 ```sh
-ASSAY_STELLAREXPERT_URL=http://127.0.0.1:1 ./assay attestation -preimage REPO-GA2BVQLGAG6UJDPHHTJDQAPBUYJV7D6IWIISGJI2LMQXTOKMHO36EAZR
+ASSAY_STELLAREXPERT_URL=http://127.0.0.1:1 Anchor-trust/Anchor-trust-Assay attestation -preimage REPO-GA2BVQLGAG6UJDPHHTJDQAPBUYJV7D6IWIISGJI2LMQXTOKMHO36EAZR
 ```
 
 Captured output:
 
 ```
-assay: attest: scan is undetermined, so there is nothing to attest: reputation could not complete
+Anchor-trust-Assay: attest: scan is undetermined, so there is nothing to attest: reputation could not complete
 ```
 
 Under `internal/attest/attest.go`, `FromReport()` refuses any report where `Undetermined` is true (`ErrUndetermined`). This guarantees that partial or degraded scans never produce an evidence hash or reach the on-chain safety registry. Downstream, `get_safety` returns `None` for un-attested assets, and safety gates fail closed.
@@ -524,10 +524,10 @@ Under `internal/attest/attest.go`, `FromReport()` refuses any report where `Unde
 Once you have isolated the cause:
 
 1. **If the verdict is correct-but-surprising ("The source says so")**:
-   - The scanner worked correctly. Explain to the user or contributor that Assay reports facts from live ledger and domain sources, and does not alter severity based on reputation or brand recognition.
+   - The scanner worked correctly. Explain to the user or contributor that Anchor-trust-Assay reports facts from live ledger and domain sources, and does not alter severity based on reputation or brand recognition.
 2. **If it is a code bug**:
-   - File a bug issue on GitHub describing the discrepancy between the live source evidence and Assay's verdict. Include the captured `./assay scan` JSON output and live `curl` outputs.
+   - File a bug issue on GitHub describing the discrepancy between the live source evidence and Anchor-trust-Assay's verdict. Include the captured `Anchor-trust/Anchor-trust-Assay scan` JSON output and live `curl` outputs.
 3. **If it is a security vulnerability (under-reporting risk)**:
-   - If the bug causes Assay to report a severity *lower* than the issuer's flags justify, or fails to fail closed, **do not open a public issue**. Follow [SECURITY.md](../SECURITY.md) and report it privately.
+   - If the bug causes Anchor-trust-Assay to report a severity *lower* than the issuer's flags justify, or fails to fail closed, **do not open a public issue**. Follow [SECURITY.md](../SECURITY.md) and report it privately.
 4. **If the verdict is undetermined (`undetermined: true`)**:
    - The scan is partial because an external source failed to answer. Do not attempt to attest it on-chain (the CLI refuses to derive arguments for it). Check `undetermined_checks` and the attributed error claims in `evidence` to identify the failing source. Verify network connectivity to the service and re-scan once the dependency is restored. Never treat an undetermined report with `severity: clear` as safe or verified.

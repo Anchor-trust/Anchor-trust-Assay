@@ -6,7 +6,7 @@ import (
 	"io"
 	"sort"
 
-	"github.com/use-assay/assay/internal/mechanics"
+	"github.com/Anchor-trust/Anchor-trust-Assay/internal/mechanics"
 )
 
 // writeChecks prints every check's ID and Describe() text from the default engine (issue #403).
@@ -35,7 +35,7 @@ func defaultChecks() []mechanics.Check {
 	return checks
 }
 
-// runChecks implements `assay checks`.
+// runChecks implements `Anchor-trust-Assay checks`.
 func runChecks(args []string, d commandDeps) error {
 	fs := flag.NewFlagSet("checks", flag.ContinueOnError)
 	if err := parseFlags(fs, args); err != nil {

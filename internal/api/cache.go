@@ -6,7 +6,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/use-assay/assay/internal/mechanics"
+	"github.com/Anchor-trust/Anchor-trust-Assay/internal/mechanics"
 )
 
 // A scan answer is a claim about one instant. An intermediary that caches it

@@ -7,13 +7,13 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/use-assay/assay/internal/mechanics"
-	"github.com/use-assay/assay/internal/temporal"
+	"github.com/Anchor-trust/Anchor-trust-Assay/internal/mechanics"
+	"github.com/Anchor-trust/Anchor-trust-Assay/internal/temporal"
 )
 
 // reportFromSequence writes a saved report derived from one committed temporal
 // observation fixture. The fixtures are the historical sequences issue #65
-// added; reusing them here keeps `assay diff` pinned to the same data the
+// added; reusing them here keeps `Anchor-trust-Assay diff` pinned to the same data the
 // detectors are tested over rather than to values a test made up.
 //
 // The on-disk report deliberately carries only `mechanics` names, as every

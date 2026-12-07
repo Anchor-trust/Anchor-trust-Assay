@@ -17,12 +17,12 @@
 # Prerequisites:
 #   - bash 4+
 #   - python3 (with standard library urllib, json, base64)
-#   - assay binary (built with `go build -o assay ./cmd/assay`)
+#   - Anchor-trust-Assay binary (built with `go build -o Anchor-trust-Assay ./Anchor-trust/Anchor-trust-Assay`)
 #   - Optional: stellar/soroban CLI (if available, used for deriving SAC or reading contract;
 #               otherwise transparently uses direct Soroban JSON-RPC calls)
 #
 # Configuration (via CLI flags or environment variables):
-#   --bin PATH              Path to assay binary (default: $ASSAY_BIN or ./assay)
+#   --bin PATH              Path to Anchor-trust-Assay binary (default: $ASSAY_BIN or Anchor-trust/Anchor-trust-Assay)
 #   --stellar-bin PATH      Path to stellar/soroban CLI (default: $STELLAR_BIN, soroban, or stellar)
 #   --deployment PATH       Path to deployment markdown table (default: $ASSAY_DEPLOYMENT or docs/deployment.md)
 #   --rpc URL               Soroban JSON-RPC endpoint (default: $ASSAY_RPC_URL or https://soroban-testnet.stellar.org)
@@ -57,7 +57,7 @@ set -euo pipefail
 # Configuration and Defaults
 # -----------------------------------------------------------------------------
 
-BIN="${ASSAY_BIN:-./assay}"
+BIN="${ASSAY_BIN:Anchor-trust/Anchor-trust-Assay}"
 STELLAR_CLI="${STELLAR_BIN:-}"
 DEPLOYMENT="${ASSAY_DEPLOYMENT:-}"
 RPC_URL="${ASSAY_RPC_URL:-https://soroban-testnet.stellar.org}"
@@ -87,7 +87,7 @@ usage() {
 Usage: examples/verify-all.sh [OPTIONS]
 
 Options:
-  --bin PATH              Path to assay binary (default: $ASSAY_BIN or ./assay)
+  --bin PATH              Path to Anchor-trust-Assay binary (default: $ASSAY_BIN or Anchor-trust/Anchor-trust-Assay)
   --stellar-bin PATH      Path to stellar or soroban CLI (default: $STELLAR_BIN)
   --deployment PATH       Path to deployment.md (default: docs/deployment.md)
   --rpc URL               Soroban JSON-RPC URL (default: https://soroban-testnet.stellar.org)
@@ -175,13 +175,13 @@ if [ ! -f "$DEPLOYMENT" ]; then
     exit 64
 fi
 
-# Locate the assay binary (either as given, or relative to REPO_ROOT)
+# Locate the Anchor-trust-Assay binary (either as given, or relative to REPO_ROOT)
 if [ ! -x "$BIN" ] && ! command -v "$BIN" >/dev/null 2>&1; then
     if [ -x "$REPO_ROOT/$BIN" ]; then
         BIN="$REPO_ROOT/$BIN"
     else
-        echo "verify-all: assay binary not executable or found: $BIN" >&2
-        echo "Build it with: go build -o assay ./cmd/assay" >&2
+        echo "verify-all: Anchor-trust-Assay binary not executable or found: $BIN" >&2
+        echo "Build it with: go build -o Anchor-trust-Assay ./Anchor-trust/Anchor-trust-Assay" >&2
         exit 64
     fi
 fi
@@ -392,7 +392,7 @@ try:
     body = json.dumps({"jsonrpc":"2.0", "id":1, "method":"getLedgerEntries", "params":{"keys":[key_b64]}}).encode()
     req = urllib.request.Request(RPC, data=body, headers={
         "Content-Type": "application/json",
-        "User-Agent": "assay-verify-all (+https://github.com/use-assay/Assay)",
+        "User-Agent": "assay-verify-all (+https://github.com/Anchor-trust/Anchor-trust-Assay)",
     })
     with urllib.request.urlopen(req, timeout=TIMEOUT) as resp:
         res = json.loads(resp.read().decode())
@@ -606,7 +606,7 @@ main() {
         exit 64
     fi
 
-    echo "Assay Attestation Verification (procedure: docs/verifying.md)"
+    echo "Anchor-trust-Assay Attestation Verification (procedure: docs/verifying.md)"
     echo "Registry:   $CONTRACT_ID ($NETWORK)"
     echo "RPC:        $RPC_URL"
     echo "Deployment: $DEPLOYMENT ($total_assets assets)"

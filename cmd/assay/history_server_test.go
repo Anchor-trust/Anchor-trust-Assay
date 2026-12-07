@@ -9,10 +9,10 @@ import (
 	"testing"
 	"time"
 
-	"github.com/use-assay/assay/internal/api"
-	historystore "github.com/use-assay/assay/internal/history"
-	"github.com/use-assay/assay/internal/mechanics"
-	"github.com/use-assay/assay/internal/temporal"
+	"github.com/Anchor-trust/Anchor-trust-Assay/internal/api"
+	historystore "github.com/Anchor-trust/Anchor-trust-Assay/internal/history"
+	"github.com/Anchor-trust/Anchor-trust-Assay/internal/mechanics"
+	"github.com/Anchor-trust/Anchor-trust-Assay/internal/temporal"
 )
 
 // historyServer serves /api/v1/history from an in-memory store holding obs.
@@ -32,7 +32,7 @@ func historyServer(t *testing.T, obs ...temporal.Observation) *httptest.Server {
 }
 
 // A capability added and then removed between three scans must show in
-// `assay history -server` as two transitions and in the summary as held at
+// `Anchor-trust-Assay history -server` as two transitions and in the summary as held at
 // some point — issue #599. The last pair alone reads as a plain removal.
 func TestHistoryServerReportsEveryTransition(t *testing.T) {
 	asset := mechanics.Asset{Code: "USDC", Issuer: cliIssuer}

@@ -45,14 +45,14 @@ absent n'est pas `clear` ; `undetermined` n'est pas absent ; `stale` n'est pas
 
 ### SAFE
 
-**N'est pas un état produit par Assay.** Il n'existe pas de sévérité `safe`, de
+**N'est pas un état produit par Anchor-trust-Assay.** Il n'existe pas de sévérité `safe`, de
 champ `safe`, ni de valeur on-chain `safe`. Le
 `is_safe(asset, max_severity, max_age_secs) == true` d'un consommateur est le
 *verdict d'une gate*, calculé à partir de quatre faits : une attestation
 existe, elle est assez fraîche pour cet appelant, sa sévérité est inférieure ou
 égale au plafond de l'appelant, et son bitset ne touche pas le masque interdit
 de l'appelant. Le verdict appartient à la politique du consommateur, pas à
-Assay.
+Anchor-trust-Assay.
 
 **Le plus souvent confondu avec :** `clear`. Un actif `clear` signifie que
 *l'émetteur* n'a aucun pouvoir spécial sur le solde du détenteur. Cela ne
@@ -68,11 +68,11 @@ champ d'API. La formulation honnête la plus proche est celle du modèle :
 
 ### UNSAFE
 
-**N'est pas non plus un état produit par Assay.** Les états les plus proches
+**N'est pas non plus un état produit par Anchor-trust-Assay.** Les états les plus proches
 sont `high` (l'émetteur peut confisquer) et `critical` (une source curatée a
 identifié l'émetteur ou son domaine comme malveillant). Aucun n'est une
 prédiction que l'émetteur *va* agir, et un actif `clear` peut rester dangereux
-par un mécanisme qu'Assay ne scanne pas.
+par un mécanisme qu'Anchor-trust-Assay ne scanne pas.
 
 **Le plus souvent confondu avec :** `critical`. `critical` signifie qu'un
 curateur a rendu une décision défavorable ; ce n'est pas « capacité maximale de
@@ -87,7 +87,7 @@ pas une escalade de réputation, et un plafond de sévérité ne voit pas quel
 pouvoir est détenu
 ([intégration](../../integrating.md#2-decide-what-you-are-refusing)). La gate
 d'exemple livrée sans le plafond a admis une arnaque connue sur testnet ; c'est
-[#26](https://github.com/use-assay/Assay/issues/26).
+[#26](https://github.com/Anchor-trust/Anchor-trust-Assay/issues/26).
 
 ### UNKNOWN
 
@@ -136,7 +136,7 @@ l'absence d'escalade. `attest.FromReport` le refuse catégoriquement
 (`ErrUndetermined`), car `get_safety` n'a nulle part où porter cette réserve ;
 l'absence on-chain résultante est `None`, et chaque gate échoue fermé dessus.
 Cette confusion a été corrigée dans
-[#23](https://github.com/use-assay/Assay/issues/23). Le cas voisin où les flags
+[#23](https://github.com/Anchor-trust/Anchor-trust-Assay/issues/23). Le cas voisin où les flags
 eux-mêmes n'ont jamais été lus est [non évalué](#non-évalué), refusé par
 `ErrUnevaluated`, distinct.
 
@@ -182,7 +182,7 @@ Les valeurs sont l'ABI : ne les renumérotez pas.
   contrat le rejetterait comme `InvalidSeverity` ; la valeur 5 n'existe que
   pour qu'un flag non lu ne puisse pas se sérialiser comme la valeur la plus
   sûre du tableau. Cette confusion a été corrigée dans
-  [#32](https://github.com/use-assay/Assay/issues/32), dépendance de l'issue
+  [#32](https://github.com/Anchor-trust/Anchor-trust-Assay/issues/32), dépendance de l'issue
   qui a produit cette page.
 
 ## Responsabilité — qui porte le pouvoir
@@ -224,7 +224,7 @@ transition pour la même raison, sur leurs propres entrées.
 complet quand il a été produit et est maintenant vieux ; un rapport `unknown`
 n'a jamais été complet. Un rapport `unknown` ne peut jamais devenir `stale` :
 la vétusté ne s'applique qu'aux verdicts qui étaient complets. Cette
-distinction est [#57](https://github.com/use-assay/Assay/issues/57). Un rapport
+distinction est [#57](https://github.com/Anchor-trust/Anchor-trust-Assay/issues/57). Un rapport
 `stale` ne peut pas être attesté (`ErrStale`), donc un verdict expiré ne peut
 pas être écrit comme frais. On-chain, la gate d'exemple renvoie
 `AttestationStale` (code d'erreur 2) pour la même condition, distinct de
@@ -244,7 +244,7 @@ posée, donc aucune réponse n'existe, y compris la réponse « aucun pouvoir »
 **Action du consommateur :** il n'y a rien à attester (`ErrUnevaluated`) ;
 traitez l'axe de capacité comme absent, pas comme `clear`. **Le plus souvent
 confondu avec :** `clear`. Confusion corrigée dans
-[#32](https://github.com/use-assay/Assay/issues/32).
+[#32](https://github.com/Anchor-trust/Anchor-trust-Assay/issues/32).
 
 ### Non listé
 
@@ -257,7 +257,7 @@ ce n'est **pas** un signal positif : l'absence d'une liste d'arnaques n'est pas
 une preuve de sûreté, et la plupart des actifs légitimes et toutes les arnaques
 non signalées sont absents. **Le plus souvent confondu avec :** `undetermined`
 / impossible de vérifier. Confusion corrigée dans
-[#23](https://github.com/use-assay/Assay/issues/23).
+[#23](https://github.com/Anchor-trust/Anchor-trust-Assay/issues/23).
 
 ### Impossible de vérifier
 
@@ -269,7 +269,7 @@ donc son absence ne porte aucune information. **Action du consommateur :**
 comme pour `undetermined` ci-dessus — un plancher, pas une réponse ; non
 attestable. **Le plus souvent confondu avec :** non listé, et `clear`. C'est la
 confusion « Finding 1 » ([rapport d'attestation](../../attestation-run.md#finding-1)),
-suivie dans [#23](https://github.com/use-assay/Assay/issues/23).
+suivie dans [#23](https://github.com/Anchor-trust/Anchor-trust-Assay/issues/23).
 
 ## États de stockage on-chain
 
@@ -311,13 +311,13 @@ preigne pas pour l'axe du rapport.
 
 ## Exemples concrets : les confusions corrigées
 
-- **`clear` comme « non évalué » — [#32](https://github.com/use-assay/Assay/issues/32).**
+- **`clear` comme « non évalué » — [#32](https://github.com/Anchor-trust/Anchor-trust-Assay/issues/32).**
   Il n'existait aucune valeur de sévérité signifiant « jamais lu », donc un
   `Subject` vide se lisait comme `clear`, la valeur la plus sûre de l'ABI.
   Corrigé par la sentinelle `unevaluated` (5) et `ErrUnevaluated`, qui gardent
   un flag non lu hors de la préimage et hors chaîne. Voir
   [modèle de sévérité](../../severity-model.md#what-unevaluated-means).
-- **Une panne comme résultat propre — [#23](https://github.com/use-assay/Assay/issues/23).**
+- **Une panne comme résultat propre — [#23](https://github.com/Anchor-trust/Anchor-trust-Assay/issues/23).**
   Un 429 de StellarExpert était ignoré, et `reputation` rapportait « c'est le
   cas normal » pour un émetteur qu'elle n'avait jamais lu. `DOGE` — une arnaque
   connue, `critical` uniquement par escalade — scannait `clear` et était
@@ -325,18 +325,18 @@ preigne pas pour l'axe du rapport.
   attribuée, en posant `undetermined`, en nommant la vérification dans
   `undetermined_checks` et en refusant l'attestation. Voir
   [Finding 1](../../attestation-run.md#finding-1).
-- **Stale comme actuel — [#57](https://github.com/use-assay/Assay/issues/57).**
+- **Stale comme actuel — [#57](https://github.com/Anchor-trust/Anchor-trust-Assay/issues/57).**
   Un verdict complet au moment où il a été produit mais devenu trop vieux
   était indistinguable off-chain d'un verdict frais. Corrigé par
   `Report.State` (`valid`/`unknown`/`stale`) et `Report.Stale`, avec `ErrStale`
   bloquant l'attestation. Voir
   [fraîcheur](../../freshness.md#off-chain-freshness-and-report-state).
-- **Un masque de capacité lu comme le verdict entier — [#26](https://github.com/use-assay/Assay/issues/26).**
+- **Un masque de capacité lu comme le verdict entier — [#26](https://github.com/Anchor-trust/Anchor-trust-Assay/issues/26).**
   La gate d'exemple refusait les bits de capacité interdits mais ne vérifiait
   jamais le plafond de sévérité ; `DOGE`, dont la sévérité vient entièrement de
   la réputation et qui ne pose aucun bit de capacité, a donc été admis sur
   testnet. Corrigé en vérifiant les deux axes. Ce n'est pas la confusion de
-  deux états Assay mais de deux questions de consommateur ; il est inclus car
+  deux états Anchor-trust-Assay mais de deux questions de consommateur ; il est inclus car
   c'est la même erreur dans une gate.
 
 ## Vérifier ce glossaire contre les documents

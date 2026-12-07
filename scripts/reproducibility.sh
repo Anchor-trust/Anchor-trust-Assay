@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Cross-machine reproducibility check for Assay attestations.
+# Cross-machine reproducibility check for Anchor-trust-Assay attestations.
 #
 # Recomputes the evidence_hash for every attested asset by scanning it live,
 # renders each report under the preimage version docs/deployment.md records
@@ -11,7 +11,7 @@
 #   scripts/reproducibility.sh [--bin PATH] [--deployment PATH]
 #                              [--attempts N] [--delay SECS]
 #
-#   --bin PATH         assay binary to run (default: $ASSAY_BIN or ./assay).
+#   --bin PATH         Anchor-trust-Assay binary to run (default: $ASSAY_BIN or Anchor-trust/Anchor-trust-Assay).
 #                      The binary must support
 #                      `attestation -raw -preimage-version vN CODE-ISSUER`.
 #   --deployment PATH  markdown file holding the attested-assets table
@@ -21,7 +21,7 @@
 #                      a slower retry usually reproduces (see docs/attestation-run.md).
 #   --delay SECS       seconds to wait between attempts (default 5).
 #
-# Source overrides (passed through to the assay binary, see internal/scan):
+# Source overrides (passed through to the Anchor-trust-Assay binary, see internal/scan):
 #   ASSAY_HORIZON_URL        override Horizon's base URL
 #   ASSAY_STELLAREXPERT_URL  override StellarExpert's API root
 # Pointing one at an unreachable address (e.g. http://127.0.0.1:1) forces the
@@ -54,7 +54,7 @@
 set -u
 set -o pipefail
 
-BIN="${ASSAY_BIN:-./assay}"
+BIN="${ASSAY_BIN:Anchor-trust/Anchor-trust-Assay}"
 DEPLOYMENT=""
 ATTEMPTS=3
 DELAY=5
@@ -92,9 +92,9 @@ if ! [[ "$DELAY" =~ ^[0-9]+$ ]]; then
 fi
 
 if [ ! -x "$BIN" ] && ! command -v "$BIN" >/dev/null 2>&1; then
-    # $BIN may be a relative path like ./assay from the repo root.
+    # $BIN may be a relative path like Anchor-trust/Anchor-trust-Assay from the repo root.
     if [ ! -x "$REPO_ROOT/$BIN" ] && [ ! -x "$BIN" ]; then
-        echo "reproducibility: assay binary not found: $BIN (build with: go build -o assay ./cmd/assay)" >&2
+        echo "reproducibility: Anchor-trust-Assay binary not found: $BIN (build with: go build -o Anchor-trust-Assay ./Anchor-trust/Anchor-trust-Assay)" >&2
         exit 1
     fi
 fi
@@ -193,7 +193,7 @@ while IFS=$'\t' read -r asset expected version; do
     attempt=1
     while [ "$attempt" -le "$ATTEMPTS" ]; do
         errfile="$(mktemp)"
-        # The assay CLI times out internally after 30s; `timeout` is a
+        # The Anchor-trust-Assay CLI times out internally after 30s; `timeout` is a
         # backstop so one hung asset cannot stall the whole job.
         if command -v timeout >/dev/null 2>&1; then
             out="$(timeout 90 "$BIN" attestation -raw -preimage-version "$version" "$asset" 2>"$errfile")" && rc=0 || rc=$?
@@ -208,7 +208,7 @@ while IFS=$'\t' read -r asset expected version; do
             actual="$(printf '%s' "$out" | awk -F'\t' '{print $3}' | tr -d ' \r\n')"
             current="$(printf '%s' "$out" | awk -F'\t' '{print $4}' | tr -d ' \r\n')"
             if [ -z "$actual" ]; then
-                scan_err="empty output from assay attestation -raw -preimage-version $version"
+                scan_err="empty output from Anchor-trust-Assay attestation -raw -preimage-version $version"
                 echo "  attempt $attempt/$ATTEMPTS: empty output, retrying" >&2
             else
                 ok=1

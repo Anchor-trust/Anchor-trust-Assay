@@ -11,7 +11,7 @@ with four real assets attested and the round trip reproducible.
   in [deployment.md](../deployment.md).
 - **`internal/attest`** — specifies and computes `evidence_hash`, and derives the
   attest() arguments from a scan report. Closes the "no canonical encoding" gap.
-- **`assay attestation CODE-ISSUER`** — prints the on-chain arguments, with
+- **`Anchor-trust-Assay attestation CODE-ISSUER`** — prints the on-chain arguments, with
   `-preimage` for the exact bytes hashed and `-raw` for scripting.
 - **Makefile: `build-contract`, `deploy-testnet`, `attest`, `read`.**
 - **`contracts/example-gate`** — the integration guide as a compiling, tested
@@ -27,7 +27,7 @@ with four real assets attested and the round trip reproducible.
 | `USDZ` | 3 high | `6` |
 | `BERKSHIRE` | 4 critical | `54` |
 
-Every value came out of `assay attestation`; `make attest` has no path that lets
+Every value came out of `Anchor-trust-Assay attestation`; `make attest` has no path that lets
 a hand-written severity reach the contract.
 
 ## Findings
@@ -72,7 +72,7 @@ redeployed to keep the on-chain wasm matching committed source.
   issuer publishing a directory name containing a tab could otherwise forge the
   preimage of a report that was never produced. There is a test for it.
 - **The example gate declares the registry interface rather than depending on
-  Assay.** That is what a third-party integrator does, so the example should do
+  Anchor-trust-Assay.** That is what a third-party integrator does, so the example should do
   it too. Its *tests* depend on the registry crate, so an ABI change breaks the
   published example rather than only the registry's own tests.
 - **The gate takes the registry address in its constructor.** The same wasm then

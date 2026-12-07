@@ -4,7 +4,7 @@
 
 The HTTP scan endpoint (`GET /api/v1/scan?asset=CODE-ISSUER`) returns HTTP `200 OK` on successful or degraded scans, accompanied by the `X-Assay-Undetermined` response header (`true` if any source was unreachable, `false` otherwise). API consumers must check this header or the report's `undetermined` field.
 
-The on-chain half of Assay: a Soroban contract another contract can call
+The on-chain half of Anchor-trust-Assay: a Soroban contract another contract can call
 atomically, in the same transaction as the action it protects.
 
 Source: [`assay-contracts/contracts/safety-registry`](../assay-contracts/contracts/safety-registry).
@@ -27,7 +27,7 @@ is what makes that trust checkable: a SHA-256 over the canonical evidence bundle
 the scanner fetched, so anyone can verify an attestation corresponds to specific
 evidence rather than to a number someone typed.
 
-Attestations are written by `assay attestation`, which derives severity, the
+Attestations are written by `Anchor-trust-Assay attestation`, which derives severity, the
 mechanic bitset, and the evidence hash from a live scan, and `make attest`,
 which submits them. No path through either lets a hand-written severity reach
 the contract. The pipeline that would keep the registry continuously current
@@ -583,12 +583,12 @@ miss: `48 & 6 == 0` is exactly zero, and a gate reading a truthful bitset is
 satisfied by it. [integrating.md](integrating.md) works the same case through
 both checks, and the example gate carries the note next to `MAX_SEVERITY`. The
 history of the fix is
-[#26](https://github.com/use-assay/Assay/issues/26).
+[#26](https://github.com/Anchor-trust/Anchor-trust-Assay/issues/26).
 
 ### Staleness is the caller's policy
 
 `attested_at` is exposed and `max_age_secs` is a parameter rather than a
-contract constant. Assay does not silently serve stale safety, and it does not
+contract constant. Anchor-trust-Assay does not silently serve stale safety, and it does not
 guess how fresh is fresh enough — a DEX listing gate and a large settlement
 have very different tolerances. `max_age_secs = 0` opts out explicitly.
 `attested_at` is the authoritative timestamp for on-chain freshness decisions
@@ -633,7 +633,7 @@ deletes the key and keeps no tombstone, so both states return `None` and both
 reject a further `revoke` with `NotAttested`. A consumer cannot tell a withdrawn
 claim from one that was never made, and this contract does not pretend
 otherwise. Distinguishing them would mean storing a marker, which is the
-history/audit question ([#92](https://github.com/use-assay/Assay/issues/92)), not
+history/audit question ([#92](https://github.com/Anchor-trust/Anchor-trust-Assay/issues/92)), not
 revocation.
 
 Revocation publishes a `revoke` event; see "Attestation events" above for its
@@ -687,7 +687,7 @@ nothing in this change renumbers or moves a bit — it only names the boundary.
 
 `evidence_hash` is `SHA-256` over a canonical rendering of the report, produced
 by [`internal/attest`](../internal/attest) and printable with
-`assay attestation -preimage CODE-ISSUER`. The encoding is line-oriented,
+`Anchor-trust-Assay attestation -preimage CODE-ISSUER`. The encoding is line-oriented,
 tab-separated, LF-terminated UTF-8. The first line is a version tag, and **each
 tag names exactly one layout**: the tag alone says which lines follow and in
 what order.
@@ -706,7 +706,7 @@ evidence	SOURCE	URL	CLAIM
 That is the complete v1 layout. **A v1 preimage has no `checks` line**, not
 even an empty one. Every attestation on chain today was hashed over exactly
 these bytes. An encoder that emitted `checks<TAB>` for v1 reports broke every
-one of them ([#269](https://github.com/use-assay/Assay/issues/269)), and the
+one of them ([#269](https://github.com/Anchor-trust/Anchor-trust-Assay/issues/269)), and the
 verifier now refuses those bytes as an invalid v1 preimage.
 
 Later encodings add lines in fixed positions. The bindings are cumulative:
@@ -762,7 +762,7 @@ are the on-chain hashes), `checkset-bound-v2`, the `network-bound-pubnet` /
 `network-bound-testnet` pair for v3 (byte-identical except for the network
 line, which is the property v3 exists for), and `scanner-network-bound-v4`.
 
-#### One tag, one layout ([#270](https://github.com/use-assay/Assay/issues/270))
+#### One tag, one layout ([#270](https://github.com/Anchor-trust/Anchor-trust-Assay/issues/270))
 
 Before this decision, `assay-evidence-v3` covered three layouts: scanner only,
 network only, and both. Two independent changes (scanner identity, #40; network,
@@ -775,7 +775,7 @@ to expect a `scanner` line. Two fixes were considered:
   vectors already pin (checks + network), and the scanner layout becomes v4. Any
   combination outside the cumulative chain is refused, not tagged.
 
-The verifier enforces the same table. `assay verify` and `attest.ParsePreimage`
+The verifier enforces the same table. `Anchor-trust-Assay verify` and `attest.ParsePreimage`
 refuse a preimage whose lines do not match its own tag: a `checks` line under
 v1, a v3 preimage without `network`, a `scanner` line under any tag but v4.
 `TestPreimageVersionIsInjective` enumerates all eight combinations of the three
@@ -798,7 +798,7 @@ scanner	VERSION
 ```
 
 `VERSION` is the scanner's Go **module version**, the string recorded by
-`go version -m` for the `github.com/use-assay/assay` module (e.g. `v1.2.3`), or
+`go version -m` for the `github.com/Anchor-trust/Anchor-trust-Assay` module (e.g. `v1.2.3`), or
 the literal `devel` for any build that is not a clean release tag. The value is
 taken from `attest.ScannerIdentity` (`internal/attest/attest.go`) and is
 escaped once, like every other field: inside any field, `\` becomes `\\`, tab
@@ -817,14 +817,14 @@ stamps a pseudo-version such as `v0.0.0-20261018200841-38b5825719ba`, with
 because a pseudo-version *is* a commit stamp.
 
 **Where the binding is switched on
-([#271](https://github.com/use-assay/Assay/issues/271)).** In
+([#271](https://github.com/Anchor-trust/Anchor-trust-Assay/issues/271)).** In
 `scan.Scanner.Scan` and `scan.Scanner.ScanWithHolder`, which set
 `Report.ScannerBound` on every report they return. That is the entry point that
 performs a live scan, and it already binds the network for the same reason.
 `Engine.Run` does not set it, because tests and the eval harness drive it with
 fixtures. `attest.FromReport` does not set it either, because it derives
 arguments from a report it did not produce and must not add claims to it. Every
-`assay scan`, `assay attestation` and API scan is therefore written under v4.
+`Anchor-trust-Assay scan`, `Anchor-trust-Assay attestation` and API scan is therefore written under v4.
 `TestScanBindsTheScanner` in `internal/scan` fails if a `scan.Scanner` report is
 not scanner-bound.
 
@@ -839,7 +839,7 @@ attestations on chain are v1, and a scan today is v4. To compare the two,
 render the fresh scan under the attestation's own encoding:
 
 ```sh
-assay attestation -raw -preimage-version v1 CODE-ISSUER
+Anchor-trust-Assay attestation -raw -preimage-version v1 CODE-ISSUER
 ```
 
 `-preimage-version` (`attest.PreimageAs` / `attest.FromReportAs`) withholds the
@@ -868,7 +868,7 @@ cost is that the hash cannot distinguish a fresh confirmation from a stale one
 `max_age_secs` against it.
 
 **`undetermined` is deliberately excluded, decided in
-[#43](https://github.com/use-assay/Assay/issues/43).** The reasoning:
+[#43](https://github.com/Anchor-trust/Anchor-trust-Assay/issues/43).** The reasoning:
 
 - An undetermined report can never be attested — `attest.FromReport` refuses it
   with `ErrUndetermined` — so the flag is constant (`false`) across every
@@ -935,7 +935,7 @@ why the v1 layout must not carry an empty `checks` line (#269).
 ### The preimage binds the network
 
 An asset code and issuer can exist on two networks with different flags, and
-Assay's attestations are currently written to testnet while scanning pubnet —
+Anchor-trust-Assay's attestations are currently written to testnet while scanning pubnet —
 so before network binding, a pubnet scan and a testnet scan of the same
 identifier produced indistinguishable preimages, and an attestation could not
 prove which ledger it describes.
@@ -1045,7 +1045,7 @@ written under the nearest tag.
 
 Version selection describes the bytes a *fresh* report is written under. To
 reproduce an attestation already on chain, render the version that record
-names instead: `attest.PreimageAs` (and `assay attestation -preimage-version
+names instead: `attest.PreimageAs` (and `Anchor-trust-Assay attestation -preimage-version
 vN`) apply the rules above to the requested version rather than to the report's
 own, so a v1 rendering of a report that holds bindings omits the checks,
 network and scanner lines v1 never had. Comparing a fresh scan's default

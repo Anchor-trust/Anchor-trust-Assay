@@ -1,4 +1,4 @@
-BINARY := assay
+BINARY := Anchor-trust-Assay
 PKG := ./...
 
 # `make` with no target prints the target list; every target carries a `##`
@@ -31,8 +31,8 @@ doctor: ## Check the local toolchain against the versions this repo pins
 
 all: build ## Build the scanner (same as build)
 
-build: ## Build the scanner into ./assay
-	go build -o $(BINARY) ./cmd/assay
+build: ## Build the scanner into Anchor-trust/Anchor-trust-Assay
+	go build -o $(BINARY) ./Anchor-trust/Anchor-trust-Assay
 
 # build-release builds the scanner under the flags that make the binary
 # reproducible from any directory on any machine:
@@ -53,7 +53,7 @@ build: ## Build the scanner into ./assay
 # tag. That split is deliberate: reproducibility of the local build and
 # version binding of a release are separate guarantees.
 build-release: ## Build the scanner reproducibly (trimpath, no VCS stamp, CGO off)
-	CGO_ENABLED=0 go build -trimpath -buildvcs=false -o $(BINARY) ./cmd/assay
+	CGO_ENABLED=0 go build -trimpath -buildvcs=false -o $(BINARY) ./Anchor-trust/Anchor-trust-Assay
 
 test: ## Run the Go tests with -race and -shuffle=on
 	go test -race -shuffle=on $(PKG)
@@ -65,7 +65,7 @@ test-notify: ## Test the scheduled-failure notifier against a stubbed gh
 	bash ./scripts/test-notify-scheduled-failure.sh
 
 # test-reproducibility exercises scripts/reproducibility.sh against a stubbed
-# assay binary and fixture tables, covering the PASS/MISMATCH/ENCODING/
+# Anchor-trust-Assay binary and fixture tables, covering the PASS/MISMATCH/ENCODING/
 # INCONCLUSIVE outcomes, their exit-code precedence, and the refusal of a
 # table without a valid Preimage column. It needs no network, so CI runs it
 # even though the script it tests does.
@@ -73,7 +73,7 @@ test-reproducibility: ## Test the reproducibility script offline against fixture
 	bash ./scripts/test-reproducibility.sh
 
 # test-attest-run exercises scripts/attest-run.sh (the run record `make attest`
-# writes) against stubbed assay and stellar binaries. No network, no key.
+# writes) against stubbed Anchor-trust-Assay and stellar binaries. No network, no key.
 test-attest-run: ## Verify the attestation runner
 	bash ./scripts/test-attest-run.sh
 
@@ -199,7 +199,7 @@ check-stellar: ## Check whether Stellar CLI is installed
 
 # attest scans ASSET live and writes the result on-chain.
 #
-# Every number submitted comes from `assay attestation`, which derives severity,
+# Every number submitted comes from `Anchor-trust-Assay attestation`, which derives severity,
 # the mechanic bitset, and evidence_hash from that scan. Nothing here lets a
 # hand-written value reach the contract.
 # attest writes one run record per invocation under attest-runs/ (see

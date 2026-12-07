@@ -1,6 +1,6 @@
 # Your first 15 minutes
 
-A guided first loop through Assay: build it, test it, scan a real asset, read
+A guided first loop through Anchor-trust-Assay: build it, test it, scan a real asset, read
 what the scan says, run the evaluation, and pick something to work on.
 [CONTRIBUTING.md](../CONTRIBUTING.md) is the full reference; this page is the
 shortest path to having run everything once.
@@ -22,8 +22,8 @@ contracts and for writing attestations, and come later.
 ## 1. Clone (depends on your connection)
 
 ```sh
-git clone https://github.com/use-assay/Assay.git
-cd Assay
+git clone https://github.com/use-assay/Anchor-trust-Assay.git
+cd Anchor-trust-Assay
 ```
 
 ## 2. Run the tests (about 2 minutes)
@@ -39,7 +39,7 @@ column of `ok` lines and no `FAIL`.
 ## 3. Scan one asset (about 10 seconds)
 
 ```sh
-go run ./cmd/assay scan AQUA-GBNZILSTVQZ4R7IKQDGHYGY2QXL5QOFJYQMXPKWRRM5PAV7Y4M67AQUA
+go run ./Anchor-trust/Anchor-trust-Assay scan AQUA-GBNZILSTVQZ4R7IKQDGHYGY2QXL5QOFJYQMXPKWRRM5PAV7Y4M67AQUA
 ```
 
 This reads the live pubnet ledger (Horizon), the issuer's `stellar.toml`, and
@@ -64,7 +64,7 @@ Every word in the report has one meaning, defined in
 Then compare with an asset whose issuer **does** hold a power:
 
 ```sh
-go run ./cmd/assay scan USDC-GA5ZSEJYB37JRC5AVCIA5MOP4RHTM335X2KGX3IHOJAPP5RE34K4KZVN
+go run ./Anchor-trust/Anchor-trust-Assay scan USDC-GA5ZSEJYB37JRC5AVCIA5MOP4RHTM335X2KGX3IHOJAPP5RE34K4KZVN
 ```
 
 On 2026-10-22 `USDC` reported `medium`, with `mechanics`
@@ -90,14 +90,14 @@ small, so the numbers are illustrative. [eval.md](eval.md) describes the set.
 ## 6. Find a starter issue (a couple of minutes)
 
 ```sh
-gh issue list -R use-assay/Assay --state open --label "good first issue"
+gh issue list -R Anchor-trust/Anchor-trust-Assay --state open --label "good first issue"
 ```
 
-Or browse [good first issues](https://github.com/use-assay/Assay/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22).
+Or browse [good first issues](https://github.com/Anchor-trust/Anchor-trust-Assay/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22).
 Before you start, read the two [ground rules](../CONTRIBUTING.md#ground-rules),
 because every review applies them. If what you have is a report rather than a
 fix, use the matching [issue template](../CONTRIBUTING.md#which-issue-template-to-use).
-Anything that makes Assay **under**-report risk goes privately through
+Anything that makes Anchor-trust-Assay **under**-report risk goes privately through
 [SECURITY.md](../SECURITY.md), not into an issue.
 
 ## Where to go next

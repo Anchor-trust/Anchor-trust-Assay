@@ -19,9 +19,9 @@ import (
 	"testing"
 	"time"
 
-	"github.com/use-assay/assay/internal/attest"
-	"github.com/use-assay/assay/internal/mechanics"
-	"github.com/use-assay/assay/internal/scan"
+	"github.com/Anchor-trust/Anchor-trust-Assay/internal/attest"
+	"github.com/Anchor-trust/Anchor-trust-Assay/internal/mechanics"
+	"github.com/Anchor-trust/Anchor-trust-Assay/internal/scan"
 )
 
 const rrIssuer = "GA5ZSEJYB37JRC5AVCIA5MOP4RHTM335X2KGX3IHOJAPP5RE34K4KZVN"

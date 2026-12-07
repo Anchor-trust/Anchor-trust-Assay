@@ -9,20 +9,20 @@ import (
 	"time"
 )
 
-// defaultHealthcheckURL matches the address `assay serve` listens on by
+// defaultHealthcheckURL matches the address `Anchor-trust-Assay serve` listens on by
 // default. It is what the container image's HEALTHCHECK invokes: the image is
 // distroless, so there is no shell or curl to probe with, and the binary can
 // answer the same question itself.
 const defaultHealthcheckURL = "http://127.0.0.1:8080/healthz"
 
-// runHealthcheck implements `assay healthcheck`. It exits successfully only
+// runHealthcheck implements `Anchor-trust-Assay healthcheck`. It exits successfully only
 // when the endpoint answers 200 with the exact liveness body. Any other answer
 // — a connection failure, a non-200 status, or an unexpected body — is an
 // error, because a healthcheck that accepts "something replied" would report a
 // broken process as healthy.
 func runHealthcheck(args []string) error {
 	fs := flag.NewFlagSet("healthcheck", flag.ContinueOnError)
-	url := fs.String("url", defaultHealthcheckURL, "URL of the assay /healthz endpoint")
+	url := fs.String("url", defaultHealthcheckURL, "URL of the Anchor-trust-Assay /healthz endpoint")
 	timeout := fs.Duration("timeout", 3*time.Second, "overall request timeout")
 	if err := parseFlags(fs, args); err != nil {
 		return err

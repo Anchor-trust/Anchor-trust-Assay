@@ -1,5 +1,5 @@
 #![no_std]
-//! A worked example of gating a Soroban contract on Assay.
+//! A worked example of gating a Soroban contract on Anchor-trust-Assay.
 //!
 //! This is the smallest contract that refuses to accept a deposit in an asset
 //! whose issuer can take it back. It exists to be copied: everything an
@@ -33,7 +33,7 @@ use assay_gate::{
     MECH_BLOCKLISTED, MECH_CLAWBACK_ENABLED, MECH_DOMAIN_UNVERIFIED, MECH_FLAGS_LOCKED,
 };
 
-/// The mask of all mechanic bits defined by Assay (bits 0 through 5:
+/// The mask of all mechanic bits defined by Anchor-trust-Assay (bits 0 through 5:
 /// `MECH_AUTH_REQUIRED..=MECH_BLOCKLISTED`).
 ///
 /// Any bit outside this mask is not a recognized mechanic. A constructor
@@ -89,7 +89,7 @@ pub const DEFAULT_MAX_SEVERITY: u32 = MAX_SEVERITY;
 /// exactly `attested_at + MAX_ATTESTATION_AGE` (86,400s) is fresh and admitted;
 /// at `attested_at + MAX_ATTESTATION_AGE + 1` (86,401s) it is stale and refused.
 ///
-/// Twenty-four hours is this contract's policy, not Assay's. The registry
+/// Twenty-four hours is this contract's policy, not Anchor-trust-Assay's. The registry
 /// exposes `attested_at` and takes the tolerance as a parameter precisely
 /// because a deposit gate and a large settlement should not be forced to agree.
 ///
@@ -110,7 +110,7 @@ pub const DEFAULT_REFUSED_MECHANICS: u32 = REFUSED_MECHANICS;
 
 #[contracttype]
 enum DataKey {
-    /// The Assay registry this gate reads.
+    /// The Anchor-trust-Assay registry this gate reads.
     Registry,
     /// The caller's policy for severity, staleness and blocked mechanics.
     MaxSeverity,
@@ -158,7 +158,7 @@ pub struct ExampleGate;
 
 #[contractimpl]
 impl ExampleGate {
-    /// Binds this gate to a deployed Assay registry and stores the gate policy.
+    /// Binds this gate to a deployed Anchor-trust-Assay registry and stores the gate policy.
     ///
     /// A policy change requires a redeploy, because Soroban instance storage is
     /// fixed for a deployed contract. This keeps the decision explicit rather

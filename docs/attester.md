@@ -10,9 +10,9 @@ need no key material:
 
 **There is no signing mode.** Running without `--dry-run` or `--watch` is
 refused, and no code path in this command loads a key. The full writer waits
-on key custody ([#150](https://github.com/use-assay/Assay/issues/150), see
+on key custody ([#150](https://github.com/Anchor-trust/Anchor-trust-Assay/issues/150), see
 [attester-key.md](attester-key.md)) and the re-attestation runbook
-([#145](https://github.com/use-assay/Assay/issues/145)). Until then, writes
+([#145](https://github.com/Anchor-trust/Anchor-trust-Assay/issues/145)). Until then, writes
 go through `make attest`, one asset at a time.
 
 ## Configuration
@@ -51,8 +51,8 @@ is the offline set CI uses.
 go run ./cmd/assay-attester --config attested.json --dry-run --once
 ```
 
-Each asset is scanned exactly as `assay scan` scans it. `attest.FromReport`
-then derives the arguments, with the same refusals as `assay attestation`, and
+Each asset is scanned exactly as `Anchor-trust-Assay scan` scans it. `attest.FromReport`
+then derives the arguments, with the same refusals as `Anchor-trust-Assay attestation`, and
 the SAC address is derived for the registry's network. One line per asset,
 tab-separated:
 
@@ -62,7 +62,7 @@ CODE-ISSUER  SAC  refused   REASON                  attest refused the report
 CODE-ISSUER  SAC  error     REASON                  the asset could not be evaluated
 ```
 
-A would-attest line is `assay attestation -raw` with the asset and SAC address
+A would-attest line is `Anchor-trust-Assay attestation -raw` with the asset and SAC address
 in front. A refusal carries `attest`'s reason verbatim. Tabs and line breaks
 in a reason are escaped (`\t`, `\n`) so each asset stays on one line. The SAC
 address is printed even for a refusal: it depends only on the config.

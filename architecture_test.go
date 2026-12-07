@@ -139,13 +139,13 @@ func TestArchitectureMapDetectsMissingPackage(t *testing.T) {
 
 | Package | Responsibility | Boundary |
 | --- | --- | --- |
-| ` + "`cmd/assay`" + ` | CLI | Process entry point |
+| ` + "`Anchor-trust/Anchor-trust-Assay`" + ` | CLI | Process entry point |
 | ` + "`internal/api`" + ` | HTTP API | Inbound HTTP |
 
 The two Soroban contracts:
 `
 	mapped := parseArchitectureMap(t, doc)
-	pkgs := []string{"cmd/assay", "internal/api", "internal/scan"}
+	pkgs := []string{"Anchor-trust/Anchor-trust-Assay", "internal/api", "internal/scan"}
 
 	var missing []string
 	for _, pkg := range pkgs {

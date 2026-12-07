@@ -9,11 +9,11 @@ import (
 	"strings"
 	"time"
 
-	"github.com/use-assay/assay/internal/mechanics"
-	"github.com/use-assay/assay/internal/temporal"
+	"github.com/Anchor-trust/Anchor-trust-Assay/internal/mechanics"
+	"github.com/Anchor-trust/Anchor-trust-Assay/internal/temporal"
 )
 
-// This file implements `assay diff A.json B.json` (issue #464): run the
+// This file implements `Anchor-trust-Assay diff A.json B.json` (issue #464): run the
 // internal/temporal detectors over two saved scan reports and print what moved.
 //
 // The detectors are pure functions over observations. A saved report is not an

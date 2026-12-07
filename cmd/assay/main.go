@@ -1,4 +1,4 @@
-// Command assay scans Stellar assets for issuer trap mechanics.
+// Command Anchor-trust-Assay scans Stellar assets for issuer trap mechanics.
 package main
 
 import (
@@ -18,18 +18,18 @@ import (
 	"syscall"
 	"time"
 
-	"github.com/use-assay/assay/internal/api"
-	"github.com/use-assay/assay/internal/attest"
-	"github.com/use-assay/assay/internal/bundle"
+	"github.com/Anchor-trust/Anchor-trust-Assay/internal/api"
+	"github.com/Anchor-trust/Anchor-trust-Assay/internal/attest"
+	"github.com/Anchor-trust/Anchor-trust-Assay/internal/bundle"
 	// Aliased because this file already has a local history() for the CLI's
 	// evidence view; this package is the persisted observation store behind the
 	// HTTP endpoint, a different thing.
-	historystore "github.com/use-assay/assay/internal/history"
-	"github.com/use-assay/assay/internal/mechanics"
-	"github.com/use-assay/assay/internal/registry"
-	"github.com/use-assay/assay/internal/replay"
-	"github.com/use-assay/assay/internal/scan"
-	"github.com/use-assay/assay/internal/temporal"
+	historystore "github.com/Anchor-trust/Anchor-trust-Assay/internal/history"
+	"github.com/Anchor-trust/Anchor-trust-Assay/internal/mechanics"
+	"github.com/Anchor-trust/Anchor-trust-Assay/internal/registry"
+	"github.com/Anchor-trust/Anchor-trust-Assay/internal/replay"
+	"github.com/Anchor-trust/Anchor-trust-Assay/internal/scan"
+	"github.com/Anchor-trust/Anchor-trust-Assay/internal/temporal"
 )
 
 func main() {
@@ -39,10 +39,10 @@ func main() {
 			if exitErr.err == nil {
 				os.Exit(exitErr.code)
 			}
-			fmt.Fprintln(os.Stderr, "assay:", exitErr.err)
+			fmt.Fprintln(os.Stderr, "Anchor-trust-Assay:", exitErr.err)
 			os.Exit(exitErr.code)
 		}
-		fmt.Fprintln(os.Stderr, "assay:", err)
+		fmt.Fprintln(os.Stderr, "Anchor-trust-Assay:", err)
 		os.Exit(exitCodeForError(err))
 	}
 }
@@ -50,7 +50,7 @@ func main() {
 // commandDeps are the process-level dependencies the subcommands use. They are
 // grouped so dispatch, flag handling and output formatting can be tested
 // without a network or a real server. The CLI is how the attestation pipeline
-// is driven — `make attest` shells out to `assay attestation -raw` and pipes
+// is driven — `make attest` shells out to `Anchor-trust-Assay attestation -raw` and pipes
 // the output into a transaction — so its parsing and formatting is a contract
 // worth pinning.
 type commandDeps struct {
@@ -95,31 +95,31 @@ func newFlagSet(name string) *flag.FlagSet {
 
 func usage(w io.Writer) {
 	_, _ = fmt.Fprint(w, `usage:
-  assay scan CODE-ISSUER|C...     classify one asset and print the report as JSON
+  Anchor-trust-Assay scan CODE-ISSUER|C...     classify one asset and print the report as JSON
                                   (a C... SAC address is resolved via Stellar RPC)
-  assay attestation CODE-ISSUER   print the on-chain attest() arguments for one asset
-  assay verify [-json] [-max-age SECS] [-differential [-rpc URL]]
+  Anchor-trust-Assay attestation CODE-ISSUER   print the on-chain attest() arguments for one asset
+  Anchor-trust-Assay verify [-json] [-max-age SECS] [-differential [-rpc URL]]
                [-registry-rpc URL] [-contract C...] [-network NETWORK] CODE-ISSUER
                                   compare a live scan with the on-chain attestation
                                   (with -differential, also re-read issuer flags via RPC)
-  assay verify -bundle IN [-json]
+  Anchor-trust-Assay verify -bundle IN [-json]
                                   verify an offline bundle without a network
-  assay diff [-json] A.json B.json
+  Anchor-trust-Assay diff [-json] A.json B.json
                                   compare two saved reports and print what changed
-  assay history [-guarantee] [-raw] [-server URL] CODE-ISSUER
+  Anchor-trust-Assay history [-guarantee] [-raw] [-server URL] CODE-ISSUER
                                   print the asset's observation history
-  assay registry-history [-registry-rpc URL] [-rpc URL] [-contract C...] [-network NETWORK] [-json] ASSET
+  Anchor-trust-Assay registry-history [-registry-rpc URL] [-rpc URL] [-contract C...] [-network NETWORK] [-json] ASSET
                                   print the registry's attest/revoke events for an asset
                                   (CODE-ISSUER or SAC address), bounded by RPC event retention
-  assay verify-preimage [-version VERSION] HASH PREIMAGE
+  Anchor-trust-Assay verify-preimage [-version VERSION] HASH PREIMAGE
                                   compare a stored hash with canonical preimage bytes
-  assay checks                    print every check's ID and description
-  assay serve [-addr] [-history PATH] [-history-retention N] [-observe FILE] [-observe-interval DURATION]
+  Anchor-trust-Assay checks                    print every check's ID and description
+  Anchor-trust-Assay serve [-addr] [-history PATH] [-history-retention N] [-observe FILE] [-observe-interval DURATION]
               [-attested FILE [-registry-rpc URL] [-staleness-window D]]
                                   serve the HTTP API and UI
-  assay healthcheck [-url URL]
+  Anchor-trust-Assay healthcheck [-url URL]
                                   probe a running server's /healthz endpoint
-  assay version                   print scanner identity, preimage encodings
+  Anchor-trust-Assay version                   print scanner identity, preimage encodings
                                   and build (VCS, Go) information
 
 Commands that scan also accept:
@@ -153,7 +153,7 @@ The attestation command additionally accepts:
                           source bytes, report, preimage, digest) to OUT
 
 The history command additionally accepts:
-  -server URL             fetch history from a running assay server instead of
+  -server URL             fetch history from a running Anchor-trust-Assay server instead of
                           computing from a local scan (e.g. http://localhost:8080)
 
 The verify command additionally accepts:
@@ -213,8 +213,8 @@ func runWith(args []string, d commandDeps) error {
 		return runHealthcheck(args[1:])
 	case "version", "-version", "--version":
 		// The identity form works both as a subcommand and as the
-		// conventional top-level flag, so `assay version`, `assay -version`
-		// and `assay --version` all answer the same thing.
+		// conventional top-level flag, so `Anchor-trust-Assay version`, `Anchor-trust-Assay -version`
+		// and `Anchor-trust-Assay --version` all answer the same thing.
 		return runVersion(args[1:], d)
 	default:
 		usage(d.stderr)
@@ -315,7 +315,7 @@ func scanFuncForRecording(lists []string, opts scan.Options, d commandDeps, reco
 				// the recording failing must not mask either, but it must be
 				// said out loud — a silently missing recording turns the
 				// next -replay into a confusing "unrecorded request".
-				_, _ = fmt.Fprintln(d.stderr, "assay: recording not written:", err)
+				_, _ = fmt.Fprintln(d.stderr, "Anchor-trust-Assay: recording not written:", err)
 			}
 		}, scanner, nil
 	}
@@ -516,7 +516,7 @@ func runAttestation(args []string, d commandDeps) error {
 		if err := bundle.Write(*bundleOut, report, params, recordingDir); err != nil {
 			return fmt.Errorf("write verification bundle %s: %w", *bundleOut, err)
 		}
-		_, _ = fmt.Fprintf(d.stderr, "assay: wrote verification bundle %s\n", *bundleOut)
+		_, _ = fmt.Fprintf(d.stderr, "Anchor-trust-Assay: wrote verification bundle %s\n", *bundleOut)
 	}
 
 	if *raw {
@@ -560,7 +560,7 @@ func runHistory(args []string, d commandDeps) error {
 	cache := cacheFlags(fs)
 	guarantee := fs.Bool("guarantee", false, "exit non-zero when there is no history")
 	raw := fs.Bool("raw", false, "print only the history, tab-separated, for scripting")
-	serverURL := fs.String("server", "", "fetch history from a running assay server (e.g. http://localhost:8080)")
+	serverURL := fs.String("server", "", "fetch history from a running Anchor-trust-Assay server (e.g. http://localhost:8080)")
 	if err := parseFlags(fs, args); err != nil {
 		return err
 	}
@@ -598,7 +598,7 @@ func runHistory(args []string, d commandDeps) error {
 	}
 
 	if len(hist) == 0 {
-		msg := "assay history: no observations for " + asset.String()
+		msg := "Anchor-trust-Assay history: no observations for " + asset.String()
 		_, _ = fmt.Fprintln(d.stdout, msg)
 		if *guarantee {
 			return fmt.Errorf("no history")
@@ -621,7 +621,7 @@ func runHistory(args []string, d commandDeps) error {
 	return nil
 }
 
-// fetchHistoryFromServer fetches history from a running assay server's
+// fetchHistoryFromServer fetches history from a running Anchor-trust-Assay server's
 // /api/v1/history endpoint and derives, from the recorded observations, the
 // transition into each one and a summary of the whole sequence.
 //
@@ -722,7 +722,7 @@ func printHistorySummary(w io.Writer, s temporal.Summary) {
 		}
 		return strings.Join(n, ", ")
 	}
-	_, _ = fmt.Fprintf(w, "assay history: %d observations, state %s\n", s.Count, s.State)
+	_, _ = fmt.Fprintf(w, "Anchor-trust-Assay history: %d observations, state %s\n", s.Count, s.State)
 	_, _ = fmt.Fprintf(w, "  capabilities held at any point: %s\n", none(s.HeldNames))
 	_, _ = fmt.Fprintf(w, "  held now:                       %s\n", none(s.LatestNames))
 	if len(s.WithdrawnNames) > 0 {
@@ -888,7 +888,7 @@ func runServe(args []string, log *slog.Logger) error {
 
 	errChan := make(chan error, 1)
 	go func() {
-		log.Info("assay listening", "addr", *addr, "history", *historyPath)
+		log.Info("Anchor-trust-Assay listening", "addr", *addr, "history", *historyPath)
 		if err := httpSrv.ListenAndServe(); err != nil && err != http.ErrServerClosed {
 			errChan <- err
 		}

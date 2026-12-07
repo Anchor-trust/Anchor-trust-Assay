@@ -2,13 +2,13 @@
 
 **Status:** research finding, 2026-11-23.
 **Scope:** Soroban-native SEP-41 tokens that are *not* Stellar Asset Contracts
-(SACs), the admin functions common in deployed examples, and what Assay can
+(SACs), the admin functions common in deployed examples, and what Anchor-trust-Assay can
 honestly conclude from WASM or an interface probe without trusting the
 deployer.
 
 ## Why this is a different problem from classic assets
 
-Assay classifies a classic asset from its issuer's authorization flags. Those
+Anchor-trust-Assay classifies a classic asset from its issuer's authorization flags. Those
 flags are consensus-enforced ledger state: `auth_required`,
 `auth_revocable`, `auth_clawback_enabled` and `auth_immutable` describe what
 the issuer can do, and every SAC exposes the same administrative interface
@@ -24,7 +24,7 @@ and gate those functions however they like, requiring only that a mint emits a
 `mint` event and a clawback emits a `clawback` event.
 
 Pointing an `Address`-keyed classic-asset gate at one of these contracts
-therefore says nothing about its admin powers. Today Assay reports such a
+therefore says nothing about its admin powers. Today Anchor-trust-Assay reports such a
 token as unattested, which is correct. This note records what could ever be
 said mechanically.
 
@@ -108,7 +108,7 @@ derived mechanically:
   layout is known. SEP-41 does not standardize any of these keys, so without
   source this is not portable.
 
-For Assay, this suggests a future report labeled explicitly as an
+For Anchor-trust-Assay, this suggests a future report labeled explicitly as an
 *interface-derived* observation (for example "exports an admin-gated `mint`;
 source verified") and never folded into `Safety.severity`. It would not be a
 consensus fact like a classic issuer flag.
@@ -140,7 +140,7 @@ consensus fact like a classic issuer flag.
 The honest conclusion is narrow: a SEP-41 token's admin surface can be
 *described* mechanically from its exported interface, verified source and
 upgrade history, but its safety cannot be derived the way a classic issuer's
-capability is. Assay should keep returning unattested for these tokens until a
+capability is. Anchor-trust-Assay should keep returning unattested for these tokens until a
 report can carry that distinction in its type, not only in its prose.
 
 ## References

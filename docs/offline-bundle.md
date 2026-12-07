@@ -13,18 +13,18 @@ whether the evidence changed or the original hash was never honest. An offline
 bundle preserves what the scanner actually read, so a verifier can answer (1)
 without a network, without a fresh scan, and without trusting the attester.
 
-This document specifies the bundle written by `assay attestation -bundle` and
-checked by `assay verify -bundle` (issue #465).
+This document specifies the bundle written by `Anchor-trust-Assay attestation -bundle` and
+checked by `Anchor-trust-Assay verify -bundle` (issue #465).
 
 ## Commands
 
 ```sh
 # Write the bundle while deriving the on-chain arguments.
-./assay attestation -bundle attestation.tar.gz CODE-ISSUER
+Anchor-trust/Anchor-trust-Assay attestation -bundle attestation.tar.gz CODE-ISSUER
 
 # Later, anywhere, with no network:
-./assay verify -bundle attestation.tar.gz
-./assay verify -bundle attestation.tar.gz -json
+Anchor-trust/Anchor-trust-Assay verify -bundle attestation.tar.gz
+Anchor-trust/Anchor-trust-Assay verify -bundle attestation.tar.gz -json
 ```
 
 `verify -bundle` exits 0 when every check passes, 1 when a file or digest does
@@ -38,7 +38,7 @@ The bundle is a gzip-compressed tar with a fixed, deterministic layout:
 | Path | Contents |
 | --- | --- |
 | `manifest.json` | format version, asset, scanner identity, digest, file digests and response index |
-| `report.json` | the report the attestation was derived from, as `assay scan` prints it |
+| `report.json` | the report the attestation was derived from, as `Anchor-trust-Assay scan` prints it |
 | `preimage.txt` | the exact bytes `evidence_hash` commits to |
 | `responses/<sha256>.body` | one raw upstream response body, named by its own SHA-256 |
 

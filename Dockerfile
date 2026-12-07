@@ -19,7 +19,7 @@ RUN CGO_ENABLED=0 go build \
         -trimpath \
         -buildvcs=false \
         -ldflags='-s -w' \
-        -o /out/assay ./cmd/assay
+        -o /Anchor-trust/Anchor-trust-Assay ./Anchor-trust/Anchor-trust-Assay
 
 # The history volume's mount point. It is created with the runtime UID/GID so a
 # fresh named volume inherits an owner the non-root process can write to.
@@ -29,14 +29,14 @@ RUN install -d -o 65532 -g 65532 /out/data
 # timezone data, and the writable data directory.
 FROM scratch
 
-LABEL org.opencontainers.image.title="Assay" \
+LABEL org.opencontainers.image.title="Anchor-trust-Assay" \
       org.opencontainers.image.description="Mechanical trap-scanner and on-chain safety gate for Stellar assets" \
-      org.opencontainers.image.source="https://github.com/use-assay/Assay" \
+      org.opencontainers.image.source="https://github.com/Anchor-trust/Anchor-trust-Assay" \
       org.opencontainers.image.licenses="Apache-2.0"
 
 COPY --from=build /etc/ssl/certs/ca-certificates.crt /etc/ssl/certs/ca-certificates.crt
 COPY --from=build /usr/share/zoneinfo /usr/share/zoneinfo
-COPY --from=build /out/assay /assay
+COPY --from=build /Anchor-trust/Anchor-trust-Assay /Anchor-trust-Assay
 COPY --from=build --chown=65532:65532 /out/data /data
 
 # Numeric, so the image needs no /etc/passwd and never runs as root.
@@ -50,7 +50,7 @@ VOLUME ["/data"]
 # The runtime is scratch, so there is no shell or curl. The binary probes its
 # own /healthz; an unhealthy answer fails the container's health status.
 HEALTHCHECK --interval=30s --timeout=5s --start-period=10s --retries=3 \
-    CMD ["/assay", "healthcheck"]
+    CMD ["/Anchor-trust-Assay", "healthcheck"]
 
-ENTRYPOINT ["/assay"]
+ENTRYPOINT ["/Anchor-trust-Assay"]
 CMD ["serve", "-addr", ":8080", "-history", "/data/history.jsonl"]

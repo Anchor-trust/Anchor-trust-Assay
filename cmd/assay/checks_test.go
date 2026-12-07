@@ -7,10 +7,10 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/use-assay/assay/internal/mechanics"
+	"github.com/Anchor-trust/Anchor-trust-Assay/internal/mechanics"
 )
 
-// TestChecksOutputFormat verifies that `assay checks` prints each check's ID
+// TestChecksOutputFormat verifies that `Anchor-trust-Assay checks` prints each check's ID
 // and Describe() text, separated by a tab.
 func TestChecksOutputFormat(t *testing.T) {
 	d, out, _, _ := deps(nil, nil)
@@ -43,7 +43,7 @@ func TestChecksOutputFormat(t *testing.T) {
 }
 
 // TestChecksMatchesPreimageVectors verifies that the check set printed by
-// `assay checks` matches the check set bound into v2 and v3 preimages (#403).
+// `Anchor-trust-Assay checks` matches the check set bound into v2 and v3 preimages (#403).
 func TestChecksMatchesPreimageVectors(t *testing.T) {
 	d, out, _, _ := deps(nil, nil)
 	if err := runWith([]string{"checks"}, d); err != nil {

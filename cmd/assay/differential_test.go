@@ -12,9 +12,9 @@ import (
 	"testing"
 	"time"
 
-	"github.com/use-assay/assay/internal/differential"
-	"github.com/use-assay/assay/internal/horizon"
-	"github.com/use-assay/assay/internal/mechanics"
+	"github.com/Anchor-trust/Anchor-trust-Assay/internal/differential"
+	"github.com/Anchor-trust/Anchor-trust-Assay/internal/horizon"
+	"github.com/Anchor-trust/Anchor-trust-Assay/internal/mechanics"
 )
 
 // clearAccountEntryXDR is the raw ACCOUNT LedgerEntryData for the AQUA issuer

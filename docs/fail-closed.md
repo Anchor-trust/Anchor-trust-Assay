@@ -124,7 +124,7 @@ This enumeration was produced by walking each error-handling site in
 `internal/stellarexpert`), `internal/mechanics/*.go`, `internal/attest/attest.go`,
 `internal/api/api.go`, and both contracts' entry points, and asking one
 question at each: *if this call fails, does the caller downstream see anything
-more permissive than the truth?* The Go side was walked from `cmd/assay/main.go`
+more permissive than the truth?* The Go side was walked from `Anchor-trust/Anchor-trust-Assay/main.go`
 downward; the contract side from each `pub fn` that crosses the ABI.
 
 New tests written for this enumeration (the `TestFailClosed*` family) cover the

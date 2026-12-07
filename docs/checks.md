@@ -207,7 +207,7 @@ had been read when it had not. Fixed, with the history in
 The same rule applies to negatives. SEP-0001 permits a currency entry carrying
 `toml="https://DOMAIN/.well-known/CURRENCY.toml"`, delegating the declaration to
 a separate file; the link need not be the entry's only field, so one entry may
-carry both a link and a code. Assay does not follow those links yet, so every
+carry both a link and a code. Anchor-trust-Assay does not follow those links yet, so every
 entry that carries one and does not already declare this asset inline makes the
 answer **unconfirmed** rather than a claim that the domain failed to name it —
 overstating a negative is the same class of error as overstating a positive.
@@ -307,14 +307,14 @@ depends on.
 Everything it produces is `Evidence{Source, URL, Claim, RetrievedAt}` naming
 StellarExpert and the URL the claim came from. Attribution is structural: a
 check can only surface an outside claim by constructing an `Evidence`, so there
-is no code path that renders someone else's data as an Assay conclusion.
+is no code path that renders someone else's data as an Anchor-trust-Assay conclusion.
 
 `RetrievedAt` is the instant the source produced its answer. A scan may reuse a
 cached answer ([caching.md](caching.md)), and when it does this is the original
 fetch time rather than the time of the scan, so a report states a claim's true
 age instead of implying it was just checked.
 
-Assay does not maintain a scam list, a rating, or a domain blocklist. That layer
+Anchor-trust-Assay does not maintain a scam list, a rating, or a domain blocklist. That layer
 exists, is actively curated, and is better than anything this project would
 produce. **Do not re-derive it.**
 
@@ -339,7 +339,7 @@ rather than leaving the fields empty, because an empty result reads as "read
 and found nothing".
 
 Severity is **not** raised to compensate. Capability stays exactly what the
-ledger says, because inventing a level Assay did not measure would be the same
+ledger says, because inventing a level Anchor-trust-Assay did not measure would be the same
 error pointed the other way. What changes is that the report states the level is
 a floor, and that `attest.FromReport` refuses to write it on-chain at all —
 `get_safety` returns a severity and a timestamp with nowhere to carry the

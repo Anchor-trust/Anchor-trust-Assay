@@ -6,9 +6,9 @@ import (
 	"net/http"
 	"time"
 
-	"github.com/use-assay/assay/internal/attest"
-	"github.com/use-assay/assay/internal/horizon"
-	"github.com/use-assay/assay/internal/scan"
+	"github.com/Anchor-trust/Anchor-trust-Assay/internal/attest"
+	"github.com/Anchor-trust/Anchor-trust-Assay/internal/horizon"
+	"github.com/Anchor-trust/Anchor-trust-Assay/internal/scan"
 )
 
 // attestationBody is the response for GET /api/v1/attestation. When Attestable

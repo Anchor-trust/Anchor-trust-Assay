@@ -7,7 +7,7 @@ body:
       value: >-
         A check is not done when it detects something. It is done when its
         *judgment* has been measured
-        ([docs/adding-a-check.md](https://github.com/use-assay/Assay/blob/main/docs/adding-a-check.md)).
+        ([docs/adding-a-check.md](https://github.com/Anchor-trust/Anchor-trust-Assay/blob/main/docs/adding-a-check.md)).
 
 
         Any check can find `auth_revocable: true`; the reason to have a check
@@ -81,7 +81,7 @@ body:
       description: >-
         An asset with the **same mechanics used legitimately** that the check
         must leave alone. Precedent lives in
-        [docs/eval.md](https://github.com/use-assay/Assay/blob/main/docs/eval.md):
+        [docs/eval.md](https://github.com/Anchor-trust/Anchor-trust-Assay/blob/main/docs/eval.md):
         USDC legitimately carries `auth_revocable`, USDZ legitimately carries
         `auth_clawback_enabled`. If you cannot name the counter-example, the
         check is not ready to propose — that is the point of this field.

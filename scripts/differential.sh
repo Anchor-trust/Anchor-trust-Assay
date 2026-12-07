@@ -11,7 +11,7 @@
 # Usage:
 #   scripts/differential.sh [--bin PATH] [--deployment PATH] [--rpc URL]
 #
-#   --bin PATH         assay binary to run (default: $ASSAY_BIN or ./assay).
+#   --bin PATH         Anchor-trust-Assay binary to run (default: $ASSAY_BIN or Anchor-trust/Anchor-trust-Assay).
 #   --deployment PATH  markdown file holding the attested-assets table
 #                      (default: docs/deployment.md relative to the repo root).
 #   --rpc URL          Soroban RPC endpoint passed to `verify -differential`.
@@ -32,7 +32,7 @@
 set -u
 set -o pipefail
 
-BIN="${ASSAY_BIN:-./assay}"
+BIN="${ASSAY_BIN:Anchor-trust/Anchor-trust-Assay}"
 DEPLOYMENT=""
 RPC=""
 
@@ -60,7 +60,7 @@ fi
 
 if [ ! -x "$BIN" ] && ! command -v "$BIN" >/dev/null 2>&1; then
     if [ ! -x "$REPO_ROOT/$BIN" ] && [ ! -x "$BIN" ]; then
-        echo "differential: assay binary not found: $BIN (build with: go build -o assay ./cmd/assay)" >&2
+        echo "differential: Anchor-trust-Assay binary not found: $BIN (build with: go build -o Anchor-trust-Assay ./Anchor-trust/Anchor-trust-Assay)" >&2
         exit 1
     fi
 fi
@@ -117,7 +117,7 @@ inconclusives=""
 while IFS= read -r asset; do
     [ -n "$asset" ] || continue
     errfile="$(mktemp)"
-    # The assay CLI times out internally after 60s; `timeout` is a backstop so
+    # The Anchor-trust-Assay CLI times out internally after 60s; `timeout` is a backstop so
     # one hung asset cannot stall the whole scheduled run.
     if command -v timeout >/dev/null 2>&1; then
         out="$(timeout 90 "$BIN" verify -differential -json "${rpc_args[@]}" "$asset" 2>"$errfile")" && rc=0 || rc=$?

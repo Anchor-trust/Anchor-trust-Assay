@@ -1,8 +1,0 @@
-{
-  "contracts": {
-    "assay_example_gate": 6209,
-    "assay_safety_registry": 26543
-  },
-  "stellar_cli": "28.1.0",
-  "tolerance_percent": 10
-}

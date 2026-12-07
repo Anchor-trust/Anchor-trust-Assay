@@ -9,9 +9,9 @@ body:
         *dangerous direction* — a scan reporting severity **lower** than the
         issuer's flags justify, `is_safe` true for an unattested or stale
         asset, a forged attestation accepted — that is under-reporting, and
-        [SECURITY.md](https://github.com/use-assay/Assay/blob/main/SECURITY.md)
+        [SECURITY.md](https://github.com/Anchor-trust/Anchor-trust-Assay/blob/main/SECURITY.md)
         routes it to a private channel, not a public issue. Use the
-        [security advisory form](https://github.com/use-assay/Assay/security/advisories/new).
+        [security advisory form](https://github.com/Anchor-trust/Anchor-trust-Assay/security/advisories/new).
 
 
         This template is for wrong-in-the-*safe*-direction output: severity
@@ -20,7 +20,7 @@ body:
 
 
         A scanner bug report is only actionable with three things, and all
-        three are required below: **the asset identifier**, **what Assay
+        three are required below: **the asset identifier**, **what Anchor-trust-Assay
         actually said**, and **what the ledger actually shows**. Paraphrase is
         where bugs go missing — paste the real output. Blank issues are
         disabled on purpose: a report missing one of the three is the
@@ -36,7 +36,7 @@ body:
   - type: textarea
     id: observed
     attributes:
-      label: Observed output — what Assay said
+      label: Observed output — what Anchor-trust-Assay said
       description: >-
         Paste the scan output verbatim: severity, `base_severity`, the
         findings, the reasoning text, the mechanic bitset. From the API, the
@@ -50,10 +50,10 @@ body:
       description: >-
         If you are not sure the behaviour is wrong, say so here rather than
         stopping — an evidence-backed "this looks wrong to me" is more useful
-        than a confident guess. Note that "Assay should have flagged this as a
+        than a confident guess. Note that "Anchor-trust-Assay should have flagged this as a
         scam" is usually *not* a bug: severity is capability-only and
         reputation is the only escalation axis
-        ([docs/severity-model.md](https://github.com/use-assay/Assay/blob/main/docs/severity-model.md)).
+        ([docs/severity-model.md](https://github.com/Anchor-trust/Anchor-trust-Assay/blob/main/docs/severity-model.md)).
         A ledger contradiction is a bug; a disagreement with reputation is not.
     validations:
       required: false
@@ -62,7 +62,7 @@ body:
     attributes:
       label: What the ledger shows
       description: >-
-        The evidence contradicting the output, from the sources Assay itself
+        The evidence contradicting the output, from the sources Anchor-trust-Assay itself
         reads: the Horizon `/assets` record with the issuer's authorization
         flags, the `/accounts` record, the stellar.toml, the StellarExpert
         directory entry. Include the URLs and the date you retrieved each one —
@@ -74,7 +74,7 @@ body:
     id: version
     attributes:
       label: Version or commit
-      description: "`assay version`, the commit you built, or the URL of the API response."
+      description: "`Anchor-trust-Assay version`, the commit you built, or the URL of the API response."
     validations:
       required: false
   - type: checkboxes
@@ -85,6 +85,6 @@ body:
         - label: Outputs are pasted verbatim, not retyped from memory.
           required: true
         - label: >-
-            This report does not claim Assay under-reports risk. If it did, I
+            This report does not claim Anchor-trust-Assay under-reports risk. If it did, I
             stopped and used the private channel instead.
           required: true

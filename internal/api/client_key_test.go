@@ -7,7 +7,7 @@ import (
 	"net/http/httptest"
 	"testing"
 
-	"github.com/use-assay/assay/internal/api"
+	"github.com/Anchor-trust/Anchor-trust-Assay/internal/api"
 )
 
 func TestParseTrustedProxies(t *testing.T) {

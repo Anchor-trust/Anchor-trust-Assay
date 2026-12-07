@@ -26,7 +26,7 @@ Not PASS
 │
 └─ MISMATCH ASSET expected X actual Y   (script exit 1)
       Re-scan the asset and compare the evidence with
-      `assay verify` / the evidence-only detector:
+      `Anchor-trust-Assay verify` / the evidence-only detector:
       │
       ├─ Only the wording of a recorded fetch failure moved
       │  (`failure_text`, the #24 signature; BERKSHIRE,
@@ -60,7 +60,7 @@ one by one.
 | --- | --- | --- |
 | **A. Inconclusive** (outage) | Re-run when sources recover: `gh workflow run reproducibility.yml`. If it persists past a day, follow [source-outage.md](source-outage.md). | No. An outage is not evidence about the asset. |
 | **B. Encoding drift** | Fix the table or the encoder, not the evidence. If the `Preimage` column in [deployment.md](deployment.md) is wrong, correct it, citing the run. If the encoder changed the bytes of an existing version, that is a regression in `internal/attest`: revert it or restore the version. | No. The evidence did not change. |
-| **C. Transport text (#24)** | Record the run against [#24](https://github.com/use-assay/Assay/issues/24) and close the alert. Confirm the event is `failure_text` and that no other source moved. | No. Re-attesting would only bake the new runner's wording into the hash. |
+| **C. Transport text (#24)** | Record the run against [#24](https://github.com/Anchor-trust/Anchor-trust-Assay/issues/24) and close the alert. Confirm the event is `failure_text` and that no other source moved. | No. Re-attesting would only bake the new runner's wording into the hash. |
 | **D. Evidence drift** | Investigate what the source now says, and record it in [attestation-run.md](attestation-run.md). Then re-attest with `make attest ASSET=…`, update the hash in [deployment.md](deployment.md), and run the job again. | Yes, after review. The attestation is stale with respect to the evidence. |
 | **E. Genuine error** | Stop and investigate before anything is written. If the on-chain severity is now wrong in the unsafe direction (the asset is worse than attested), withdraw it so gates fail closed: `revoke` on a registry that has it. The live testnet registry predates `revoke` ([deployment.md](deployment.md#migrating-to-a-registry-with-revoke)), so there, re-attest the corrected severity instead. Open an issue with both hashes and both evidence sets. | Only after the cause is understood. Withdraw or correct first if the error is unsafe. |
 

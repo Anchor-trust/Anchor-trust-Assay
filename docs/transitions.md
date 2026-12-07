@@ -1,6 +1,6 @@
 # Capability transitions
 
-Assay answers a prospective question: what can this issuer do to a trustline
+Anchor-trust-Assay answers a prospective question: what can this issuer do to a trustline
 opened now. That is exactly what the issuer's current flags answer, and it is the
 right question for someone deciding whether to open one.
 
@@ -37,7 +37,7 @@ this document introduces no new severity semantics, and neither does the code:
 | `evidence` | `Report.Evidence` | the attributed evidence the scan consumed |
 
 The full bit set is carried rather than only the capability bits, so an
-observation taken today can answer a question about a bit Assay does not compare
+observation taken today can answer a question about a bit Anchor-trust-Assay does not compare
 yet without being re-taken.
 
 The derived difference is reported as these movements:
@@ -150,7 +150,7 @@ no adjacent pair.
 | `state` | `valid`; `unknown` when any observation is undetermined (held may be incomplete); `missing` when there are none |
 
 A bit present in an undetermined observation still counts as held: presence was
-read; only absence is in doubt. `assay history -server` uses both — one
+read; only absence is in doubt. `Anchor-trust-Assay history -server` uses both — one
 transition per recorded observation and the summary on stderr
 ([cli.md](cli.md#assay-history)). The case is pinned by the committed fixture
 `internal/temporal/testdata/seq8-add-then-remove`.
@@ -320,7 +320,7 @@ the pair it was derived from, which can disagree with that pair and cannot be
 checked without it. Since the comparison is a handful of bitwise operations,
 there is no cost being avoided.
 
-The same rule reaches the command line: `assay diff A.json B.json` decodes two
+The same rule reaches the command line: `Anchor-trust-Assay diff A.json B.json` decodes two
 saved reports, rebuilds `Report.Mechanics` from the serialized mechanic names,
 and calls the same detectors (`Between`, `Added`, `Removed`,
 `SeverityTransition`, `AccountabilityTransition`, `EvidenceTransition`). The

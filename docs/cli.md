@@ -1,37 +1,37 @@
 ﻿# The CLI
 
-`assay` is one binary with several subcommands. Commands that emit a document
+`Anchor-trust-Assay` is one binary with several subcommands. Commands that emit a document
 (`scan`, `attestation`, `history`) print human-readable JSON by default, and
 scripts can ask for a tab-separated `-raw` form where one exists. `verify` and
 `diff` print a human-readable verdict by default and take `-json` for scripting.
 
 ```
 usage:
-  assay scan CODE-ISSUER|C...     classify one asset and print the report as JSON
+  Anchor-trust-Assay scan CODE-ISSUER|C...     classify one asset and print the report as JSON
                                   (a C... SAC address is resolved via Stellar RPC)
-  assay attestation CODE-ISSUER   print the on-chain attest() arguments for one asset
-  assay verify [-json] [-max-age SECS] [-differential [-rpc URL]]
+  Anchor-trust-Assay attestation CODE-ISSUER   print the on-chain attest() arguments for one asset
+  Anchor-trust-Assay verify [-json] [-max-age SECS] [-differential [-rpc URL]]
                [-registry-rpc URL] [-contract C...] [-network NETWORK] CODE-ISSUER
                                   compare a live scan with the on-chain attestation
                                   (with -differential, also re-read issuer flags via RPC)
-  assay verify -bundle IN [-json]
+  Anchor-trust-Assay verify -bundle IN [-json]
                                   verify an offline bundle without a network
-  assay diff [-json] A.json B.json
+  Anchor-trust-Assay diff [-json] A.json B.json
                                   compare two saved reports and print what changed
-  assay history [-guarantee] [-raw] [-server URL] CODE-ISSUER
+  Anchor-trust-Assay history [-guarantee] [-raw] [-server URL] CODE-ISSUER
                                   print the asset's observation history
-  assay registry-history [-registry-rpc URL] [-rpc URL] [-contract C...] [-network NETWORK] [-json] ASSET
+  Anchor-trust-Assay registry-history [-registry-rpc URL] [-rpc URL] [-contract C...] [-network NETWORK] [-json] ASSET
                                   print the registry's attest/revoke events for an asset
                                   (CODE-ISSUER or SAC address), bounded by RPC event retention
-  assay verify-preimage [-version VERSION] HASH PREIMAGE
+  Anchor-trust-Assay verify-preimage [-version VERSION] HASH PREIMAGE
                                   compare a stored hash with canonical preimage bytes
-  assay checks                    print every check's ID and description
-  assay serve [-addr] [-history PATH] [-history-retention N] [-observe FILE] [-observe-interval DURATION]
+  Anchor-trust-Assay checks                    print every check's ID and description
+  Anchor-trust-Assay serve [-addr] [-history PATH] [-history-retention N] [-observe FILE] [-observe-interval DURATION]
               [-attested FILE [-registry-rpc URL] [-staleness-window D]]
                                   serve the HTTP API and UI
-  assay healthcheck [-url URL]
+  Anchor-trust-Assay healthcheck [-url URL]
                                   probe a running server's /healthz endpoint
-  assay version                   print scanner identity, preimage encodings
+  Anchor-trust-Assay version                   print scanner identity, preimage encodings
                                   and build (VCS, Go) information
 
 Commands that scan also accept:
@@ -65,7 +65,7 @@ The attestation command additionally accepts:
                           source bytes, report, preimage, digest) to OUT
 
 The history command additionally accepts:
-  -server URL             fetch history from a running assay server instead of
+  -server URL             fetch history from a running Anchor-trust-Assay server instead of
                           computing from a local scan (e.g. http://localhost:8080)
 
 The verify command additionally accepts:
@@ -113,7 +113,7 @@ every output — report, evidence lines, preimage — prints, so the bytes
 `<network>` segment is not checked: which ledger the scan reads is settled by
 the scanner's network binding (#41), not by the address bar.
 
-`assay scan` (and `GET /api/v1/scan`) additionally accept a **contract
+`Anchor-trust-Assay scan` (and `GET /api/v1/scan`) additionally accept a **contract
 address** (`C...`), which is what the registry keys attestations on. The
 contract's `name()` is read through Stellar RPC and must return `CODE:ISSUER`;
 the input is accepted only when re-deriving that asset's SAC address reproduces
@@ -130,27 +130,27 @@ variable, which in turn overrides the public default
 that actually answered, so a report produced against a private Horizon says so.
 
 ```
-./assay scan -horizon https://horizon.example.org CODE-ISSUER
-./assay attestation -horizon https://horizon.example.org CODE-ISSUER
-./assay serve -addr :8080 -horizon https://horizon.example.org
+Anchor-trust/Anchor-trust-Assay scan -horizon https://horizon.example.org CODE-ISSUER
+Anchor-trust/Anchor-trust-Assay attestation -horizon https://horizon.example.org CODE-ISSUER
+Anchor-trust/Anchor-trust-Assay serve -addr :8080 -horizon https://horizon.example.org
 ```
 
-## assay scan
+## Anchor-trust-Assay scan
 
 Scans one asset and prints the full report: the findings, the reasoning behind
 each, and the evidence every conclusion is attributed to.
 
 ```
-./assay scan CODE-ISSUER              # the findings and reasoning
+Anchor-trust/Anchor-trust-Assay scan CODE-ISSUER              # the findings and reasoning
 ```
 
 The network's native asset is not scannable: it has no issuer account, so
-there are no authorization flags to read. `assay scan native` (or `XLM`, any
+there are no authorization flags to read. `Anchor-trust-Assay scan native` (or `XLM`, any
 case) recognises the input and refuses it with an explicit explanation rather
 than a parse error, prints nothing to stdout, and exits 2:
 
 ```
-assay: native asset has no issuer and no authorization flags: "XLM" cannot be scanned or attested
+Anchor-trust-Assay: native asset has no issuer and no authorization flags: "XLM" cannot be scanned or attested
 ```
 
 Every command that takes an asset — `scan`, `attestation`, `history`,
@@ -158,7 +158,7 @@ Every command that takes an asset — `scan`, `attestation`, `history`,
 or attested from the CLI. A credit asset whose code merely happens to be XLM
 (`XLM-G…`) is scanned as the ordinary asset it is.
 
-## assay attestation
+## Anchor-trust-Assay attestation
 
 Derives the arguments of an on-chain `attest()` call from a live scan. It
 deliberately does not submit anything: signing belongs to whoever holds the
@@ -166,9 +166,9 @@ attester key, and keeping derivation separate from submission means the
 numbers going on-chain can be inspected before a key ever touches them.
 
 ```
-./assay attestation CODE-ISSUER       # severity, flags, evidence_hash
-./assay attestation -preimage CODE-ISSUER   # + the bytes the hash commits to
-./assay attestation -raw CODE-ISSUER  # just `SEVERITY<TAB>FLAGS<TAB>HASH`
+Anchor-trust/Anchor-trust-Assay attestation CODE-ISSUER       # severity, flags, evidence_hash
+Anchor-trust/Anchor-trust-Assay attestation -preimage CODE-ISSUER   # + the bytes the hash commits to
+Anchor-trust/Anchor-trust-Assay attestation -raw CODE-ISSUER  # just `SEVERITY<TAB>FLAGS<TAB>HASH`
 ```
 
 `-preimage-version vN` renders the report under a historical encoding instead
@@ -178,7 +178,7 @@ scan is `v4`), but never add one: asking for a version that binds something
 the report lacks is refused.
 
 ```
-./assay attestation -preimage -preimage-version v1 CODE-ISSUER
+Anchor-trust/Anchor-trust-Assay attestation -preimage -preimage-version v1 CODE-ISSUER
 ```
 
 This is how an attestation already on chain is reproduced: the recorded
@@ -206,26 +206,26 @@ the digest and the scanner identity. The scan is recorded into a private
 temporary directory first, so a failed scan leaves no half-written archive.
 
 ```
-./assay attestation -bundle attestation.tar.gz CODE-ISSUER
-./assay verify -bundle attestation.tar.gz
+Anchor-trust/Anchor-trust-Assay attestation -bundle attestation.tar.gz CODE-ISSUER
+Anchor-trust/Anchor-trust-Assay verify -bundle attestation.tar.gz
 ```
 
 See [offline-bundle.md](offline-bundle.md) for the archive layout and the
 redistribution rules.
 
-## assay verify
+## Anchor-trust-Assay verify
 
 Checks one asset end to end: re-scans it, recomputes the evidence hash, reads
 the on-chain attestation through Soroban RPC simulation without external dependencies, and reports whether the two
 agree. It replaces two commands and a human comparing hex by eye.
 
 ```
-./assay verify CODE-ISSUER
-./assay verify -json CODE-ISSUER
-./assay verify -max-age 3600 CODE-ISSUER   # also treat an old attestation as stale
-./assay verify -differential CODE-ISSUER   # also re-read issuer flags via Soroban RPC
-./assay verify -differential -rpc https://rpc.example CODE-ISSUER
-./assay verify -registry-rpc https://rpc.example -contract C... -network pubnet CODE-ISSUER
+Anchor-trust/Anchor-trust-Assay verify CODE-ISSUER
+Anchor-trust/Anchor-trust-Assay verify -json CODE-ISSUER
+Anchor-trust/Anchor-trust-Assay verify -max-age 3600 CODE-ISSUER   # also treat an old attestation as stale
+Anchor-trust/Anchor-trust-Assay verify -differential CODE-ISSUER   # also re-read issuer flags via Soroban RPC
+Anchor-trust/Anchor-trust-Assay verify -differential -rpc https://rpc.example CODE-ISSUER
+Anchor-trust/Anchor-trust-Assay verify -registry-rpc https://rpc.example -contract C... -network pubnet CODE-ISSUER
 ```
 
 Flags:
@@ -283,13 +283,13 @@ reported as such and never rendered as agreement.
 
 ### Offline bundles
 
-`-bundle IN` verifies an archive written by `assay attestation -bundle`. It
+`-bundle IN` verifies an archive written by `Anchor-trust-Assay attestation -bundle`. It
 touches no network and runs no scan: it recomputes the digest from the archived
 preimage and checks every file the manifest binds.
 
 ```
-./assay verify -bundle attestation.tar.gz
-./assay verify -bundle attestation.tar.gz -json
+Anchor-trust/Anchor-trust-Assay verify -bundle attestation.tar.gz
+Anchor-trust/Anchor-trust-Assay verify -bundle attestation.tar.gz -json
 ```
 
 A valid bundle exits 0, a tampered or incomplete one exits 1, and an archive
@@ -300,19 +300,19 @@ not when the attestation was written. `-differential` is likewise refused with
 files it contains and the redistribution terms are in
 [offline-bundle.md](offline-bundle.md).
 
-## assay diff
+## Anchor-trust-Assay diff
 
-Compares two saved reports (`assay scan` output) and prints what moved:
+Compares two saved reports (`Anchor-trust-Assay scan` output) and prints what moved:
 capability bits added and removed, severity movement, accountability movement,
 and evidence-only changes. It runs the same detectors the history API uses, so
 "what changed" has one definition across the CLI and HTTP surfaces.
 
 ```
-./assay scan CODE-ISSUER > before.json
+Anchor-trust/Anchor-trust-Assay scan CODE-ISSUER > before.json
 # ... time passes ...
-./assay scan CODE-ISSUER > after.json
-./assay diff before.json after.json
-./assay diff -json before.json after.json
+Anchor-trust/Anchor-trust-Assay scan CODE-ISSUER > after.json
+Anchor-trust/Anchor-trust-Assay diff before.json after.json
+Anchor-trust/Anchor-trust-Assay diff -json before.json after.json
 ```
 
 Both documents must carry the same `schema_version` and describe the same
@@ -320,7 +320,7 @@ asset. An undetermined side is reported as undetermined, not as "no change";
 [transitions.md](transitions.md) defines each state. The command validates the
 saved files but does not re-derive either verdict.
 
-## assay history
+## Anchor-trust-Assay history
 
 Prints an asset's observation history: one line per recorded observation, in
 time order, derived from the report's evidence entries. Where `scan` answers
@@ -340,8 +340,8 @@ An observation that does not reduce to a known transition prints as
 reports what each observation said.
 
 ```
-./assay history CODE-ISSUER           # the observations as JSON
-./assay history -raw CODE-ISSUER      # `ASSET<TAB>SEVERITY<TAB>TRANSITION<TAB>REASON`
+Anchor-trust/Anchor-trust-Assay history CODE-ISSUER           # the observations as JSON
+Anchor-trust/Anchor-trust-Assay history -raw CODE-ISSUER      # `ASSET<TAB>SEVERITY<TAB>TRANSITION<TAB>REASON`
 ```
 
 Flags:
@@ -358,7 +358,7 @@ Semantics:
 - **unknown state** — an observation without a recognized structured outcome
   prints with transition `unknown` rather than being dropped.
 
-With `-server URL` the entries are the observations a running `assay serve` has
+With `-server URL` the entries are the observations a running `Anchor-trust-Assay serve` has
 recorded, oldest first, and each entry's transition is derived from the
 observation before it with
 [`temporal.All`](transitions.md#sequences-every-adjacent-pair) — `first`,
@@ -369,13 +369,13 @@ the whole sequence goes to stderr, leaving stdout's JSON and `-raw` shapes
 unchanged:
 
 ```
-assay history: 3 observations, state valid
+Anchor-trust-Assay history: 3 observations, state valid
   capabilities held at any point: auth_clawback_enabled
   held now:                       none
   held earlier, not now:          auth_clawback_enabled (trustlines opened while held may still carry them; see CAP-0035)
 ```
 
-## assay verify-preimage
+## Anchor-trust-Assay verify-preimage
 
 Compares a stored SHA-256 evidence hash with canonical preimage bytes. `PREIMAGE`
 is a file path, or `-` to read the bytes from standard input. `-version` names
@@ -385,9 +385,9 @@ changes. This comparison only downgrades a supplied preimage, since newer
 encodings bind metadata that older versions do not contain.
 
 ```
-./assay verify-preimage HASH preimage.txt
-./assay verify-preimage -version assay-evidence-v1 HASH preimage.txt
-./assay attestation -preimage CODE-ISSUER | jq -r .preimage | ./assay verify-preimage HASH -
+Anchor-trust/Anchor-trust-Assay verify-preimage HASH preimage.txt
+Anchor-trust/Anchor-trust-Assay verify-preimage -version assay-evidence-v1 HASH preimage.txt
+Anchor-trust/Anchor-trust-Assay attestation -preimage CODE-ISSUER | jq -r .preimage | Anchor-trust/Anchor-trust-Assay verify-preimage HASH -
 ```
 
 The command prints one token and uses distinct exit codes for verification
@@ -400,13 +400,13 @@ outcomes:
   with an older supported encoding version.
 - Invalid arguments, unsupported versions, or unreadable input — exit 3.
 
-## assay checks
+## Anchor-trust-Assay checks
 
 Prints every check's ID and `Describe()` text from the default engine, matching
 the check set bound into v2/v3/v4 preimages.
 
 ```
-./assay checks
+Anchor-trust/Anchor-trust-Assay checks
 ```
 
 Output is tab-separated (`ID<TAB>DESCRIPTION`), one check per line:
@@ -418,7 +418,7 @@ reputation	Consumes StellarExpert's curated address directory and malicious-doma
 sep1-domain	Checks whether the issuer's advertised home_domain publishes a stellar.toml that claims this exact asset. Establishes accountability, not safety: it never raises or lowers severity.
 ```
 
-## assay serve
+## Anchor-trust-Assay serve
 
 Serves the HTTP API and UI. The API exposes the same reports the CLI prints;
 see `docs/integrating.md` for what a consumer reads out of it, and
@@ -428,10 +428,10 @@ which probe to wire to what, metrics, rate limits, a reverse-proxy example and
 a hardened systemd unit — is covered in [serving.md](serving.md).
 
 ```
-./assay serve -addr :8080
-./assay serve -addr :8080 -history /var/lib/assay/history.jsonl
-./assay serve -addr :8080 -history /var/lib/assay/history.jsonl -history-retention 1024
-./assay serve -addr 127.0.0.1:8080 -trusted-proxies 127.0.0.1/32 -attested attested.json
+Anchor-trust/Anchor-trust-Assay serve -addr :8080
+Anchor-trust/Anchor-trust-Assay serve -addr :8080 -history /var/Anchor-trust/Anchor-trust-Assay/history.jsonl
+Anchor-trust/Anchor-trust-Assay serve -addr :8080 -history /var/Anchor-trust/Anchor-trust-Assay/history.jsonl -history-retention 1024
+Anchor-trust/Anchor-trust-Assay serve -addr 127.0.0.1:8080 -trusted-proxies 127.0.0.1/32 -attested attested.json
 ```
 
 Each successful `GET /api/v1/scan` records an observation, and
@@ -447,7 +447,7 @@ policy is in [history.md](history.md).
 requests burst, 1 per second per client address) because one request fans out
 to a full scan per asset; a refused request returns `429 Too Many Requests`
 with a `Retry-After` header. `GET /api/v1/scan` is **not rate-limited** by
-`assay serve`, so local and development use works without configuration. A
+`Anchor-trust-Assay serve`, so local and development use works without configuration. A
 public deployment must limit it at the reverse proxy to protect the shared
 Horizon and StellarExpert upstreams; [serving.md](serving.md#reverse-proxy) has
 an example.
@@ -459,31 +459,31 @@ the proxy peer. Untrusted peers cannot spoof their bucket via headers. See [api.
 The container image runs this command as a non-root user with a `/data` history
 volume and a built-in healthcheck. See [serving.md](serving.md).
 
-## assay healthcheck
+## Anchor-trust-Assay healthcheck
 
 Probes a running server's liveness endpoint. It exists for the container
 image's `HEALTHCHECK`, which cannot use a shell or curl because the runtime is
 `scratch`.
 
 ```
-./assay healthcheck
-./assay healthcheck -url http://127.0.0.1:9090/healthz -timeout 2s
+Anchor-trust/Anchor-trust-Assay healthcheck
+Anchor-trust/Anchor-trust-Assay healthcheck -url http://127.0.0.1:9090/healthz -timeout 2s
 ```
 
 It succeeds only on `200` with the body `ok`; any other status, body, or
 connection failure is an error. The default URL is
-`http://127.0.0.1:8080/healthz`, the address `assay serve` listens on by
+`http://127.0.0.1:8080/healthz`, the address `Anchor-trust-Assay serve` listens on by
 default.
 
-## assay version
+## Anchor-trust-Assay version
 
 Prints the scanner identity a verifier needs before comparing hashes: which
 scanner produces this binary's reports, which preimage encoding it binds, and
-how the binary was built. `assay -version` and `assay --version` print the
+how the binary was built. `Anchor-trust-Assay -version` and `Anchor-trust-Assay --version` print the
 same thing.
 
 ```
-./assay version
+Anchor-trust/Anchor-trust-Assay version
 ```
 
 One fact per line:
@@ -492,7 +492,7 @@ One fact per line:
 scanner:       devel
 preimage:      assay-evidence-v4
 encodings:     assay-evidence-v1 assay-evidence-v2 assay-evidence-v3 assay-evidence-v4
-module:        github.com/use-assay/assay devel
+module:        github.com/Anchor-trust/Anchor-trust-Assay devel
 go:            go1.26.9
 vcs.revision:  7f3c1ab4e0d9c8b2a6f5d4c3b2a1908f7e6d5c4b
 vcs.modified:  false

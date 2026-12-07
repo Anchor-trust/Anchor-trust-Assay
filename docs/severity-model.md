@@ -1,6 +1,6 @@
 # The severity model
 
-This is the part of Assay worth arguing about. Reading a flag is trivial and
+This is the part of Anchor-trust-Assay worth arguing about. Reading a flag is trivial and
 deterministic. Deciding what a flag *means* is the whole product.
 
 The vocabulary this page argues with — `clear`, `unevaluated`, `valid`,
@@ -24,7 +24,7 @@ wearing a security tool's clothes.
 
 ## The resolution: two axes, never merged
 
-Assay reports **severity** and **accountability** as separate values, and
+Anchor-trust-Assay reports **severity** and **accountability** as separate values, and
 refuses to combine them into a single score.
 
 | | Severity | Accountability |
@@ -34,7 +34,7 @@ refuses to combine them into a single score.
 | Nature | Consensus-enforced fact | Published claim |
 | Effect | Gates on-chain decisions | Informs a human |
 
-The user decides what to do with the combination. Assay does not decide for
+The user decides what to do with the combination. Anchor-trust-Assay does not decide for
 them by averaging a fact with an opinion.
 
 ## Rule 1: severity is capability-only
@@ -108,11 +108,11 @@ StellarExpert made the association between an address and its reputation, so a
 directory hit needs no further corroboration to escalate.
 
 The malicious-domain blocklist is keyed on a **domain**, and the only domain
-Assay has is the issuer's advertised `home_domain` — a free-text field the
+Anchor-trust-Assay has is the issuer's advertised `home_domain` — a free-text field the
 account controls. Using it as the escalation key has a false-positive and a
 false-negative face, and the decision below was made with both in view.
 
-| State | What Assay sees | What it does |
+| State | What Anchor-trust-Assay sees | What it does |
 | --- | --- | --- |
 | verified | blocklist hit on a domain whose `stellar.toml` reciprocally claims this asset | escalates to critical |
 | unverified | blocklist hit on a domain that has not claimed this asset | escalates to critical, with the unverified link stated in the finding's reasoning |
@@ -144,7 +144,7 @@ receives a clean, attestable verdict. The consequence is deliberate and stated:
 an issuer that advertises no `home_domain` cannot be checked against the domain
 blocklist, and therefore cannot be attested until the lookup can be keyed on
 something else. Keying it on the directory's curated domain is the fix, and it
-belongs to [#4](https://github.com/use-assay/Assay/issues/4) (directory domain
+belongs to [#4](https://github.com/Anchor-trust/Anchor-trust-Assay/issues/4) (directory domain
 versus advertised domain) rather than to this decision.
 
 ## Rule 3: accountability is reported, never discounted
@@ -166,7 +166,7 @@ checked (2026-08-10 through 2026-09-17). Had
 accountability been wired into severity, USDC would have scored *worse* than a
 scam asset that took ten minutes to publish a valid toml.
 
-Assay reports this honestly — `accountability: unverified` — and does not
+Anchor-trust-Assay reports this honestly — `accountability: unverified` — and does not
 special-case it.
 
 ## Rule 4: do not double-count what the protocol requires
@@ -193,13 +193,13 @@ the first time. A SAC admin can be a Stellar account (`G…`) or another smart
 contract (`C…`), and the admin's authority is independent of the issuer
 account's own signers and thresholds ([CAP-46-06](https://github.com/stellar/stellar-protocol/blob/master/core/cap-46-06.md)).
 
-That matters because the issuer flags Assay reads describe the issuer account,
+That matters because the issuer flags Anchor-trust-Assay reads describe the issuer account,
 not the SAC admin. If the admin has moved, the flags no longer describe *who*
 can exercise the contract's administrative powers. Clawback through the SAC
 still requires the classic asset to have `auth_clawback_enabled`, and
 `set_authorized` still requires `auth_revocable` (CAP-46-06), but a locked
 issuer can leave a moved SAC admin still able to mint, claw back or freeze. A
-contract admin's own logic decides when it does so, and Assay cannot inspect it.
+contract admin's own logic decides when it does so, and Anchor-trust-Assay cannot inspect it.
 
 **Decision: the SAC admin is evidence only.** Severity stays capability-only
 from the issuer flags, and the SAC admin never raises or lowers it. Two reasons.
@@ -276,7 +276,7 @@ A verdict has three potential lifecycle states: **valid**, **unknown**, and **st
 - **`unknown`** — A check could not conclude. Either a required source was unreachable (`undetermined`) or flags were never read (`unevaluated`).
 - **`stale`** — The verdict was complete when made, but is now older than the policy window.
 
-Assay learned this distinction through three related failure modes:
+Anchor-trust-Assay learned this distinction through three related failure modes:
 1. An unreachable source once rendered as a clean result (#23).
 2. Clear doubled as not-evaluated (#32).
 3. Stale was unrepresented off-chain, risking an expired verdict being consumed as currently safe (#57).
@@ -294,19 +294,19 @@ depends entirely on what is already set:
   weight 0, no other signer, and a non-zero medium threshold mean no operation
   can ever be authorized to change the flags.
 
-Assay reports this as its own finding — [`mutability`](checks.md#mutability) —
+Anchor-trust-Assay reports this as its own finding — [`mutability`](checks.md#mutability) —
 rather than scoring it, because a single number cannot carry a conditional.
 
 ## What severity does not tell you
 
-**Whether the issuer will use the power.** Assay measures capability, not
+**Whether the issuer will use the power.** Anchor-trust-Assay measures capability, not
 intent. Nothing on the ledger reveals intent.
 
 **Whether an existing holder is exposed.** Under CAP-0035 the trustline flag
 `TRUSTLINE_CLAWBACK_ENABLED_FLAG` is set *when the trustline is created*.
 Enabling clawback later does not reach trustlines that already exist.
 
-Assay reports risk for a **prospective** holder — "what happens if I open a
+Anchor-trust-Assay reports risk for a **prospective** holder — "what happens if I open a
 trustline now" — which is what current issuer flags answer exactly. It is not a
 claim about anyone's existing position. Checking an existing trustline's own
 flags is [a separate check that does not exist yet](checks.md).
@@ -319,7 +319,7 @@ So "can the issuer take my tokens" covers tokens in transit as well as tokens
 held on a trustline. That matters to a wallet that uses claimable balances for
 onboarding or escrow: the balance can be reclaimed before the recipient claims
 it, and the recipient never had a trustline for the issuer to reach. This is a
-statement about the reach of a capability Assay already reports, not a new
+statement about the reach of a capability Anchor-trust-Assay already reports, not a new
 capability and not a new severity input — an asset's severity is unchanged by
 this paragraph. Severity is still derived from the issuer's authorization
 flags and nothing else.
@@ -336,7 +336,7 @@ capability flag at all — it is the absence of an account lock. It is reported 
 context evidence and never moves severity; the decision and its reasoning are in
 [issuer mint capability](#issuer-mint-capability-is-context-never-severity).
 
-Assay scans one specific attack surface. It says so rather than implying
+Anchor-trust-Assay scans one specific attack surface. It says so rather than implying
 coverage it does not have.
 
 ## Issuer mint capability is context, never severity

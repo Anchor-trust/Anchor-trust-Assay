@@ -11,8 +11,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/use-assay/assay/internal/attest"
-	"github.com/use-assay/assay/internal/bundle"
+	"github.com/Anchor-trust/Anchor-trust-Assay/internal/attest"
+	"github.com/Anchor-trust/Anchor-trust-Assay/internal/bundle"
 )
 
 func writeCLIBundle(t *testing.T) string {

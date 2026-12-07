@@ -1,15 +1,15 @@
-# Assay Severity and StellarExpert Rating
+# Anchor-trust-Assay Severity and StellarExpert Rating
 
 Comparison captured 2026-10-22. This is a descriptive comparison, not a
 calibration or a claim that either scale predicts the other.
 
 ## What the values mean
 
-Assay severity reports issuer capability, with a separate upward-only
+Anchor-trust-Assay severity reports issuer capability, with a separate upward-only
 reputation escalation. StellarExpert's `rating.average` is its own 0-10 score
 based on its published asset metrics; the API also returns age, activity,
 trustlines, liquidity, 7-day volume, and interoperability components. The
-average is recorded as published, not calculated by Assay.
+average is recorded as published, not calculated by Anchor-trust-Assay.
 
 The top-50 membership comes from the committed
 [`stellar-expert-top50.json`](../internal/assetlist/testdata/stellar-expert-top50.json),
@@ -35,7 +35,7 @@ All 50 fixture assets returned a StellarExpert average, ranging from 6.8 to
 with a determinate result and nine remained undetermined after one retry. The
 completed results were 32 clear, 2 medium, and 7 high; none was critical.
 
-| Asset / issuer prefix | StellarExpert average / 10 | Assay result |
+| Asset / issuer prefix | StellarExpert average / 10 | Anchor-trust-Assay result |
 | --- | ---: | --- |
 | yXLM / GARDNV3Q | 9.2 | clear |
 | XRP / GBXRPL45 | 9.2 | clear |
@@ -94,7 +94,7 @@ These six subjects from the existing 18-asset sample are outside the top-50
 fixture. StellarExpert returned no `rating.average` for entries marked `not
 rated`; zero is a returned score, not a missing value.
 
-| Asset / issuer prefix | StellarExpert average / 10 | Assay result |
+| Asset / issuer prefix | StellarExpert average / 10 | Anchor-trust-Assay result |
 | --- | ---: | --- |
 | BERKSHIRE / GA22QHSH | not rated | critical (base high) |
 | DOGE / GA22IDJN | 0.0 | critical (base clear) |
@@ -121,7 +121,7 @@ rated`; zero is a returned score, not a missing value.
   REPO has rating 3.2 and is `critical` by its blocklisted issuer domain.
   BERKSHIRE and the scam KALE issuer are also `critical` without a returned
   average rating. These are not independent validation of StellarExpert:
-  Assay's final severity can consume directory and blocklist claims, but never
+  Anchor-trust-Assay's final severity can consume directory and blocklist claims, but never
   the numeric rating.
 - **Incomplete evidence stays incomplete.** Nine top-50 scans remained
   `undetermined` after one retry, with an unavailable reputation check; their
@@ -141,4 +141,4 @@ unchanged.
 - StellarExpert ratings: `GET https://api.stellar.expert/explorer/public/asset?order=desc&limit=100&cursor=0`
   and per-asset lookups for fixture assets outside the first 100 records;
   queried 2026-10-22.
-- Assay scans: `assay scan CODE-ISSUER`, live on public network on 2026-10-22.
+- Anchor-trust-Assay scans: `Anchor-trust-Assay scan CODE-ISSUER`, live on public network on 2026-10-22.

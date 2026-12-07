@@ -12,7 +12,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/use-assay/assay/internal/sac"
+	"github.com/Anchor-trust/Anchor-trust-Assay/internal/sac"
 )
 
 // The RPC here is a local httptest server replaying getHealth/getEvents

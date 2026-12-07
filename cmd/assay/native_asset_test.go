@@ -8,8 +8,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/use-assay/assay/internal/mechanics"
-	"github.com/use-assay/assay/internal/scan"
+	"github.com/Anchor-trust/Anchor-trust-Assay/internal/mechanics"
+	"github.com/Anchor-trust/Anchor-trust-Assay/internal/scan"
 )
 
 // TestNativeAssetIsRefusedBeforeAnyScan pins the CLI's whole answer to the

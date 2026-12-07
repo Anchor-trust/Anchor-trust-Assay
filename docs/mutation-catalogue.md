@@ -11,7 +11,7 @@ catch is a test gap, and test gaps are filed as issues, not explained away.
 ## Scope and rules
 
 - The mutations are **safety-critical**: each one, if it survived, would make
-  Assay or its gate produce a more permissive answer than the truth. That is
+  Anchor-trust-Assay or its gate produce a more permissive answer than the truth. That is
   the class of bug #23 and #25 belong to.
 - The catalogue is defined in terms of **properties that must not regress**,
   not lines of code. A code edit that renames everything but keeps the

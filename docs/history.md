@@ -10,7 +10,7 @@ curl 'http://localhost:8080/api/v1/history?asset=USDZ-GAKTLPC4ZV37SSCITQ5IS5AQ4W
 ```
 
 This is a significant architectural addition — it is the first component in
-Assay that retains anything — so the storage choice, the retention policy, and
+Anchor-trust-Assay that retains anything — so the storage choice, the retention policy, and
 the meaning of an empty history are recorded here rather than left implicit. The
 comparison itself is specified in [transitions.md](transitions.md).
 
@@ -167,7 +167,7 @@ silently clamped page would make the cursor it computes wrong.
 
 ### stale — the age is reported, the policy is yours
 
-`latest_at` and `latest_age_secs` describe the most recent observation. Assay
+`latest_at` and `latest_age_secs` describe the most recent observation. Anchor-trust-Assay
 does **not** declare a history stale and has no freshness threshold: a deposit
 gate and a large settlement have different tolerances, so the consumer decides,
 exactly as `max_age_secs` works on-chain. The API reports the age; it does not
@@ -188,10 +188,10 @@ to `go.mod`/`go.sum` for review for the same reason.)
 The store lives in [`internal/history`](../internal/history):
 
 - **In-memory by default.** `api.NewServer` uses an in-memory store, so a
-  bare `assay serve` keeps history for the life of the process and loses it on
+  bare `Anchor-trust-Assay serve` keeps history for the life of the process and loses it on
   restart. That is deliberate: losing history is honest, whereas writing to a
   path nobody configured would be a surprise.
-- **File-backed on request.** `assay serve -history /var/lib/assay/history.jsonl`
+- **File-backed on request.** `Anchor-trust-Assay serve -history /var/Anchor-trust/Anchor-trust-Assay/history.jsonl`
   loads the log at startup and rewrites it on every append. The rewrite is whole
   and atomic (a temporary file renamed over the target), so after each append
   the file is exactly the retained set and a crash cannot leave a half-written
@@ -225,7 +225,7 @@ neither is visible from the JSON on disk:
   never when it fails for another reason.
 - **One writer per log.** `history.Open` takes an exclusive, non-blocking
   advisory lock on a **sidecar `PATH.lock` file** and keeps it for the store's
-  lifetime. A second `assay serve -history PATH` refuses to start with
+  lifetime. A second `Anchor-trust-Assay serve -history PATH` refuses to start with
   `ErrLocked` ("already in use by another process") instead of silently
   overwriting the first process's observations. The lock is on a sidecar because
   each append replaces the log by rename — locking the log inode would not
@@ -239,7 +239,7 @@ neither is visible from the JSON on disk:
 
 **Retention is a count, not a time window, and there are two bounds.** The
 per-asset cap is `history.DefaultRetention` — **256 observations per asset**,
-changed with `assay serve -history-retention N` — and the global cap is
+changed with `Anchor-trust-Assay serve -history-retention N` — and the global cap is
 `history.DefaultMaxAssets` — **512 assets**. When either is
 exceeded, the oldest is evicted first: the oldest *observation* of that asset, or
 the asset whose most recent observation is oldest.
@@ -277,18 +277,18 @@ alongside each difference.
 
 - **No backfill.** There is no history for scans that happened before the store
   existed, and no way to import one.
-- **No CLI surface change.** The `assay history` subcommand is a separate,
+- **No CLI surface change.** The `Anchor-trust-Assay history` subcommand is a separate,
   report-derived view ([cli.md](cli.md)); this document describes the HTTP
   endpoint. The issue that added the endpoint explicitly scoped the CLI out.
 - **No deletion API.** Retention is the only removal, and it is oldest-first.
 
 ## Scheduled observation
 
-`assay serve` can now run scheduled scans of a configured asset list and append
+`Anchor-trust-Assay serve` can now run scheduled scans of a configured asset list and append
 observations to history automatically:
 
 ```sh
-assay serve -observe /path/to/assets.txt -observe-interval 6h
+Anchor-trust-Assay serve -observe /path/to/assets.txt -observe-interval 6h
 ```
 
 - `-observe FILE` — path to a text file with one `CODE-ISSUER` asset per line.

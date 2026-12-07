@@ -121,10 +121,10 @@ severity is the capability floor, exactly as if nothing were wrong, and the
 `medium`, not escalated, not discounted.
 
 This is the result the whole model is built to get right. USDC carries
-`auth_revocable`: Circle **can** freeze a holder's balance. Assay says so
+`auth_revocable`: Circle **can** freeze a holder's balance. Anchor-trust-Assay says so
 plainly, because it is true and a holder should know it.
 
-What Assay does *not* do is either of the two easy mistakes:
+What Anchor-trust-Assay does *not* do is either of the two easy mistakes:
 
 - It does not call it dangerous. `auth_revocable` alone is level 2 of 4, and the
   reasoning explains that freezing is not confiscation. There is no clawback
@@ -147,7 +147,7 @@ with a working toml.
 `base: clear` → `final: critical`, escalated.
 
 A known scam asset with **zero** authorization flags. Its issuer holds no
-special power, so the honest capability answer is `clear` — and Assay says
+special power, so the honest capability answer is `clear` — and Anchor-trust-Assay says
 `clear` for the base, without flinching.
 
 The trap here is not a trap mechanic at all; it is impersonation. Capability
@@ -192,7 +192,7 @@ A regression fixture where consumed reputation sources disagree: StellarExpert's
 `blocked-domains` returns `blocked=false` for `darkpool.digital`, while the
 `directory` tags the issuer as `malicious` and `unsafe`.
 
-Assay consumes both sources and escalates if *either* source flags evidence of
+Anchor-trust-Assay consumes both sources and escalates if *either* source flags evidence of
 abuse. Requiring agreement between sources would silently drop known scams when
 one source is incomplete or delayed. This fixture proves that escalation fires
 despite the disagreement.
@@ -202,7 +202,7 @@ despite the disagreement.
 `base: high` → `final: critical`, escalated.
 
 Impersonates Berkshire Hathaway, carries `auth_revocable` + `auth_clawback_enabled`.
-Capability alone puts it at `high` — Assay would flag this asset as
+Capability alone puts it at `high` — Anchor-trust-Assay would flag this asset as
 confiscation-capable **even with no reputation data at all**, which is the case
 for any brand-new trap. Reputation then escalates it.
 
@@ -250,7 +250,7 @@ on, so the reputation question cannot be put at all and the report is
 
 SEP-1 requires stellar.toml to be hosted on the same domain as `home_domain`
 or follow strictly allowed redirect rules. When a domain redirects off-host to
-an unrelated domain (`redirect.example` -> `other.example`), Assay's redirect
+an unrelated domain (`redirect.example` -> `other.example`), Anchor-trust-Assay's redirect
 rule refuses to follow it.
 
 This subject pins that the refusal is surfaced through to the full evaluation
@@ -364,16 +364,16 @@ scanner binary. The archive contains the full contents of
 `internal/mechanics/testdata` — fixtures, `manifest.json`, `PROVENANCE.md`,
 and the dataset `LICENSE` — unpacked under an `eval-dataset/` root.
 
-Its SHA-256 checksum is recorded in `assay.sha256` on the same release, so a
+Its SHA-256 checksum is recorded in `Anchor-trust-Assay.sha256` on the same release, so a
 consumer can verify the download before citing any fixture:
 
 ```sh
 # Verify the binary and the dataset together
-sha256sum -c assay.sha256
+sha256sum -c Anchor-trust-Assay.sha256
 ```
 
 The `LICENSE` inside the archive is CC-BY-4.0, covering the fixture metadata
-only; Assay source code remains Apache-2.0 and upstream payloads remain
+only; Anchor-trust-Assay source code remains Apache-2.0 and upstream payloads remain
 subject to their providers' terms.
 
 ## Cross-version comparison
@@ -520,7 +520,7 @@ The machine-readable records for this set are
 subject — and each subject's `metadata.json`, the eval's label contract
 ([Subject metadata](#subject-metadata)). The fixture metadata is CC-BY-4.0
 under the dataset directory's
-[`LICENSE`](../internal/mechanics/testdata/LICENSE); Assay source code remains
+[`LICENSE`](../internal/mechanics/testdata/LICENSE); Anchor-trust-Assay source code remains
 Apache-2.0 and upstream payloads remain subject to their providers' terms.
 
 ### Label criteria

@@ -1,6 +1,6 @@
 # Deployment
 
-The Assay safety registry is deployed on **Stellar testnet**. It is not on
+The Anchor-trust-Assay safety registry is deployed on **Stellar testnet**. It is not on
 pubnet, and nothing here should be read as a claim that it is ready to be.
 
 ## Live addresses
@@ -13,7 +13,7 @@ pubnet, and nothing here should be read as a claim that it is ready to be.
 | Wasm hash | `c4105b91b3ceae95b5a225c55bc6981b3dcf71d07fdd0ee5c79a21d25edd301b` |
 | Source | [`contracts/safety-registry`](../assay-contracts/contracts/safety-registry) |
 | Admin / attester | `GALIEUOBDLTFJHTVH5E3MT2BMDTQ3PKMX2U6BRXVKLEB7ARFORFNNMVY` |
-| Source snapshot | [`eec17a7`](https://github.com/use-assay/Assay/commit/eec17a7dfcdfab80a1cf864eb6fc3dcd13b0a27f) |
+| Source snapshot | [`eec17a7`](https://github.com/Anchor-trust/Anchor-trust-Assay/commit/eec17a7dfcdfab80a1cf864eb6fc3dcd13b0a27f) |
 | Built with | `stellar` CLI 27.1.0, `soroban-sdk` 27.0.5; Rust compiler not recorded |
 
 The contracts' Rust toolchain is pinned to `rustc` 1.98.1 in
@@ -29,8 +29,8 @@ deployed alongside it, wired to the registry above:
 | --- | --- |
 | **Example gate contract** | `CAL5VYSWLKG367D5IYGI57XH7EMN5PLJ4CD6K3MO2HJBYYKEKPG3NKRX` |
 | Wasm hash | `ca40172ec8ebc259e7e21429748b2bd7cafe467fa3005d849d81d16938e8987c` |
-| Redeployed | 2026-09-16 — severity ceiling, [#26](https://github.com/use-assay/Assay/issues/26) |
-| Source snapshot | [`5aa88e9`](https://github.com/use-assay/Assay/commit/5aa88e998a5a2f4a9d93879018d3f3534b2a757d) |
+| Redeployed | 2026-09-16 — severity ceiling, [#26](https://github.com/Anchor-trust/Anchor-trust-Assay/issues/26) |
+| Source snapshot | [`5aa88e9`](https://github.com/Anchor-trust/Anchor-trust-Assay/commit/5aa88e998a5a2f4a9d93879018d3f3534b2a757d) |
 | Built with | `stellar` CLI 27.1.0, `soroban-sdk` 27.0.5; Rust compiler not pinned in this source commit |
 | Source | [`contracts/example-gate`](../assay-contracts/contracts/example-gate) |
 
@@ -65,9 +65,9 @@ by reading the constructor argument from each deploy transaction or querying `po
 
 | Instance | Status | Wasm | Registry at construction | Configured Policy (`policy()`) | Source snapshot | `soroban-sdk` |
 | --- | --- | --- | --- | --- | --- | --- |
-| `CAL5VYSWLKG367D5IYGI57XH7EMN5PLJ4CD6K3MO2HJBYYKEKPG3NKRX` | **canonical** — use this | `ca40172e…` (severity ceiling) | `CBK4FBIH…` | `max_severity: 2`, `max_age: 86400s`, `refused_mechanics: 6` | [`5aa88e9`](https://github.com/use-assay/Assay/commit/5aa88e998a5a2f4a9d93879018d3f3534b2a757d) | 27.0.5 |
-| `CCMA2SW23WUWTJGSC2MTUZVYWROMVTT42NLPTBCOAHGM632KEMNL5N3G` | duplicate, **unused** — nothing in the repo refers to it | `ca40172e…` (identical) | `CBK4FBIH…` | `max_severity: 2`, `max_age: 86400s`, `refused_mechanics: 6` | [`5aa88e9`](https://github.com/use-assay/Assay/commit/5aa88e998a5a2f4a9d93879018d3f3534b2a757d) | 27.0.5 |
-| `CANO57JRGTATHGLM26TWYPIXERSPVI5R52H33K7ZUJGGOEOVVZA44W3U` | **superseded, do not use** — admits critical-by-reputation assets ([#26](https://github.com/use-assay/Assay/issues/26)) | `d1683a1e…` (capability mask only) | `CBK4FBIH…` | `max_severity: 4`, `max_age: 86400s`, `refused_mechanics: 6` | [`c505904`](https://github.com/use-assay/Assay/commit/c50590468e5f5deb83566d4a32d2a57bd895518b) | 27.0.5 |
+| `CAL5VYSWLKG367D5IYGI57XH7EMN5PLJ4CD6K3MO2HJBYYKEKPG3NKRX` | **canonical** — use this | `ca40172e…` (severity ceiling) | `CBK4FBIH…` | `max_severity: 2`, `max_age: 86400s`, `refused_mechanics: 6` | [`5aa88e9`](https://github.com/Anchor-trust/Anchor-trust-Assay/commit/5aa88e998a5a2f4a9d93879018d3f3534b2a757d) | 27.0.5 |
+| `CCMA2SW23WUWTJGSC2MTUZVYWROMVTT42NLPTBCOAHGM632KEMNL5N3G` | duplicate, **unused** — nothing in the repo refers to it | `ca40172e…` (identical) | `CBK4FBIH…` | `max_severity: 2`, `max_age: 86400s`, `refused_mechanics: 6` | [`5aa88e9`](https://github.com/Anchor-trust/Anchor-trust-Assay/commit/5aa88e998a5a2f4a9d93879018d3f3534b2a757d) | 27.0.5 |
+| `CANO57JRGTATHGLM26TWYPIXERSPVI5R52H33K7ZUJGGOEOVVZA44W3U` | **superseded, do not use** — admits critical-by-reputation assets ([#26](https://github.com/Anchor-trust/Anchor-trust-Assay/issues/26)) | `d1683a1e…` (capability mask only) | `CBK4FBIH…` | `max_severity: 4`, `max_age: 86400s`, `refused_mechanics: 6` | [`c505904`](https://github.com/Anchor-trust/Anchor-trust-Assay/commit/c50590468e5f5deb83566d4a32d2a57bd895518b) | 27.0.5 |
 
 The configured policy can be verified directly on deployed gates supporting the ABI via:
 ```sh
@@ -77,7 +77,7 @@ stellar contract invoke --id $GATE --network testnet --send=no -- policy
 ## Does the source still build what is deployed?
 
 **Short answer: it cannot be verified today, and the reason is
-[#127](https://github.com/use-assay/Assay/issues/127), not the source.** The
+[#127](https://github.com/Anchor-trust/Anchor-trust-Assay/issues/127), not the source.** The
 build is deterministic; the compiler is not pinned, so "the committed source"
 does not determine the bytes. What follows is the measurement rather than a
 conclusion drawn from one.
@@ -195,7 +195,7 @@ rather than against this repository.
 ## Attested assets
 
 Ten mainnet assets, spanning the severity range. Every number below was
-produced by `assay attestation` from a live scan and submitted unmodified by
+produced by `Anchor-trust-Assay attestation` from a live scan and submitted unmodified by
 `make attest`; none was typed by hand. The full scan record, including the
 eight further assets scanned but not attested, is in
 [attestation-run.md](attestation-run.md).
@@ -223,7 +223,7 @@ and `v4`. A verifier recomputing any of these hashes must render the `v1`
 bytes described in [contract-interface.md](contract-interface.md); the
 `aqua-`, `usdc-` and `usdz-mainnet-onchain` vectors under
 `internal/attest/testdata/vectors/` pin that encoding byte-for-byte to those
-three on-chain hashes. `assay attestation
+three on-chain hashes. `Anchor-trust-Assay attestation
 -preimage-version v1` does that rendering from a fresh scan, and
 `scripts/reproducibility.sh` reads this column and compares each asset under
 the version recorded here, so an encoding change and an evidence change are
@@ -274,7 +274,7 @@ pubnet deployment would key the same assets under their pubnet SAC addresses.
 Scanner output and on-chain state, read back after the fact:
 
 ```
-$ ./assay attestation -raw USDZ-GAKTLPC4ZV37SSCITQ5IS5AQ4WPF4CF4VZJQPPAROSGXMYOATF5U6XPR
+$ Anchor-trust/Anchor-trust-Assay attestation -raw USDZ-GAKTLPC4ZV37SSCITQ5IS5AQ4WPF4CF4VZJQPPAROSGXMYOATF5U6XPR
 3	6	ca9b13a66f3a0a4b43d66dea29a505658447e08eee200d2bdb5e66aa1065fb4d
 
 $ make read ASSET=USDZ-GAKTLPC4ZV37SSCITQ5IS5AQ4WPF4CF4VZJQPPAROSGXMYOATF5U6XPR
@@ -320,7 +320,7 @@ identical results — `max_age_secs=0` disables freshness, so these do not expir
 
 And through the deployed example gate, which is a real cross-contract call
 rather than a direct read. The gate was redeployed on 2026-09-16 with the
-severity ceiling that [#26](https://github.com/use-assay/Assay/issues/26)
+severity ceiling that [#26](https://github.com/Anchor-trust/Anchor-trust-Assay/issues/26)
 tracked (deploy tx `21376057…7bfa4`); the results below are against the new
 instance. Assets whose attestations are older than the gate's 24-hour window
 are refused as stale, which exercises that branch live as well:
@@ -370,7 +370,7 @@ these docs points to it any more.
 ## Entry lifetime
 
 Soroban persistent entries have a time-to-live measured in ledgers. When it
-runs out the entry is **archived**. What that means for Assay was checked
+runs out the entry is **archived**. What that means for Anchor-trust-Assay was checked
 against testnet rather than assumed, because the parameters are network
 configuration set by validator vote.
 
@@ -531,10 +531,10 @@ an archived entry actually does](#what-a-read-of-an-archived-entry-actually-does
 The registry currently documented above predates TTL-on-write and cannot be
 upgraded in place. Do not assume re-attesting against that address extends
 entries to the maximum. A registry deployed with the handling tracked in
-[#87](https://github.com/use-assay/Assay/issues/87) extends entries on
+[#87](https://github.com/Anchor-trust/Anchor-trust-Assay/issues/87) extends entries on
 attestation; keeping attestations refreshed remains the operator's
 responsibility, as covered by the [re-attestation runbook
-(#115)](https://github.com/use-assay/Assay/issues/115). Migration to that
+(#115)](https://github.com/Anchor-trust/Anchor-trust-Assay/issues/115). Migration to that
 code requires the new-deployment and re-attestation steps in
 [Migrating to a registry with `revoke`](#migrating-to-a-registry-with-revoke).
 
@@ -640,7 +640,7 @@ to itself.
 
 **This checks the document against the chain, not the chain against the
 source.** Whether the recorded wasm hashes come from the code in this
-repository is [#93](https://github.com/use-assay/Assay/issues/93), which is
+repository is [#93](https://github.com/Anchor-trust/Anchor-trust-Assay/issues/93), which is
 still open and needs a reproducible build rather than a ledger read.
 
 ## Redeploying
@@ -690,7 +690,7 @@ make read   ASSET=AQUA-GBNZILSTVQZ4R7IKQDGHYGY2QXL5QOFJYQMXPKWRRM5PAV7Y4M67AQUA
 ```
 
 `make attest` scans the asset live, derives the arguments with
-`assay attestation`, and submits them. There is no path through it that lets a
+`Anchor-trust-Assay attestation`, and submits them. There is no path through it that lets a
 hand-written severity reach the contract.
 
 ## Admin Transfer and Rotation
@@ -723,7 +723,7 @@ After `accept_admin` succeeds, `new_admin` becomes the sole authorized attester 
 
 - **Not mainnet, and not a candidate for it.** The list below is why.
 - **Not a hosted HTTP service.** The project does not run a public
-  `assay serve` instance; run it locally or from the container image
+  `Anchor-trust-Assay serve` instance; run it locally or from the container image
   ([serving.md](serving.md)). The decision and its prerequisites are in
   [public-instance.md](public-instance.md).
 - **One key can write anything.** The admin is a single ed25519 account whose

@@ -7,9 +7,9 @@ import (
 	"fmt"
 	"net"
 
-	"github.com/use-assay/assay/internal/attest"
-	"github.com/use-assay/assay/internal/horizon"
-	"github.com/use-assay/assay/internal/scan"
+	"github.com/Anchor-trust/Anchor-trust-Assay/internal/attest"
+	"github.com/Anchor-trust/Anchor-trust-Assay/internal/horizon"
+	"github.com/Anchor-trust/Anchor-trust-Assay/internal/scan"
 )
 
 // Exit codes, documented in docs/cli.md. Scripts and the reproducibility job

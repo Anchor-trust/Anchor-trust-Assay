@@ -1,6 +1,6 @@
-# Serving Assay
+# Serving Anchor-trust-Assay
 
-`assay serve` runs the HTTP API and the embedded UI. There are two supported
+`Anchor-trust-Assay serve` runs the HTTP API and the embedded UI. There are two supported
 ways to run it: the released binary with a Go toolchain, or the container image
 built from the repository. Neither is a public hosting service — see
 [public-instance.md](public-instance.md) for the decision about that.
@@ -9,19 +9,19 @@ built from the repository. Neither is a public hosting service — see
 
 The image is a multi-stage build: a pinned Go toolchain compiles a static
 binary, and the runtime stage is `scratch`. It contains only the binary, CA
-roots (every upstream Assay reads is HTTPS), timezone data, and an empty
+roots (every upstream Anchor-trust-Assay reads is HTTPS), timezone data, and an empty
 `/data` directory. There is no shell, package manager, or curl.
 
 ```sh
-docker build -t assay .
-docker run --rm -p 8080:8080 assay
+docker build -t Anchor-trust-Assay .
+docker run --rm -p 8080:8080 Anchor-trust-Assay
 ```
 
 The image runs as UID/GID `65532:65532`, never as root. `docker inspect` shows
 it:
 
 ```sh
-docker inspect --format '{{.Config.User}}' assay
+docker inspect --format '{{.Config.User}}' Anchor-trust-Assay
 # 65532:65532
 ```
 
@@ -31,16 +31,16 @@ The runtime has no shell, so the image's `HEALTHCHECK` invokes the binary
 itself:
 
 ```sh
-assay healthcheck
+Anchor-trust-Assay healthcheck
 ```
 
 It requests `http://127.0.0.1:8080/healthz` and succeeds only on `200` with the
 body `ok`. A non-200 answer, a connection failure, or an unexpected body is an
 error, so "something replied" never reads as healthy. The address and the
-request timeout are flags of `assay healthcheck` (not of `assay serve`):
+request timeout are flags of `Anchor-trust-Assay healthcheck` (not of `Anchor-trust-Assay serve`):
 
 ```sh
-assay healthcheck -url http://127.0.0.1:9090/healthz -timeout 2s
+Anchor-trust-Assay healthcheck -url http://127.0.0.1:9090/healthz -timeout 2s
 ```
 
 The container starts with `serve -addr :8080 -history /data/history.jsonl`, so
@@ -50,7 +50,7 @@ a mounted volume keeps the observation history across container replacement.
 
 ```sh
 docker volume create assay-history
-docker run --rm -p 8080:8080 -v assay-history:/data assay
+docker run --rm -p 8080:8080 -v assay-history:/data Anchor-trust-Assay
 ```
 
 The directory is created with the runtime UID/GID in the image, so a fresh
@@ -62,8 +62,8 @@ in [history.md](history.md).
 ## Running from source
 
 ```sh
-go run ./cmd/assay serve -addr :8080
-go run ./cmd/assay serve -addr :8080 -history /var/lib/assay/history.jsonl
+go run ./Anchor-trust/Anchor-trust-Assay serve -addr :8080
+go run ./Anchor-trust/Anchor-trust-Assay serve -addr :8080 -history /var/Anchor-trust/Anchor-trust-Assay/history.jsonl
 ```
 
 `make run` builds the binary and starts it on `:8080`.
@@ -107,9 +107,9 @@ CI, and a reverse proxy that supplies those controls. A public instance would
 change the threat model; the prerequisites and the current decision are in
 [public-instance.md](public-instance.md).
 
-## Operating `assay serve`
+## Operating `Anchor-trust-Assay serve`
 
-`assay serve` runs the HTTP API and the single-page UI from one binary. This
+`Anchor-trust-Assay serve` runs the HTTP API and the single-page UI from one binary. This
 page is for whoever stands an instance up: which flags matter, where state
 lives, which probe to wire to what, what to scrape, and what a public instance
 must add. The endpoints themselves are specified in [api.md](api.md); this page
@@ -119,7 +119,7 @@ Container images (#432) and a hosted instance (#433) are out of scope here.
 
 ### Flags
 
-Every flag below is defined by `assay serve` itself; `assay serve -h` prints the
+Every flag below is defined by `Anchor-trust-Assay serve` itself; `Anchor-trust-Assay serve -h` prints the
 same set. [cli.md](cli.md) carries the usage text verbatim.
 
 | Flag | Default | What it does |
@@ -235,7 +235,7 @@ on the loopback address.
   account, which is why. Excess requests get `429` with `Retry-After`.
 - **`/api/v1/events`** accepts at most 100 concurrent SSE connections per
   instance; the 101st gets `429`.
-- **`/api/v1/scan`** is not rate limited by `assay serve`. Each request makes
+- **`/api/v1/scan`** is not rate limited by `Anchor-trust-Assay serve`. Each request makes
   live calls to Horizon and the consumed sources, so on a public instance put
   a per-client limit on it at the proxy (below), or upstream providers will
   rate-limit *you*.
@@ -246,12 +246,12 @@ proxy ([api.md](api.md#reverse-proxies-and-rate-limiting)).
 
 ### Reverse proxy
 
-A public instance should sit behind a proxy that terminates TLS, with `assay`
+A public instance should sit behind a proxy that terminates TLS, with `Anchor-trust-Assay`
 bound to loopback and the proxy named in `-trusted-proxies`:
 
 ```sh
-assay serve -addr 127.0.0.1:8080 -trusted-proxies 127.0.0.1/32 \
-  -history /var/lib/assay/history.jsonl
+Anchor-trust-Assay serve -addr 127.0.0.1:8080 -trusted-proxies 127.0.0.1/32 \
+  -history /var/Anchor-trust/Anchor-trust-Assay/history.jsonl
 ```
 
 ```nginx
@@ -260,7 +260,7 @@ limit_req_zone $binary_remote_addr zone=assay_scan:10m rate=2r/s;
 server {
     listen 443 ssl;
     http2 on;
-    server_name assay.example.com;
+    server_name Anchor-trust-Assay.example.com;
 
     location / {
         proxy_pass http://127.0.0.1:8080;
@@ -269,7 +269,7 @@ server {
         proxy_set_header X-Forwarded-Proto $scheme;
     }
 
-    # Scans make live upstream calls; assay serve does not limit them.
+    # Scans make live upstream calls; Anchor-trust-Assay serve does not limit them.
     location = /api/v1/scan {
         limit_req zone=assay_scan burst=10 nodelay;
         limit_req_status 429;
@@ -298,13 +298,13 @@ quotas; size it to your traffic.
 
 ### systemd
 
-[`examples/systemd/assay.service`](../examples/systemd/assay.service) is a
+[`examples/systemd/Anchor-trust-Assay.service`](../examples/systemd/Anchor-trust-Assay.service) is a
 hardened unit. Its load-bearing settings:
 
 - `DynamicUser=yes` — a transient, unprivileged user; nothing to create or
   clean up.
-- `StateDirectory=assay` — systemd creates `/var/lib/assay` owned by that user
-  and keeps it across restarts; the unit points `-history` there (`%S/assay`).
+- `StateDirectory=Anchor-trust-Assay` — systemd creates `/var/Anchor-trust/Anchor-trust-Assay` owned by that user
+  and keeps it across restarts; the unit points `-history` there (`%Anchor-trust/Anchor-trust-Assay`).
 - `ProtectSystem=strict` — the whole filesystem is read-only to the service
   except the state directory.
 - `NoNewPrivileges=yes` — nothing the process executes can gain privileges.
@@ -314,18 +314,18 @@ address families to IP and Unix sockets, and limits system calls to the
 `@system-service` set. Install:
 
 ```sh
-sudo install -m 0755 assay /usr/local/bin/assay
-sudo install -m 0644 examples/systemd/assay.service /etc/systemd/system/assay.service
-sudo systemd-analyze verify /etc/systemd/system/assay.service
+sudo install -m 0755 Anchor-trust-Assay /usr/local/Anchor-trust/Anchor-trust-Assay
+sudo install -m 0644 examples/systemd/Anchor-trust-Assay.service /etc/systemd/system/Anchor-trust-Assay.service
+sudo systemd-analyze verify /etc/systemd/system/Anchor-trust-Assay.service
 sudo systemctl daemon-reload
-sudo systemctl enable --now assay
-journalctl -u assay -f
+sudo systemctl enable --now Anchor-trust-Assay
+journalctl -u Anchor-trust-Assay -f
 ```
 
 To add flags (`-attested`, `-observe`, `-asset-lists`), use
-`systemctl edit assay` and override `ExecStart=` (an empty `ExecStart=` line
+`systemctl edit Anchor-trust-Assay` and override `ExecStart=` (an empty `ExecStart=` line
 first clears the original). Files those flags read must be readable by the
-dynamic user: put them under `/etc/assay/` (world-readable) or in the state
+dynamic user: put them under `/Anchor-trust/Anchor-trust-Assay/` (world-readable) or in the state
 directory. `-attested`'s registry reads and `-asset-lists` fetches need
 outbound HTTPS, which the unit allows.
 

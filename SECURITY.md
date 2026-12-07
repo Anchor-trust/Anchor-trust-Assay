@@ -2,7 +2,7 @@
 
 ## Reporting a vulnerability
 
-Report privately via [GitHub's security advisory form](https://github.com/use-assay/Assay/security/advisories/new),
+Report privately via [GitHub's security advisory form](https://github.com/Anchor-trust/Anchor-trust-Assay/security/advisories/new),
 or by email to deekhay7534@gmail.com.
 
 Please do not open a public issue for anything in the first category below.
@@ -14,13 +14,13 @@ mitigation and disclosure, notify known affected consumers, and publish a
 correction notice when it is safe to do so; see the
 [attestation correction runbook](docs/attestation-correction.md).
 
-There is no bug bounty. Assay is an early open-source project and cannot
+There is no bug bounty. Anchor-trust-Assay is an early open-source project and cannot
 offer payment.
 
 ## What counts as a vulnerability here
 
-Assay is not a service holding user data, so the usual list does not map
-cleanly. What Assay produces is a **claim about whether someone's money can be
+Anchor-trust-Assay is not a service holding user data, so the usual list does not map
+cleanly. What Anchor-trust-Assay produces is a **claim about whether someone's money can be
 taken**, and a contract that gates on that claim. The security-relevant failures
 are the ones that make a claim wrong in the dangerous direction.
 
@@ -52,7 +52,7 @@ These are the bugs that matter most, because someone acts on the output.
 
 - Severity **inflation** that is systematic rather than incidental. A scanner
   that cries wolf gets ignored, and an ignored scanner protects nobody.
-- Presenting a consumed third-party signal as an Assay conclusion, or dropping
+- Presenting a consumed third-party signal as an Anchor-trust-Assay conclusion, or dropping
   the attribution and source URL from evidence.
 - Displaying a value that was never fetched, or rendering a failed fetch as a
   clean result. "We could not check" and "this is fine" must never look the
@@ -65,9 +65,9 @@ These are the bugs that matter most, because someone acts on the output.
 
 ### Out of scope
 
-- **An asset being a scam that Assay rates `clear`.** Assay measures issuer
+- **An asset being a scam that Anchor-trust-Assay rates `clear`.** Anchor-trust-Assay measures issuer
   trap mechanics, not fraud in general. An asset with no authorization flags
-  genuinely gives its issuer no special power, and Assay says so; the asset can
+  genuinely gives its issuer no special power, and Anchor-trust-Assay says so; the asset can
   still be worthless or an impersonation. This is documented in
   [docs/severity-model.md](docs/severity-model.md#what-severity-does-not-tell-you)
   and there is a subject in the eval set for exactly this case.
@@ -76,7 +76,7 @@ These are the bugs that matter most, because someone acts on the output.
 - An issuer changing its flags after a scan. Reports are point-in-time and carry
   a timestamp; the contract exposes `attested_at` so callers can set their own
   staleness policy.
-- Missing checks. A mechanic Assay does not examine yet is a feature request —
+- Missing checks. A mechanic Anchor-trust-Assay does not examine yet is a feature request —
   open an issue.
 
 ## Attester key
@@ -93,7 +93,7 @@ policy above — report it privately first.
 Pre-1.0. Fixes land on `main`; there are no maintained release branches. What
 receives a fix depends on what you are reporting against.
 
-### Scanner (`assay` CLI and HTTP API)
+### Scanner (`Anchor-trust-Assay` CLI and HTTP API)
 
 | Version | Receives fixes | Notes |
 | --- | --- | --- |
@@ -113,7 +113,7 @@ these addresses.
 | Safety registry | `CBK4FBIH…` | **Yes**, by redeployment | The live registry (wasm `c4105b91…`, source `eec17a7`). It predates `revoke` and TTL-on-write, which exist only in the source on `main`; see [migrating](docs/deployment.md#migrating-to-a-registry-with-revoke). |
 | Example gate | `CAL5VYSW…` | **Yes**, by redeployment | The canonical gate (wasm `ca40172e…`). |
 | Example gate (duplicate) | `CCMA2SW2…` | Covered by `CAL5VYSW…` | Identical wasm and policy; nothing refers to it. |
-| Example gate (superseded) | `CANO57JR…` | **No**, it cannot be | Known-flawed ([#26](https://github.com/use-assay/Assay/issues/26)). A gate pointing at it is in scope as an unfixed #26, see below. |
+| Example gate (superseded) | `CANO57JR…` | **No**, it cannot be | Known-flawed ([#26](https://github.com/Anchor-trust/Anchor-trust-Assay/issues/26)). A gate pointing at it is in scope as an unfixed #26, see below. |
 | Contract source on `main` | `assay-contracts/` | **Yes** | Includes code not yet deployed (`revoke`). Report against the source as well as against what runs. |
 
 There is no pubnet deployment, so nothing on pubnet is supported.
@@ -137,7 +137,7 @@ Two things about that deployment are security-relevant:
 
 - **One gate instance is superseded and known-flawed.** `CANO57JR…` masks
   capability bits only, so it admits assets whose severity comes from
-  reputation — the [#26](https://github.com/use-assay/Assay/issues/26) failure.
+  reputation — the [#26](https://github.com/Anchor-trust/Anchor-trust-Assay/issues/26) failure.
   It cannot be removed, because Soroban contracts cannot be deleted, so it is
   still live. `CAL5VYSW…` is the canonical instance. A gate pointing at
   `CANO57JR…` is an unfixed #26 and is in scope as one.

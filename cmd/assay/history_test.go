@@ -4,7 +4,7 @@ import (
 	"context"
 
 	"encoding/json"
-	"github.com/use-assay/assay/internal/api"
+	"github.com/Anchor-trust/Anchor-trust-Assay/internal/api"
 	"io"
 	"log/slog"
 	"net"
@@ -12,7 +12,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/use-assay/assay/internal/mechanics"
+	"github.com/Anchor-trust/Anchor-trust-Assay/internal/mechanics"
 )
 
 func TestHistoryJSON(t *testing.T) {

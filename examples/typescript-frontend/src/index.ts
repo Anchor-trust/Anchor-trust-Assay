@@ -7,7 +7,7 @@ const TEST_ASSET = 'CDJF2JQINO7WRFXB2AAHLONFDPPI4M3W2UM5THGQQ7JMJDIEJYC4CMPG';
 const UNATTESTED_ASSET = 'CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD2KM';
 
 async function main() {
-  console.log('Assay Frontend Safety Reader Example');
+  console.log('Anchor-trust-Assay Frontend Safety Reader Example');
   console.log('------------------------------------');
   console.log(`Registry Contract: ${DEFAULT_REGISTRY_CONTRACT}`);
   console.log();

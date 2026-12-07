@@ -180,7 +180,7 @@ do.
 Consumed signals enter only as `Evidence{Source, URL, Claim, RetrievedAt}`.
 Attribution is structural: because the only way to surface an outside claim is
 to construct an `Evidence` carrying its source URL, there is no code path that
-renders someone else's data as an Assay conclusion.
+renders someone else's data as an Anchor-trust-Assay conclusion.
 
 **Never re-derive a consumed signal.** StellarExpert's directory, ratings, and
 blocklist are inputs. If you find yourself writing a scam heuristic over domain

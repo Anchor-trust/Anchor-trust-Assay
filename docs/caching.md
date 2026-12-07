@@ -4,8 +4,8 @@ Every scan consumes StellarExpert's curated directory and blocklist, and every
 scan that configures a SEP-0042 asset list re-downloads that list. These are
 free, third-party-curated sources, none documents a request budget, and
 re-fetching an answer that has not changed is both slow and discourteous to a
-service Assay depends on — a rate-limit would degrade scans exactly when the
-tool is most used. So Assay caches them, with a bounded lifetime, per process.
+service Anchor-trust-Assay depends on — a rate-limit would degrade scans exactly when the
+tool is most used. So Anchor-trust-Assay caches them, with a bounded lifetime, per process.
 
 The hard part is not the cache. It is the timestamp.
 
@@ -13,7 +13,7 @@ The hard part is not the cache. It is the timestamp.
 
 `Evidence.RetrievedAt` is a claim about **when data was fetched**, and it appears
 in reports and in the [evidence_hash preimage](contract-interface.md). A cache
-that stamped the cache-hit time would make Assay assert a freshness it does not
+that stamped the cache-hit time would make Anchor-trust-Assay assert a freshness it does not
 have: a report saying "blocklist checked: not blocked" stamped seconds ago,
 built from an answer fetched half an hour ago.
 
@@ -67,8 +67,8 @@ is picked up on the next lookup instead of being masked by a stored 429.
 | Signal | Default TTL | Why |
 | --- | --- | --- |
 | Directory entry (SEP-0037) | 20 s | The window StellarExpert advertises (`Cache-Control: max-age=20`). Carries the `malicious`/`unsafe` tags that can escalate severity. |
-| Blocklist (`blocked-domains`) | 20 s | Same advertised window. Answers the most decisive question Assay asks, and has its own knob so a deployment can tighten it further. |
-| SEP-0042 asset list | 5 min | Lists are large, change rarely, and are fetched once per scan that configures them. No list advertises a freshness window, so this is a documented Assay choice rather than an operator's number. |
+| Blocklist (`blocked-domains`) | 20 s | Same advertised window. Answers the most decisive question Anchor-trust-Assay asks, and has its own knob so a deployment can tighten it further. |
+| SEP-0042 asset list | 5 min | Lists are large, change rarely, and are fetched once per scan that configures them. No list advertises a freshness window, so this is a documented Anchor-trust-Assay choice rather than an operator's number. |
 | Horizon asset / account / trustline | **not cached** | See below. |
 | SEP-1 stellar.toml | not cached | The document a domain's own claim lives in; it is fetched once per scan either way. |
 
@@ -81,7 +81,7 @@ stay current**, in two places:
    limitations it is advised to consider response caching or group queries on
    the caller side in case of heavy API utilization."
    (https://stellar.expert/openapi, retrieved 2026-09-27.)
-2. Both endpoints Assay reads answer every request with a concrete number:
+2. Both endpoints Anchor-trust-Assay reads answer every request with a concrete number:
 
    ```
    cache-control: max-age=20
@@ -108,8 +108,8 @@ raise nor lower severity, and a stale copy cannot misstate a capability the way
 a stale flag read would. That is what makes a five-minute window defensible
 where the ledger's is zero.
 
-Five minutes is **Assay's documented choice, not a number a list advertises**:
-no SEP-0042 list Assay consumes publishes a `Cache-Control` lifetime, so there
+Five minutes is **Anchor-trust-Assay's documented choice, not a number a list advertises**:
+no SEP-0042 list Anchor-trust-Assay consumes publishes a `Cache-Control` lifetime, so there
 is no operator statement to defer to. It is short enough that an asset added to
 a provider's list shows up while a deployment is still working, and long enough
 that `serve` scanning a handful of assets per minute does not re-download the
@@ -161,10 +161,10 @@ The cache is per Scanner (per process), keyed by request URL. It is on by
 default with the TTLs above, and every scanning command accepts:
 
 ```sh
-assay scan -no-cache CODE-ISSUER                     # re-fetch everything
-assay scan -cache-blocklist-ttl 5s CODE-ISSUER       # stricter safety window
-assay scan -cache-directory-ttl 0 CODE-ISSUER        # disable one source only
-assay attestation -no-cache CODE-ISSUER              # freshest possible inputs
+Anchor-trust-Assay scan -no-cache CODE-ISSUER                     # re-fetch everything
+Anchor-trust-Assay scan -cache-blocklist-ttl 5s CODE-ISSUER       # stricter safety window
+Anchor-trust-Assay scan -cache-directory-ttl 0 CODE-ISSUER        # disable one source only
+Anchor-trust-Assay attestation -no-cache CODE-ISSUER              # freshest possible inputs
 ```
 
 Programmatically, `scan.Options` carries the same knobs, and a single lookup can

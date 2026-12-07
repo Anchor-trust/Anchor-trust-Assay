@@ -7,15 +7,15 @@ changing the attestations already stored.
 
 ## Two-step transfer
 
-[PR #497](https://github.com/use-assay/Assay/pull/497) added admin getters,
+[PR #497](https://github.com/Anchor-trust/Anchor-trust-Assay/pull/497) added admin getters,
 transfer TTL behavior, and the admin-rotation threat model. The intended
 sequence is proposal by the current admin, then acceptance by the proposed
 admin; neither a typo nor an unowned address takes control in one call.
 
-[PR #501](https://github.com/use-assay/Assay/pull/501) added
+[PR #501](https://github.com/Anchor-trust/Anchor-trust-Assay/pull/501) added
 `cancel_admin_transfer`, so the current admin can withdraw a pending proposal.
-[PR #502](https://github.com/use-assay/Assay/pull/502) made proposal and
-acceptance visible in registry events, and [PR #519](https://github.com/use-assay/Assay/pull/519)
+[PR #502](https://github.com/Anchor-trust/Anchor-trust-Assay/pull/502) made proposal and
+acceptance visible in registry events, and [PR #519](https://github.com/Anchor-trust/Anchor-trust-Assay/pull/519)
 completed the entrypoint test matrix.
 
 The handover changes only the writer role. Existing safety records remain

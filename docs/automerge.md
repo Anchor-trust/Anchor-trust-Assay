@@ -27,4 +27,4 @@ own: if every required check and the malware scan are green it attempts the
 merge, and if the ruleset refuses, it comments with GitHub's reason.
 
 The scenarios the bot is tested against are in `.github/scripts/automerge.test.js`
-(`GITHUB_REPOSITORY=use-assay/Assay node .github/scripts/automerge.test.js`).
+(`GITHUB_REPOSITORY=Anchor-trust/Anchor-trust-Assay node .github/scripts/automerge.test.js`).

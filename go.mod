@@ -1,4 +1,4 @@
-module github.com/use-assay/assay
+module github.com/Anchor-trust/Anchor-trust-Assay
 
 go 1.26.11
 

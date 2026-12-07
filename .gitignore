@@ -1,5 +1,5 @@
 # Built binaries (anchored to repo root, by name)
-/assay
+/Anchor-trust-Assay
 /assayd
 
 # Build and coverage output

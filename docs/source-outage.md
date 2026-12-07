@@ -1,6 +1,6 @@
 # Source-outage runbook
 
-Use this guide when a scan reports an upstream source failure. Assay treats
+Use this guide when a scan reports an upstream source failure. Anchor-trust-Assay treats
 ledger facts and consumed third-party signals differently; do not interpret
 either kind of outage as evidence about the asset itself.
 
@@ -28,18 +28,18 @@ and policy rules.
 
 There is no guaranteed recovery time. A rate limit may clear when the
 provider's limit window passes; a DNS or other connectivity failure lasts until
-the provider or the affected network configuration recovers. Assay does not
+the provider or the affected network configuration recovers. Anchor-trust-Assay does not
 retry these requests automatically.
 
 - **StellarExpert unavailable:** record the timestamp and source error, check
   provider availability and the deployment's outbound connectivity, and pause
   a rate-limited bulk sweep. Keep the check enabled. Once the source is
   reachable, run a fresh scan and confirm it is no longer undetermined before
-  following the [re-attestation runbook (#115)](https://github.com/use-assay/Assay/issues/115).
+  following the [re-attestation runbook (#115)](https://github.com/Anchor-trust/Anchor-trust-Assay/issues/115).
 - **Horizon unavailable:** record the failed request and timestamp, check
   Horizon availability and the deployment's DNS/network path, and restore
   connectivity. Once Horizon responds, run a fresh scan; only then proceed
-  with attestation under the [re-attestation runbook (#115)](https://github.com/use-assay/Assay/issues/115).
+  with attestation under the [re-attestation runbook (#115)](https://github.com/Anchor-trust/Anchor-trust-Assay/issues/115).
 
 **Do not disable or suppress a check to get a report or attestation through.**
 That is check suppression, not outage recovery: it hides missing evidence and

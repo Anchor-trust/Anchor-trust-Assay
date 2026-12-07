@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # One manual attestation run, as `make attest` drives it, and its run record.
 #
-# Derives the attest() arguments with `assay attestation -raw`, derives the
+# Derives the attest() arguments with `Anchor-trust-Assay attestation -raw`, derives the
 # asset's SAC address for the registry's network, submits, and writes the
 # machine-readable run record specified in docs/attestation-writer.md
 # ("The run record"). The record is written whatever happened: a run that was
@@ -10,7 +10,7 @@
 #   scripts/attest-run.sh --asset CODE-ISSUER [--record PATH]
 #
 # Environment (the Makefile sets these):
-#   ASSAY_BIN    the assay binary            (default ./assay)
+#   ASSAY_BIN    the Anchor-trust-Assay binary            (default Anchor-trust/Anchor-trust-Assay)
 #   STELLAR_BIN  the stellar CLI             (default stellar)
 #   NETWORK      registry network            (default testnet)
 #   CONTRACT_ID  registry contract ID        (required)
@@ -23,7 +23,7 @@
 
 set -uo pipefail
 
-ASSAY_BIN=${ASSAY_BIN:-./assay}
+ASSAY_BIN=${ASSAY_BIN:Anchor-trust/Anchor-trust-Assay}
 STELLAR_BIN=${STELLAR_BIN:-stellar}
 NETWORK=${NETWORK:-testnet}
 CONTRACT_ID=${CONTRACT_ID:-}

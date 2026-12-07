@@ -7,10 +7,10 @@ import (
 	"strings"
 	"time"
 
-	"github.com/use-assay/assay/internal/history"
-	"github.com/use-assay/assay/internal/mechanics"
-	"github.com/use-assay/assay/internal/scan"
-	"github.com/use-assay/assay/internal/temporal"
+	"github.com/Anchor-trust/Anchor-trust-Assay/internal/history"
+	"github.com/Anchor-trust/Anchor-trust-Assay/internal/mechanics"
+	"github.com/Anchor-trust/Anchor-trust-Assay/internal/scan"
+	"github.com/Anchor-trust/Anchor-trust-Assay/internal/temporal"
 )
 
 // History pagination bounds. A history page is bounded because the retained
@@ -71,7 +71,7 @@ type historyResponse struct {
 	NextBefore *time.Time `json:"next_before,omitempty"`
 
 	// LatestAt and LatestAgeSecs carry the freshness of the most recent
-	// observation so a consumer can apply its own staleness policy. Assay does
+	// observation so a consumer can apply its own staleness policy. Anchor-trust-Assay does
 	// not declare a history stale: the tolerance belongs to the consumer, the
 	// same way max_age_secs does on-chain.
 	LatestAt      *time.Time `json:"latest_at,omitempty"`

@@ -1,6 +1,6 @@
 # Threat model
 
-What Assay claims, who can make those claims wrong, and which of those the
+What Anchor-trust-Assay claims, who can make those claims wrong, and which of those the
 project defends against, accepts as a risk, or puts out of scope on purpose.
 
 This file exists because several design decisions — one admin key, capability-only
@@ -17,7 +17,7 @@ yet, it says so.
 
 ## The one thing that must not go wrong
 
-Assay's output is a claim about whether someone's money can be taken. A claim
+Anchor-trust-Assay's output is a claim about whether someone's money can be taken. A claim
 that is **too permissive** — an asset admitted that a consumer should have
 refused — is the only failure that puts funds at risk. A claim that is **too
 severe** refuses a good asset: bad, but it fails closed, and the holder keeps
@@ -58,7 +58,7 @@ why the read is fail-closed.
 
 ## Actors
 
-| Actor | What they control | What they can do to Assay |
+| Actor | What they control | What they can do to Anchor-trust-Assay |
 | --- | --- | --- |
 | **Asset issuer** | The authorization flags on their own account, their `home_domain`, the `stellar.toml` at that domain | Change the facts an attestation describes after it is written; publish a `home_domain` pointing anywhere; put hostile strings in `stellar.toml` and directory fields |
 | **Attester key holder** | The admin key, and therefore every write | Attest anything for any asset, overwrite, revoke, stop writing, or transfer the admin role via `transfer_admin`. A compromise is indistinguishable from honest use on-chain |
@@ -66,7 +66,7 @@ why the read is fail-closed.
 | **Domain operator** | Whatever the issuer's `home_domain` resolves to — **including one an attacker controls** | Serve a hostile or oversized `stellar.toml`; stall a fetch; lie about which asset it issues |
 | **Consuming contract** (the gate) | Its own call: which SAC address, which threshold or mask, which `max_age_secs` | Read the wrong asset, pass the wrong policy, or mishandle `None` |
 | **Network observer / indexer** | Nothing. Read-only over public ledger state and events | Nothing. No confidentiality is claimed, and none is needed: an attestation is a public claim |
-| **Assay maintainers / CI** | Which code runs at build time | Ship a scanner that reports what it should not. Covered by review, not by the contract |
+| **Anchor-trust-Assay maintainers / CI** | Which code runs at build time | Ship a scanner that reports what it should not. Covered by review, not by the contract |
 
 ## Attack classes
 
@@ -114,7 +114,7 @@ and is documented as such.
 
 Residual risk: a consumer that passes `0`, or a window far longer than the
 measured flag-change rate, has no protection. That is a documented misuse, not
-an outage Assay can fix.
+an outage Anchor-trust-Assay can fix.
 
 #### 3. Fabricated or replayed attestation
 
@@ -208,8 +208,8 @@ never as complete. See
 
 The scanner version is bound too. Every report `scan.Scanner` produces is
 written under `assay-evidence-v4`, whose `scanner` line names the module version
-that produced it ([#40](https://github.com/use-assay/Assay/issues/40),
-[#271](https://github.com/use-assay/Assay/issues/271)), so the same evidence
+that produced it ([#40](https://github.com/Anchor-trust/Anchor-trust-Assay/issues/40),
+[#271](https://github.com/Anchor-trust/Anchor-trust-Assay/issues/271)), so the same evidence
 classified by a different release hashes differently and a verifier can refuse
 versions below a minimum (`attest.VerifyVersion`). Until #271 nothing set the
 binding outside tests, so no real scan carried it. The ten attestations on chain
@@ -266,12 +266,12 @@ directory entry as "not listed" **only** when the source actually answered.
 
 **Verdict: partially defended; accuracy is out of scope.**
 
-Assay consumes StellarExpert's directory and blocklist and does not re-derive or
+Anchor-trust-Assay consumes StellarExpert's directory and blocklist and does not re-derive or
 second-guess them, so a wrong listing produces a wrong severity. Attribution is
 the control: the claim is rendered as StellarExpert's, with its URL and
-retrieval time, never as an Assay conclusion — and a consumer can see that the
+retrieval time, never as an Anchor-trust-Assay conclusion — and a consumer can see that the
 escalation came from a consumed source rather than from the ledger. The failure
-direction is asymmetric in Assay's favour: an erroneous listing escalates (a
+direction is asymmetric in Anchor-trust-Assay's favour: an erroneous listing escalates (a
 refusal), and an erroneous *absence* moves nothing, because absence of bad
 reputation is never evidence of good. Report data errors upstream; see
 [SECURITY.md](../SECURITY.md).
@@ -341,7 +341,7 @@ takeover causes a permanent loss of contract control:
   contract calls.
 - Once admin-transfer events exist, indexers and monitoring can detect
   `transfer_admin` invocations. In the interim, consumers and drift tooling can
-  read `admin()` and `pending_admin()` ([#321](https://github.com/use-assay/Assay/issues/321))
+  read `admin()` and `pending_admin()` ([#321](https://github.com/Anchor-trust/Anchor-trust-Assay/issues/321))
   to detect unauthorized changes.
 
 **Response procedure:** As documented in [attester-key.md](attester-key.md#response-to-compromise),
@@ -355,15 +355,15 @@ handshake rotation is for healthy keys, not for active compromise.
 
 | Attack | Why it is out of scope |
 | --- | --- |
-| A `clear` asset is a scam, worthless, or an impersonation | Severity measures **issuer power over holders**, not fraud in general. An asset with no authorization flags genuinely gives its issuer no special power, and Assay says so. See [severity-model.md](severity-model.md#what-severity-does-not-tell-you) |
+| A `clear` asset is a scam, worthless, or an impersonation | Severity measures **issuer power over holders**, not fraud in general. An asset with no authorization flags genuinely gives its issuer no special power, and Anchor-trust-Assay says so. See [severity-model.md](severity-model.md#what-severity-does-not-tell-you) |
 | Exposure of an *existing* holder's trustline | Attestations describe a prospective holder: what happens if you open a trustline now. Clawback enabled later does not reach trustlines that already exist (CAP-0035) |
 | The scanner host or the attester key being compromised | If the machine running the scanner is owned, everything downstream of it is attacker-controlled: the binary, the key and the output. Defending that is OS and key-management work, not scanner work; the on-chain consequence is attack class 1 |
 | Consumer-side mishandling: wrong SAC, wrong `max_age_secs`, misusing `None` | The contract's shape makes the safe answer the default — unattested is `None`, every non-happy path returns `false`, a wrong address is unattested rather than someone else's attestation. A consumer that unwraps `None` into a default, or resolves a SAC other than the asset it intends, has left the model; [integrating.md](integrating.md) is the guidance |
-| Stellar consensus, Horizon correctness, ledger reversion | Assay reads the ledger; it does not secure it. A reorg or a false Horizon answer is upstream of every claim here |
+| Stellar consensus, Horizon correctness, ledger reversion | Anchor-trust-Assay reads the ledger; it does not secure it. A reorg or a false Horizon answer is upstream of every claim here |
 | Testnet resets | Testnet is periodically reset and removes all state. Recorded in [deployment.md](deployment.md) |
 | MEV, front-running, or order flow around a gated action | The gate answers "is this asset safe to hold"; it says nothing about the terms of the trade that follows |
 | Reputation data accuracy | Consumed and attributed, not curated. Report it upstream |
-| Denial of service against Assay's own HTTP API | Pre-1.0 and not deployed as a service; [public-instance.md](public-instance.md) records the decision not to host one. Missing timeouts or unbounded reads in the fetch layer *are* in scope ([SECURITY.md](../SECURITY.md)). Hosting a public instance would move API DoS in scope |
+| Denial of service against Anchor-trust-Assay's own HTTP API | Pre-1.0 and not deployed as a service; [public-instance.md](public-instance.md) records the decision not to host one. Missing timeouts or unbounded reads in the fetch layer *are* in scope ([SECURITY.md](../SECURITY.md)). Hosting a public instance would move API DoS in scope |
 
 ## Trust assumptions a reader should check
 
@@ -373,8 +373,8 @@ handshake rotation is for healthy keys, not for active compromise.
    error, not the registry's.
 2. The consumer picks a `max_age_secs` it would accept, not `0` by default.
 3. The attester key is honest, or its lies are detected by re-scanning.
-4. The scanner's own sources are correct to the extent Assay relies on them —
-   and where they are not, the claim is attributed to them rather than to Assay.
+4. The scanner's own sources are correct to the extent Anchor-trust-Assay relies on them —
+   and where they are not, the claim is attributed to them rather than to Anchor-trust-Assay.
 5. The attested set is curated deliberately. Attesting by crawling would be
    coverage theatre, and coverage is not a safety property
    ([attestation-writer.md](attestation-writer.md#4-which-assets-and-who-pays)).

@@ -1,4 +1,4 @@
-# Keep the build context to what `go build ./cmd/assay` needs.
+# Keep the build context to what `go build ./Anchor-trust/Anchor-trust-Assay` needs.
 .git
 .github
 .devcontainer
@@ -8,6 +8,6 @@ coverage.out
 coverage.html
 coverage.log
 go-test.log
-assay
+Anchor-trust-Assay
 Dockerfile
 .dockerignore

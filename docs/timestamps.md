@@ -1,11 +1,11 @@
 # Observation Timestamp Semantics
 
-Assay evaluates and stores temporal facts about Stellar assets. Every downstream
+Anchor-trust-Assay evaluates and stores temporal facts about Stellar assets. Every downstream
 temporal capability — on-chain freshness gating, off-chain cache TTLs, historical
 observation tracking, and transition detection — depends on an unambiguous answer
 to the question: **as of when is this fact true?**
 
-Three distinct time values exist in Assay. None is interchangeable with another,
+Three distinct time values exist in Anchor-trust-Assay. None is interchangeable with another,
 and each serves a specific layer of the system.
 
 | Time Value | Struct & Field | Clock Source | Precision | Authority | Scope |
@@ -23,7 +23,7 @@ and each serves a specific layer of the system.
 **What it means:** When a specific external source answered an inquiry about an
 asset (or when that inquiry failed).
 
-Every signal consumed by Assay originates from an upstream source:
+Every signal consumed by Anchor-trust-Assay originates from an upstream source:
 - Horizon `/assets` (`Subject.StatFetchedAt`)
 - Horizon `/accounts` for issuer flags (`Subject.IssuerFetchedAt`)
 - SEP-0001 `stellar.toml` (`Subject.Toml.FetchedAt`)
@@ -131,11 +131,11 @@ The comparison is strictly between the current ledger timestamp and
 
 ## 3. Representation of Absent Retrieval Times
 
-Assay follows a strict fail-closed discipline: **"we could not check" and "clean"
+Anchor-trust-Assay follows a strict fail-closed discipline: **"we could not check" and "clean"
 must never render the same.**
 
 If a third-party source is unreachable, down, or returns an error, there is no
-successful observation. Assay handles this absence explicitly:
+successful observation. Anchor-trust-Assay handles this absence explicitly:
 
 1. **Never Represented as Zero:** An absent retrieval time is **never** represented
    as `time.Time{}` (the Go zero value), `0`, or Unix epoch `1970-01-01T00:00:00Z`.
@@ -177,7 +177,7 @@ comparison and are ignored.
 
 This is a warning, not a correction or a new time source. `ScannedAt`,
 `RetrievedAt`, and every other observation timestamp continue to use their
-existing local-clock semantics; Assay never replaces or adjusts them using an
+existing local-clock semantics; Anchor-trust-Assay never replaces or adjusts them using an
 upstream clock. The diagnostics are report metadata and are excluded from
 `evidence_hash`, so detecting a skew does not rewrite an attestation claim.
 
@@ -194,7 +194,7 @@ If fetch timestamps were included in the canonical preimage:
   be able to reproduce the on-chain hash.
 
 By hashing only the canonical claims and storing `attested_at` separately on the
-ledger, Assay achieves both properties:
+ledger, Anchor-trust-Assay achieves both properties:
 1. **Reproducibility:** A verifier can re-scan and prove that the stored
    `evidence_hash` matches the current claims byte-for-byte.
 2. **Freshness:** A consumer gate enforces maximum tolerable age using
@@ -246,14 +246,14 @@ by the duration of the write lag.
    - **Auditability via `evidence_hash`:** The off-chain report already contains
      exact whole-second UTC `ScannedAt` and per-source `RetrievedAt` timestamps.
      Anyone can verify the attestation and inspect the lag between `ScannedAt` and
-     `attested_at` via `assay verify` or off-chain indexers.
+     `attested_at` via `Anchor-trust-Assay verify` or off-chain indexers.
    - **Operational Bound:** Mitigate write lag operationally: the attestation
      pipeline runs scans and submits transactions immediately rather than holding
      stale observations in deep queues.
 
 ### Decision
 
-**Assay declines adding `observed_at` to the on-chain `Safety` struct and documents
+**Anchor-trust-Assay declines adding `observed_at` to the on-chain `Safety` struct and documents
 the gap.**
 
 **Rationale:**

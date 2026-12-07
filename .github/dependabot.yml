@@ -4,7 +4,7 @@
 # ecosystems this repository actually uses -- Go modules, Cargo (the Soroban
 # contract), and GitHub Actions -- on a weekly cadence.
 #
-# Why weekly: Assay has one direct Go dependency and a small Cargo tree, so
+# Why weekly: Anchor-trust-Assay has one direct Go dependency and a small Cargo tree, so
 # daily PRs would be noise against a tree that changes slowly. Weekly batches
 # the review work without letting anything drift for months.
 #

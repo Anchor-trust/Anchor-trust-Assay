@@ -10,8 +10,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/use-assay/assay/internal/api"
-	"github.com/use-assay/assay/internal/history"
+	"github.com/Anchor-trust/Anchor-trust-Assay/internal/api"
+	"github.com/Anchor-trust/Anchor-trust-Assay/internal/history"
 )
 
 // TestUIContentSecurityPolicy verifies issue #584: the embedded UI is served

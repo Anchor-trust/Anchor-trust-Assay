@@ -9,8 +9,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/use-assay/assay/internal/api"
-	"github.com/use-assay/assay/internal/stellarexpert"
+	"github.com/Anchor-trust/Anchor-trust-Assay/internal/api"
+	"github.com/Anchor-trust/Anchor-trust-Assay/internal/stellarexpert"
 )
 
 // Issuer-controlled strings reach the logs: an issuer's home_domain and its
@@ -192,7 +192,7 @@ func TestIssuerStringsCannotForgeJSONLogRecords(t *testing.T) {
 }
 
 // TestIssuerStringsCannotForgeTextLogRecords: the same property for the text
-// handler, which is what `assay serve` logs with. Text records are one per
+// handler, which is what `Anchor-trust-Assay serve` logs with. Text records are one per
 // line with quoted values, so the check is the line count and that exactly
 // one line starts a scan outcome record.
 func TestIssuerStringsCannotForgeTextLogRecords(t *testing.T) {

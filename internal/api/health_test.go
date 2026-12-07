@@ -14,8 +14,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/use-assay/assay/internal/api"
-	"github.com/use-assay/assay/internal/registry"
+	"github.com/Anchor-trust/Anchor-trust-Assay/internal/api"
+	"github.com/Anchor-trust/Anchor-trust-Assay/internal/registry"
 )
 
 // newProbeServer returns a Server whose scanner is wired to the given stub

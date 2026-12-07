@@ -9,8 +9,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/use-assay/assay/internal/api"
-	"github.com/use-assay/assay/internal/mechanics"
+	"github.com/Anchor-trust/Anchor-trust-Assay/internal/api"
+	"github.com/Anchor-trust/Anchor-trust-Assay/internal/mechanics"
 )
 
 func newTestServer() http.Handler {

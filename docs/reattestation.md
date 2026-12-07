@@ -39,7 +39,7 @@ make read   ASSET=AQUA-GBNZILSTVQZ4R7IKQDGHYGY2QXL5QOFJYQMXPKWRRM5PAV7Y4M67AQUA
 
 `make reattest` is a loop over the same single-asset runner `make attest` uses
 ([attestation-writer.md](attestation-writer.md#the-run-record)). Every number
-submitted still comes from a live `assay attestation` scan; nothing in the loop
+submitted still comes from a live `Anchor-trust-Assay attestation` scan; nothing in the loop
 can supply a value by hand. One run record per asset is written under
 `attest-runs/`, whatever the outcome.
 

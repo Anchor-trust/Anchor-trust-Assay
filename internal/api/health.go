@@ -9,10 +9,10 @@ import (
 	"sync"
 	"time"
 
-	"github.com/use-assay/assay/internal/registry"
+	"github.com/Anchor-trust/Anchor-trust-Assay/internal/registry"
 )
 
-// Everything in this file answers one question — "can Assay do its job right
+// Everything in this file answers one question — "can Anchor-trust-Assay do its job right
 // now?" — and reports it per upstream rather than as one number.
 //
 // /healthz stays a static liveness endpoint: the process is up. /readyz is the
@@ -24,7 +24,7 @@ import (
 // docs/transitions.md uses for observations, applied to the server itself.
 const (
 	// readyStateReady means every checkable upstream answered within its
-	// probe budget. Assay can classify assets.
+	// probe budget. Anchor-trust-Assay can classify assets.
 	readyStateReady = "ready"
 	// readyStateDegraded means at least one consumed upstream is unreachable.
 	// Scans still serve, and each source's status is reported so the consumer
@@ -373,7 +373,7 @@ type UpstreamStatus struct {
 //
 //   - valid state — all checkable upstreams reachable: ready.
 //   - unavailable state — a consumed source unreachable: degraded, reported
-//     per source; Assay still serves scans, which will be undetermined on the
+//     per source; Anchor-trust-Assay still serves scans, which will be undetermined on the
 //     reputation axis.
 //   - invalid state — Horizon unreachable: unavailable, a materially
 //     different state, because scans cannot succeed at all.

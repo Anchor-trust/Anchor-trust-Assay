@@ -1,7 +1,7 @@
-# Contributing to Assay
+# Contributing to Anchor-trust-Assay
 
 By participating you agree to the [Code of Conduct](CODE_OF_CONDUCT.md). If you
-have found a way to make Assay under-report risk, that is a security issue —
+have found a way to make Anchor-trust-Assay under-report risk, that is a security issue —
 see [SECURITY.md](SECURITY.md) and report it privately rather than opening an
 issue.
 
@@ -11,7 +11,7 @@ fifteen minutes. This page is the full reference.
 
 ## Ground rules
 
-Assay makes claims about whether someone's money can be taken. Two rules
+Anchor-trust-Assay makes claims about whether someone's money can be taken. Two rules
 follow from that, and they are not negotiable:
 
 **Never display a value you did not fetch.** No placeholder balances, no
@@ -19,7 +19,7 @@ example ratings, no "typical" flag sets. If a source is unreachable, the
 output says the source is unreachable.
 
 **Never re-derive a consumed signal.** StellarExpert's directory, ratings,
-and blocklist are inputs. Assay attributes them to their source and passes
+and blocklist are inputs. Anchor-trust-Assay attributes them to their source and passes
 them through. If you find yourself writing a scam heuristic over domain
 names, stop — that layer already exists and is better maintained than
 anything we would write.
@@ -50,7 +50,7 @@ that must not be over-flagged.
 
 ## Debugging a verdict
 
-If Assay reports something unexpected for an asset, see [docs/debugging-a-verdict.md](docs/debugging-a-verdict.md) for a step-by-step workflow to trace the verdict to its cause and determine whether the discrepancy is in the live source ("the source says so") or in Assay's code.
+If Anchor-trust-Assay reports something unexpected for an asset, see [docs/debugging-a-verdict.md](docs/debugging-a-verdict.md) for a step-by-step workflow to trace the verdict to its cause and determine whether the discrepancy is in the live source ("the source says so") or in Anchor-trust-Assay's code.
 
 ## Adding a check
 
@@ -128,7 +128,7 @@ running below the floor fails rather than quietly downloading a newer Go.
 The floor is **1.26.10** because Go 1.25 is end-of-life and `govulncheck`
 reports reachable standard-library vulnerabilities in `net/http` (GO-2026-6617
 and GO-2026-6613 among them) and in `crypto/x509` (GO-2026-6809, fixed in
-1.26.10). These are on paths Assay uses to fetch attacker-controlled
+1.26.10). These are on paths Anchor-trust-Assay uses to fetch attacker-controlled
 `stellar.toml` documents and to verify TLS certificates. The floor was raised
 from `1.22` to `1.25.13` on 2026-10-06, from `1.25.13` to `1.26.9` on
 2026-10-16, and from `1.26.9` to `1.26.10` on 2026-10-21, each time as a
@@ -211,7 +211,7 @@ before suspecting a source change — and note that a mismatch is only evidence
 once the compiler is pinned, since an unpinned one changes the hash on its
 own.
 
-`make attest` derives every value from a live scan via `assay attestation`.
+`make attest` derives every value from a live scan via `Anchor-trust-Assay attestation`.
 Never hand-write a severity, a bitset, or an evidence hash into a transaction —
 see [docs/deployment.md](docs/deployment.md).
 
@@ -252,7 +252,7 @@ gh run download <run-id> -n coverage-profile && go tool cover -html=coverage.out
 
 Coverage is **reported, not gated**. There is no threshold, so a drop does not
 fail CI. Adopting one is a separate decision
-([#130](https://github.com/use-assay/Assay/issues/130)), and so is adding a
+([#130](https://github.com/Anchor-trust/Anchor-trust-Assay/issues/130)), and so is adding a
 hosted coverage service. The report is computed in the workflow from `go test`
 output and nothing is sent anywhere else.
 
@@ -303,12 +303,12 @@ to do when a source errors at capture time.
 
 `.github/workflows/reproducibility.yml` recomputes the `evidence_hash` for
 the ten attested assets by scanning them live, renders each report under the
-preimage version the table records for it (`assay attestation -raw
+preimage version the table records for it (`Anchor-trust-Assay attestation -raw
 -preimage-version vN CODE-ISSUER`), and diffs the result against the table in
 `docs/deployment.md`. Comparing like with like is what keeps an encoding
 change from reading as an evidence change (#275). The logic lives in
 `scripts/reproducibility.sh` so it can be run locally exactly as CI runs it.
-It is the regression test for [#24](https://github.com/use-assay/Assay/issues/24):
+It is the regression test for [#24](https://github.com/Anchor-trust/Anchor-trust-Assay/issues/24):
 three of the ten on-chain hashes embed host-specific transport error text,
 so until #24 is fixed the job is expected to report mismatches from any
 machine whose DNS resolver differs from the attester's.
@@ -354,13 +354,13 @@ Semantics, matching the script's exit codes:
 
 The comparison itself — including which version the script asks the binary
 for and every outcome above — is pinned offline by
-`make test-reproducibility`, which drives the script with a stubbed assay
+`make test-reproducibility`, which drives the script with a stubbed Anchor-trust-Assay
 binary and fixture tables. No network needed.
 
 Run it locally before relying on a scheduled result:
 
 ```sh
-go build -o assay ./cmd/assay
+go build -o Anchor-trust-Assay ./Anchor-trust/Anchor-trust-Assay
 ./scripts/reproducibility.sh
 ```
 
@@ -381,7 +381,7 @@ only where it fetches from.
 `make build-release` builds the scanner as a function of the source alone:
 
 ```sh
-CGO_ENABLED=0 go build -trimpath -buildvcs=false -o assay ./cmd/assay
+CGO_ENABLED=0 go build -trimpath -buildvcs=false -o Anchor-trust-Assay ./Anchor-trust/Anchor-trust-Assay
 ```
 
 Each flag removes one input that varies between machines. `-trimpath` writes
@@ -412,7 +412,7 @@ refuses anything surprising rather than guessing:
 1. Cut an **annotated** tag on a commit that is on `main`:
 
    ```sh
-   git tag -a vX.Y.Z -m 'assay vX.Y.Z' \
+   git tag -a vX.Y.Z -m 'Anchor-trust-Assay vX.Y.Z' \
        -m 'Preimage: assay-evidence-vN' \
        -m 'ABI: unchanged (or: changed — which interface, and why)'
    git push origin vX.Y.Z
@@ -429,7 +429,7 @@ refuses anything surprising rather than guessing:
 2. The workflow builds the artifact with
 
    ```sh
-   go install -trimpath github.com/use-assay/assay/cmd/assay@vX.Y.Z
+   go install -trimpath github.com/Anchor-trust/Anchor-trust-Assay/Anchor-trust/Anchor-trust-Assay@vX.Y.Z
    ```
 
    This is the only build that stamps the tag as the module version — a plain
@@ -437,7 +437,7 @@ refuses anything surprising rather than guessing:
    publication with the check from issue #278:
 
    ```sh
-   go version -m ./assay | grep mod
+   go version -m Anchor-trust/Anchor-trust-Assay | grep mod
    ```
 
 3. That stamp is also the scanner identity. `internal/version.Version` is read
@@ -458,7 +458,7 @@ to tell.
 
 The three scheduled workflows — Reproducibility, Security, and Deployment
 drift — report their outcome through a tracking issue instead of ending red
-into the void ([#277](https://github.com/use-assay/Assay/issues/277)). One
+into the void ([#277](https://github.com/Anchor-trust/Anchor-trust-Assay/issues/277)). One
 issue per workflow, titled `Scheduled workflow failure: <workflow>` and
 labelled `scheduled-failure`: a failure opens it, or comments on it, with the
 failing step's log and a link to the run; an **inconclusive** run (exit 2,

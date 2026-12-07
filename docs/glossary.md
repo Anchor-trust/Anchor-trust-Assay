@@ -32,12 +32,12 @@ names exactly one state. Where two axes reuse a word — and one does (`unknown`
 
 ### SAFE
 
-**Not a state Assay produces.** There is no `safe` severity, no `safe` field,
+**Not a state Anchor-trust-Assay produces.** There is no `safe` severity, no `safe` field,
 and no `safe` on-chain value. A consumer's `is_safe(asset, max_severity,
 max_age_secs) == true` is a *gate's verdict*, computed from four facts: an
 attestation exists, it is fresh enough for that caller, its severity is at or
 below the caller's ceiling, and its bitset clears the caller's forbidden mask.
-The verdict belongs to the consumer's policy, not to Assay.
+The verdict belongs to the consumer's policy, not to Anchor-trust-Assay.
 
 **Most confused with:** `clear`. A `clear` asset means the *issuer* holds no
 special power over the holder's balance. It does not mean the asset is genuine,
@@ -52,10 +52,10 @@ over holders" ([severity model](severity-model.md#what-severity-does-not-tell-yo
 
 ### UNSAFE
 
-**Not a state Assay produces either.** The nearest states are `high` (the
+**Not a state Anchor-trust-Assay produces either.** The nearest states are `high` (the
 issuer can confiscate) and `critical` (a curated source affirmatively identified
 the issuer or its domain as malicious). Neither is a prediction that the issuer
-*will* act, and a `clear` asset can still be unsafe through a mechanism Assay
+*will* act, and a `clear` asset can still be unsafe through a mechanism Anchor-trust-Assay
 does not scan.
 
 **Most confused with:** `critical`. `critical` means a curator made an adverse
@@ -69,7 +69,7 @@ capability bits cannot see a reputation escalation, and a severity ceiling
 cannot see which power is held
 ([integrating](integrating.md#2-decide-what-you-are-refusing)). The example gate
 that shipped without the ceiling admitted a known scam on testnet; that is
-[#26](https://github.com/use-assay/Assay/issues/26).
+[#26](https://github.com/Anchor-trust/Anchor-trust-Assay/issues/26).
 
 ### UNKNOWN
 
@@ -112,7 +112,7 @@ render the same.
 absence of an escalation. `attest.FromReport` refuses it outright
 (`ErrUndetermined`), because `get_safety` has nowhere to carry the caveat; the
 resulting absence on-chain is `None`, and every gate fails closed on it. This
-collapse was fixed in [#23](https://github.com/use-assay/Assay/issues/23).
+collapse was fixed in [#23](https://github.com/Anchor-trust/Anchor-trust-Assay/issues/23).
 The related case where the flags themselves were never read is
 [not evaluated](#not-evaluated), refused with the distinct `ErrUnevaluated`.
 
@@ -155,7 +155,7 @@ The values are ABI: do not renumber them.
   refuses it (`ErrUnevaluated`) and the contract's range check would reject it as
   `InvalidSeverity`; value 5 exists only so an unread flag cannot serialize as
   the safest value in the table. This collapse was fixed in
-  [#32](https://github.com/use-assay/Assay/issues/32), the dependency of the
+  [#32](https://github.com/Anchor-trust/Anchor-trust-Assay/issues/32), the dependency of the
   issue that produced this page.
 
 ### Worked examples — one asset per level
@@ -219,7 +219,7 @@ reason, on their own inputs.
 **`stale` and `unknown` are different failures.** A stale report was complete
 when made and is now old; an unknown report never completed. An unknown report
 can never become stale: staleness applies only to verdicts that were complete.
-This distinction is [#57](https://github.com/use-assay/Assay/issues/57). A
+This distinction is [#57](https://github.com/Anchor-trust/Anchor-trust-Assay/issues/57). A
 stale report cannot be attested (`ErrStale`), so an expired verdict cannot be
 written as fresh. On-chain the example gate returns `AttestationStale` (error
 code 2) for the same condition, distinct from `NotAttested` (error code 1).
@@ -237,7 +237,7 @@ nil`. **Means:** no question was asked, so no answer exists, including the
 answer "no powers". **Consumer action:** there is nothing to attest
 (`ErrUnevaluated`); treat the capability axis as absent, not as `clear`.
 **Most confused with:** `clear`. Collapse fixed in
-[#32](https://github.com/use-assay/Assay/issues/32).
+[#32](https://github.com/Anchor-trust/Anchor-trust-Assay/issues/32).
 
 ### Not listed
 
@@ -249,7 +249,7 @@ action:** for reputation this is the normal case and is **not** a positive
 signal: absence from a scam list is not evidence of safety, and most legitimate
 assets and every unreported scam are absent. **Most confused with:**
 `undetermined` / could not check. Collapse fixed in
-[#23](https://github.com/use-assay/Assay/issues/23).
+[#23](https://github.com/Anchor-trust/Anchor-trust-Assay/issues/23).
 
 ### Could not check
 
@@ -260,7 +260,7 @@ assets and every unreported scam are absent. **Most confused with:**
 **Consumer action:** as for `undetermined` above — floor, not answer; not
 attestable. **Most confused with:** not listed, and `clear`. This is the
 Finding 1 collapse ([attestation run](attestation-run.md#finding-1)), tracked as
-[#23](https://github.com/use-assay/Assay/issues/23).
+[#23](https://github.com/Anchor-trust/Anchor-trust-Assay/issues/23).
 
 ## On-chain storage states
 
@@ -301,28 +301,28 @@ axis.
 
 ## Worked examples: the collapses that were fixed
 
-- **`clear` as "not evaluated" — [#32](https://github.com/use-assay/Assay/issues/32).**
+- **`clear` as "not evaluated" — [#32](https://github.com/Anchor-trust/Anchor-trust-Assay/issues/32).**
   There was no severity value meaning "never read", so an empty `Subject` read
   as `clear`, the safest value in the ABI. Fixed by the `unevaluated` sentinel
   (5) and `ErrUnevaluated`, which keep an unread flag out of the preimage and
   off-chain. See [severity model](severity-model.md#what-unevaluated-means).
-- **An outage as a clean result — [#23](https://github.com/use-assay/Assay/issues/23).**
+- **An outage as a clean result — [#23](https://github.com/Anchor-trust/Anchor-trust-Assay/issues/23).**
   A StellarExpert 429 was discarded, and `reputation` reported "that is the
   normal case" for an issuer it had never read. `DOGE` — a known scam that is
   `critical` solely by escalation — scanned `clear` and was writable on-chain.
   Fixed by recording the failure as attributed evidence, setting
   `undetermined`, naming the check on `undetermined_checks`, and refusing to
   attest. See [Finding 1](attestation-run.md#finding-1).
-- **Stale as current — [#57](https://github.com/use-assay/Assay/issues/57).**
+- **Stale as current — [#57](https://github.com/Anchor-trust/Anchor-trust-Assay/issues/57).**
   A verdict that was complete when made but had aged out was indistinguishable
   off-chain from a fresh one. Fixed by `Report.State` (`valid`/`unknown`/`stale`)
   and `Report.Stale`, with `ErrStale` blocking attestation. See
   [freshness](freshness.md#off-chain-freshness-and-report-state).
-- **A capability mask read as the whole verdict — [#26](https://github.com/use-assay/Assay/issues/26).**
+- **A capability mask read as the whole verdict — [#26](https://github.com/Anchor-trust/Anchor-trust-Assay/issues/26).**
   The example gate refused forbidden capability bits but never checked the
   severity ceiling, so `DOGE`, whose severity comes entirely from reputation and
   which sets no capability bit, was admitted on testnet. Fixed by checking both
-  axes. This is not a collapse of two Assay states but of two consumer
+  axes. This is not a collapse of two Anchor-trust-Assay states but of two consumer
   questions; it is included because it is the same error in a gate.
 
 ## Checking this glossary against the documents

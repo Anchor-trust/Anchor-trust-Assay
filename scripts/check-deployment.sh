@@ -496,7 +496,7 @@ def rpc(method, params):
     body = json.dumps({"jsonrpc": "2.0", "id": 1, "method": method, "params": params}).encode()
     request = urllib.request.Request(RPC, data=body, headers={
         "Content-Type": "application/json",
-        "User-Agent": "assay-check-deployment (+https://github.com/use-assay/Assay)",
+        "User-Agent": "assay-check-deployment (+https://github.com/Anchor-trust/Anchor-trust-Assay)",
     })
     with urllib.request.urlopen(request, timeout=TIMEOUT) as response:
         payload = json.loads(response.read().decode())

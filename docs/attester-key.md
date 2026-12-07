@@ -13,13 +13,13 @@ the public address and the operational procedure around it.
 
 Related work:
 
-- Admin rotation in the contract: [#89](https://github.com/use-assay/Assay/issues/89).
+- Admin rotation in the contract: [#89](https://github.com/Anchor-trust/Anchor-trust-Assay/issues/89).
   The registry **source** now implements `transfer_admin`/`accept_admin`, a
   two-step handshake with `cancel_admin_transfer` to withdraw a proposal; the
   **live testnet instance** predates them and cannot be upgraded, so on it
   redeploy is still the only rotation. See
   [Rotation](#rotation).
-- Threat model: [#30](https://github.com/use-assay/Assay/issues/30).
+- Threat model: [#30](https://github.com/Anchor-trust/Anchor-trust-Assay/issues/30).
   `docs/threat-model.md` does not exist yet. The attacker-capability
   statements below are kept consistent with the trust-boundary documentation
   that does exist: the single-admin threat model in
@@ -64,7 +64,7 @@ grep -rn 'assay-attester' docs/ Makefile
   deleted and no out-of-band copy was taken, the key is gone. This document
   does not claim a backup that has not been made.
 - **Who has access:** whoever controls the deployment machine controls the
-  key. Access is not shared, split, or logged by any Assay mechanism; it is
+  key. Access is not shared, split, or logged by any Anchor-trust-Assay mechanism; it is
   whatever operating-system and physical access control that machine has.
 - **What this means:** loss and compromise are both single events with
   registry-wide effect. The responses below assume exactly that.
@@ -315,7 +315,7 @@ redeploy-and-re-attest, as the sections above state.
 ## Signing ceremony for a multisig admin
 
 This is the procedure for [Scheme A](multi-attestor.md#scheme-a-the-admin-becomes-a-threshold-account)
-([#327](https://github.com/use-assay/Assay/issues/327)): the admin becomes a
+([#327](https://github.com/Anchor-trust/Anchor-trust-Assay/issues/327)): the admin becomes a
 native 2-of-3 Stellar account, so no single key can write. It needs no
 contract change. **Status: documented, not yet executed.** The testnet admin
 is still the single key above; creating the signers' keys, rotating the admin
@@ -342,11 +342,11 @@ account's signers and thresholds have been read back from Horizon.
 **Signing ceremony, per attestation.** The scheme cannot check that signers
 look; the ceremony is what makes them look.
 
-1. The coordinator runs `make attest`'s derivation (`assay attestation -raw
+1. The coordinator runs `make attest`'s derivation (`Anchor-trust-Assay attestation -raw
    ASSET`) and builds **one** unsigned transaction, then shares the
    transaction envelope and the derived severity, flags and evidence hash.
 2. **Each signer independently re-scans** the asset on their own machine with
-   `assay attestation -raw ASSET` and compares severity, flags and evidence
+   `Anchor-trust-Assay attestation -raw ASSET` and compares severity, flags and evidence
    hash with the transaction's arguments. A mismatch, or an undetermined scan,
    means **do not sign**; say why.
 3. A signer who agrees signs the envelope on their own machine and returns

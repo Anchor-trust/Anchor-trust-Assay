@@ -12,7 +12,7 @@ body:
 
 
         Label criteria are in
-        [docs/eval.md](https://github.com/use-assay/Assay/blob/main/docs/eval.md#dataset-labeling-and-refresh).
+        [docs/eval.md](https://github.com/Anchor-trust/Anchor-trust-Assay/blob/main/docs/eval.md#dataset-labeling-and-refresh).
 
   - type: input
     id: asset

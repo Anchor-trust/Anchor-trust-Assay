@@ -1,10 +1,10 @@
 # API versioning and compatibility
 
-`assay serve` exposes `GET /api/v1/scan`. Nothing stated what that `v1`
+`Anchor-trust-Assay serve` exposes `GET /api/v1/scan`. Nothing stated what that `v1`
 promised, so this page does: which changes are allowed inside a version, which
 force a new one, and how a version is retired.
 
-The same report is printed by `assay scan`, so the policy covers the payload as
+The same report is printed by `Anchor-trust-Assay scan`, so the policy covers the payload as
 well as the route. Two version numbers identify the surface, and they are
 independent:
 
@@ -16,7 +16,7 @@ independent:
 Both are needed because `/api/v1` is a URL namespace, not a payload contract. A
 CLI consumer never sees the route, so the report carries its own version. The
 field and its constant are added by
-[#44](https://github.com/use-assay/Assay/issues/44); this page states the rule
+[#44](https://github.com/Anchor-trust/Anchor-trust-Assay/issues/44); this page states the rule
 that field follows and that the routes follow.
 
 ## The rule
@@ -188,7 +188,7 @@ one will be recorded here with its dates.
   changes what an on-chain attestation commits to, and is governed by
   [contract-interface.md](contract-interface.md), not by this page.
 - **The OpenAPI document.** Pinning the response shape in a machine-readable
-  schema is [#21](https://github.com/use-assay/Assay/issues/21); that document
+  schema is [#21](https://github.com/Anchor-trust/Anchor-trust-Assay/issues/21); that document
   should link here for the policy rather than restate it.
 - **The on-chain ABI.** Severity values and mechanic bits are fixed by the
   contract, not by this page. "Do not renumber them" in

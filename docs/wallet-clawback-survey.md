@@ -3,7 +3,7 @@
 **Surveyed 2026-10-20.** What Freighter, LOBSTR, xBull, StellarX and Albedo
 show a user before adding a trustline to a clawback-enabled or revocable
 asset, and what data source each one uses. This is the off-chain half of the
-consumer comparison in [#153](https://github.com/use-assay/Assay/issues/153);
+consumer comparison in [#153](https://github.com/Anchor-trust/Anchor-trust-Assay/issues/153);
 on-chain consumers are compared in
 [multi-attestor.md](multi-attestor.md#why-153s-consumer-research-does-not-change-this).
 
@@ -163,17 +163,17 @@ lookup away, and a signer that never looks up the account never sees it.
    LOBSTR both layer Blockaid, a third-party heuristic, on top. No surveyed
    wallet shows a *judgment* — whether this particular issuer's clawback flag
    is a legitimate regulatory instrument or a confiscation mechanism in
-   waiting. That judgment is exactly what Assay's severity model encodes.
+   waiting. That judgment is exactly what Anchor-trust-Assay's severity model encodes.
 4. **Wallets consume curated lists as curation, and say so.** LOBSTR's help
    center and Freighter's Verified badge both treat list membership as "what
    exists, curated" — matching [asset-lists.md](asset-lists.md)'s rule that
    listing is never a safety signal.
 
-## Implications for Assay's API
+## Implications for Anchor-trust-Assay's API
 
 - **The flags are not the product; the judgment is.** Any wallet can read
   `auth_clawback_enabled` from Horizon, as LOBSTR does. What no surveyed
-  wallet provides — and what a wallet integrating Assay would get — is the
+  wallet provides — and what a wallet integrating Anchor-trust-Assay would get — is the
   severity level, the accountability record, and the attestation age for the
   same asset, in one response. A clawback flag on a `CRITICAL` asset reads
   differently from the same flag on a `LOW` asset; the raw flag alone cannot
@@ -186,13 +186,13 @@ lookup away, and a signer that never looks up the account never sees it.
   endpoint or field is implied by this survey.
 - **Attribution matters to this audience.** LOBSTR's page says "loaded from
   the Stellar network and was not manually verified"; Freighter says "scanned
-  by Blockaid." Both name their source, and a wallet integrating Assay would
-  need to do the same with Assay's inputs — which is why
+  by Blockaid." Both name their source, and a wallet integrating Anchor-trust-Assay would
+  need to do the same with Anchor-trust-Assay's inputs — which is why
   [trust.md](trust.md)'s provenance separation is load-bearing here, not
   cosmetic.
 - **The API's consumers are wallets, but wallets are not the gate.** Nothing
   in this survey suggests a wallet would *refuse* a clawback-enabled asset;
-  the realistic integration is display-before-confirm. Assay's output format
+  the realistic integration is display-before-confirm. Anchor-trust-Assay's output format
   — a single JSON verdict with flags, severity, and reasoning — fits that
   slot without redesign.
 

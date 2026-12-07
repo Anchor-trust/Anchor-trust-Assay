@@ -14,7 +14,7 @@ Three parties are involved, and none of them decides for another:
 | Party | Role in freshness |
 | --- | --- |
 | The registry | Stores `attested_at` and nothing else. It takes a caller-supplied `max_age_secs` on `is_safe` and enforces no freshness rule of its own. |
-| The attester (Assay) | Writes attestations. Nothing re-attests on a schedule; every attestation is exactly as fresh as its `attested_at` implies. |
+| The attester (Anchor-trust-Assay) | Writes attestations. Nothing re-attests on a schedule; every attestation is exactly as fresh as its `attested_at` implies. |
 | The consuming gate | The only party that can hold an opinion, because it is the only party that knows what it is protecting. It picks `max_age_secs` (or the equivalent check on `attested_at`). |
 
 This split is deliberate. A deposit gate holding other people's balances, a
@@ -23,7 +23,7 @@ forced to agree on how fresh is fresh enough — and a policy frozen into the
 registry would be wrong for most of them and upgradeable only by contract
 migration. So the registry exposes the timestamp and takes the tolerance as a
 parameter: [integrating.md](integrating.md) calls this "your policy, not
-Assay's", and this page is what makes that choice an informed one instead of a
+Anchor-trust-Assay's", and this page is what makes that choice an informed one instead of a
 copy-pasted constant. See [timestamps.md](timestamps.md) for the exact clock
 sources, precision, and authority definitions separating observation, scan, and
 attestation timestamps.
@@ -113,7 +113,7 @@ no-op is recorded here so nobody re-derives it wrong.)
 ### Results: the adversarial contrast
 
 The same walk, extended past the window on the BERKSHIRE issuer — the scam
-asset Assay was built to catch — shows why class matters more than averages:
+asset Anchor-trust-Assay was built to catch — shows why class matters more than averages:
 
 | Period | Flag-change events |
 | --- | --- |

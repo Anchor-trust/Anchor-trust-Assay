@@ -6,11 +6,11 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/use-assay/assay/internal/api"
+	"github.com/Anchor-trust/Anchor-trust-Assay/internal/api"
 )
 
 // TestDocsAPIEndpointCoverage holds docs/api.md to issue #297: it must remain
-// the human reference for every endpoint `assay serve` registers — the route
+// the human reference for every endpoint `Anchor-trust-Assay serve` registers — the route
 // list in api.Routes is the same list the OpenAPI coverage test pins, so a
 // new route turns this test red until the page documents it — and it must
 // name openapi.yaml as the schema source. The README docs table must link

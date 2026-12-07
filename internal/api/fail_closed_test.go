@@ -10,8 +10,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/use-assay/assay/internal/api"
-	"github.com/use-assay/assay/internal/scan"
+	"github.com/Anchor-trust/Anchor-trust-Assay/internal/api"
+	"github.com/Anchor-trust/Anchor-trust-Assay/internal/scan"
 )
 
 // TestFailClosedScanErrorIsSurfacedNotClean pins A6 of docs/fail-closed.md: a

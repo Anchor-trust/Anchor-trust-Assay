@@ -11,8 +11,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/use-assay/assay/internal/api"
-	"github.com/use-assay/assay/internal/stellarexpert"
+	"github.com/Anchor-trust/Anchor-trust-Assay/internal/api"
+	"github.com/Anchor-trust/Anchor-trust-Assay/internal/stellarexpert"
 )
 
 // exposureAccount is the held account under test — a wallet, not an issuer.
